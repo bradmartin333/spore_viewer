@@ -22,7 +22,7 @@ describe('isValidCalibration', () => {
 });
 
 describe('ELP calibration fixture', () => {
-    const path = new URL('./elp_usaf_target/calibrations.json', import.meta.url);
+    const path = new URL('../calibrations/elp.json', import.meta.url);
     const data = JSON.parse(readFileSync(path, 'utf8'));
 
     it('is an array of valid calibrations in the saved-data format', () => {
