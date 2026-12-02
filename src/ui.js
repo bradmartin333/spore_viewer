@@ -1,8 +1,9 @@
 import { canvas, baseImage, pinnedImage, points, lines, blobs, calibrations, state, INITIAL_IMAGE } from './state.js';
 import {
-    isValidCalibration, loadCalibrations, saveCalibrations, getActiveCalibrationName, setActiveCalibrationName,
+    loadCalibrations, saveCalibrations, getActiveCalibrationName, setActiveCalibrationName,
     getCanvasColor, getBarColor, setCanvasColor, setBarColor, addNote, clearNotes, clearAllStoredData
 } from './storage.js';
+import { isValidCalibration } from './calibration.js';
 import { redraw } from './render.js';
 import { detectBlobs } from './detect.js';
 
