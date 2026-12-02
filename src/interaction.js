@@ -142,6 +142,18 @@ function constrainPerpendicular(pt) {
 }
 
 /**
+ * Moves the end of the line being drawn to `pt` (constrained to be
+ * perpendicular to the first line when drawing the second line).
+ */
+function updatePendingLine(pt) {
+    if (lines.length === 2) {
+        pt = constrainPerpendicular(pt);
+    }
+    lines[lines.length - 1].x2 = pt.x;
+    lines[lines.length - 1].y2 = pt.y;
+}
+
+/**
  * Asks the user for a true length and a name for the segment just drawn,
  * then stores it as a calibration (px/µm) and switches back to spore mode.
  */
@@ -198,6 +210,11 @@ function handleClick(evt) {
             { x: pt.x, y: pt.y } // Use the current click as the end of the second line
         );
         if (!intersection.intersect) return;
+    }
+
+    // Touch has no hover, so the pending line end is set by the tap itself
+    if (points.length % 2 === 1) {
+        updatePendingLine({ x: pt.x, y: pt.y });
     }
 
     points.push({ x: pt.x, y: pt.y, idx: points.length });
@@ -269,60 +286,96 @@ export function initInteraction() {
     let lastY = canvas.height / 2;
     let dragStart = null;
     let dragged = false;
+    let downX = 0;
+    let downY = 0;
+    /** Active pointers (mouse button, fingers) by pointerId -> canvas position. */
+    const pointers = new Map();
+    let pinchDistance = 0;
 
     const updateLast = (evt) => {
         lastX = evt.offsetX || (evt.pageX - canvas.offsetLeft);
         lastY = evt.offsetY || (evt.pageY - canvas.offsetTop);
     };
 
-    // Start of a possible pan: record where the drag began
-    canvas.addEventListener('mousedown', (evt) => {
+    /** Zooms by `factor` around the canvas point (cx, cy). */
+    const zoomAt = (factor, cx, cy) => {
+        const pt = ctx.transformedPoint(cx, cy);
+        ctx.translate(pt.x, pt.y);
+        ctx.scale(factor, factor);
+        ctx.translate(-pt.x, -pt.y);
+        redraw();
+    };
+
+    const pinchState = () => {
+        const [a, b] = [...pointers.values()];
+        return { distance: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+    };
+
+    // Start of a possible pan (or a pinch, with a second finger)
+    canvas.addEventListener('pointerdown', (evt) => {
         document.body.style.userSelect = 'none';
+        canvas.setPointerCapture(evt.pointerId);
         updateLast(evt);
-        dragStart = ctx.transformedPoint(lastX, lastY);
-        dragged = false;
+        pointers.set(evt.pointerId, { x: lastX, y: lastY });
+        if (pointers.size === 2) {
+            dragStart = null;
+            pinchDistance = pinchState().distance;
+            dragged = true; // a pinch must never count as a click
+        } else if (pointers.size === 1) {
+            dragStart = ctx.transformedPoint(lastX, lastY);
+            downX = evt.clientX;
+            downY = evt.clientY;
+            dragged = false;
+        }
     }, false);
 
-    // Pan while dragging, or stretch the line being drawn
-    canvas.addEventListener('mousemove', (evt) => {
+    // Pan or pinch while touching; stretch the line being drawn on mouse hover
+    canvas.addEventListener('pointermove', (evt) => {
         updateLast(evt);
-        dragged = true;
-        if (dragStart) {
+        if (pointers.has(evt.pointerId)) {
+            pointers.set(evt.pointerId, { x: lastX, y: lastY });
+        }
+        if (pointers.size === 2) {
+            const { distance: d, cx, cy } = pinchState();
+            const factor = pinchDistance > 0 ? d / pinchDistance : 1;
+            const newScale = ctx.getTransform().a * factor;
+            if (newScale >= MIN_SCALE && newScale <= MAX_SCALE) zoomAt(factor, cx, cy);
+            pinchDistance = d;
+            return;
+        }
+        // Touch jitter must not turn a tap into a drag; a mouse moves freely
+        const movedFar = Math.hypot(evt.clientX - downX, evt.clientY - downY) > 4;
+        if (evt.pointerType === 'mouse' || !dragStart || movedFar) {
+            dragged = true;
+        }
+        if (dragStart && dragged) {
             const pt = ctx.transformedPoint(lastX, lastY);
             ctx.translate(pt.x - dragStart.x, pt.y - dragStart.y);
             redraw();
-        } else if (points.length % 2 === 1) {
+        } else if (evt.pointerType === 'mouse' && !dragStart && points.length % 2 === 1) {
             // Drawing the second point of a line
-            let pt = eventToImagePoint(evt);
-            if (lines.length === 2) {
-                pt = constrainPerpendicular(pt);
-            }
-            lines[lines.length - 1].x2 = pt.x;
-            lines[lines.length - 1].y2 = pt.y;
+            updatePendingLine(eventToImagePoint(evt));
             redraw();
         }
     }, false);
 
-    canvas.addEventListener('mouseup', () => {
+    const endPointer = (evt) => {
+        pointers.delete(evt.pointerId);
+        pinchDistance = 0;
         dragStart = null;
-    }, false);
+    };
+    canvas.addEventListener('pointerup', endPointer, false);
+    canvas.addEventListener('pointercancel', endPointer, false);
 
     // Zoom around the last mouse position, limited to MIN_SCALE..MAX_SCALE
     canvas.addEventListener('wheel', (evt) => {
         evt.preventDefault();
-        const zoomingIn = evt.deltaY < 0;
-        const currentScale = ctx.getTransform().a;
-        const newScale = currentScale * Math.pow(ZOOM_STEP, zoomingIn ? 1 : -1);
-        if ((newScale < MIN_SCALE && !zoomingIn) || (newScale > MAX_SCALE && zoomingIn)) {
-            return; // Prevent zooming out too much or in too much
-        }
         if (evt.deltaY) {
-            const pt = ctx.transformedPoint(lastX, lastY);
-            ctx.translate(pt.x, pt.y);
-            const factor = Math.pow(ZOOM_STEP, zoomingIn ? WHEEL_STEPS : -WHEEL_STEPS);
-            ctx.scale(factor, factor);
-            ctx.translate(-pt.x, -pt.y);
-            redraw();
+            const steps = evt.deltaY < 0 ? WHEEL_STEPS : -WHEEL_STEPS;
+            const zoomingIn = steps > 0;
+            const newScale = ctx.getTransform().a * Math.pow(ZOOM_STEP, zoomingIn ? 1 : -1);
+            if ((newScale < MIN_SCALE && !zoomingIn) || (newScale > MAX_SCALE && zoomingIn)) return;
+            zoomAt(Math.pow(ZOOM_STEP, steps), lastX, lastY);
         }
     }, { passive: false });
 

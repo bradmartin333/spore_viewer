@@ -231,10 +231,6 @@ function initToolbar() {
  * tracking is installed: nothing here draws until the user acts.
  */
 export function initUI() {
-    // Alert users on mobile devices about potential issues
-    if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        alert("This website is designed for use with a mouse and desktop and may not work correctly on your device.");
-    }
     initModeButtons();
     initCalibrationControls();
     initColorControls();
