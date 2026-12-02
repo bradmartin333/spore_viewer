@@ -6,6 +6,54 @@ canvas.width = 800;
 canvas.height = 600;
 
 /**
+ * Reads and parses a JSON value from local storage.
+ * Returns the fallback if the key is missing or the stored value is corrupt.
+ * @param {string} key - The local storage key.
+ * @param {*} fallback - The value to return on a missing or invalid entry.
+ * @returns {*} The parsed value or the fallback.
+ */
+function readStoredJSON(key, fallback) {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        return parsed ?? fallback;
+    } catch (error) {
+        console.warn(`Ignoring invalid '${key}' in local storage:`, error);
+        return fallback;
+    }
+}
+
+/**
+ * Checks that a value has the calibration shape {name, value} (px/µm).
+ * @param {*} c - The value to check.
+ * @returns {boolean} True if it is a usable calibration entry.
+ */
+function isValidCalibration(c) {
+    return c !== null && typeof c === 'object'
+        && typeof c.name === 'string' && c.name.length > 0
+        && typeof c.value === 'number' && Number.isFinite(c.value) && c.value > 0;
+}
+
+/**
+ * Rebuilds the calibration dropdown from the calibrations array.
+ * The first option is always the "no calibration" placeholder (value "").
+ * @param {HTMLSelectElement} select - The calibration dropdown.
+ * @param {{name: string, value: number}[]} items - The calibrations to list.
+ */
+function populateCalibrationSelect(select, items) {
+    select.innerHTML = '';
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'no calibration';
+    select.appendChild(defaultOption);
+    items.forEach(calibration => {
+        const option = document.createElement('option');
+        option.value = calibration.name;
+        option.textContent = `${calibration.name} (${calibration.value} px/µm)`;
+        select.appendChild(option);
+    });
+}
+
+/**
  * The initial source of the gkhead image.
  */
 const initialImage = "start.png";
@@ -292,7 +340,7 @@ function redraw(ctx) {
     let dataString = "";
 
     // If local storage contains the array 'note', append each note to the data string
-    const notes = JSON.parse(localStorage.getItem('notes')) || [];
+    const notes = readStoredJSON('notes', []);
     if (notes.length > 0) {
         notes.forEach(note => {
             dataString += note + "\n";
@@ -563,21 +611,15 @@ function loadCanvas() {
 
     // Load and populate the calibrations from local storage.
     // If no calibrations are found, initialize an empty array.
-    const storedCalibrations = localStorage.getItem('calibrations');
-    if (storedCalibrations) {
-        const parsedCalibrations = JSON.parse(storedCalibrations);
-        calibrations.push(...parsedCalibrations);
+    const storedCalibrations = readStoredJSON('calibrations', null);
+    if (Array.isArray(storedCalibrations)) {
+        calibrations.push(...storedCalibrations.filter(isValidCalibration));
     } else {
         localStorage.setItem('calibrations', JSON.stringify(calibrations));
     }
     // Update the drop down
     const calibrationSelect = document.getElementById('calibrationSelect');
-    calibrations.forEach(calibration => {
-        const option = document.createElement('option');
-        option.value = calibration.name;
-        option.textContent = `${calibration.name} (${calibration.value} px/µm)`;
-        calibrationSelect.appendChild(option);
-    });
+    populateCalibrationSelect(calibrationSelect, calibrations);
     // If local storage contains the value 'activeCalibration', set the selected option in the dropdown to that value.
     const activeCalibration = localStorage.getItem('activeCalibration');
     if (activeCalibration) {
@@ -591,8 +633,8 @@ function loadCanvas() {
     // Add an event listener to update the active calibration in local storage when the dropdown value changes.
     calibrationSelect.addEventListener('change', () => {
         const selectedCalibration = calibrationSelect.value;
-        // If the selected calibration is item 0, clear the active calibration in local storage.
-        if (selectedCalibration === '0') {
+        // If the placeholder ("no calibration", value "") is selected, clear the active calibration in local storage.
+        if (!selectedCalibration) {
             localStorage.removeItem('activeCalibration');
         } else {
             localStorage.setItem('activeCalibration', selectedCalibration);
@@ -725,7 +767,8 @@ function loadCanvas() {
             return false; // Prevent zooming out too much or in too much
         }
 
-        const delta = evt.wheelDelta ? evt.wheelDelta / 40 : evt.detail ? -evt.detail : 0;
+        // Scroll up (negative deltaY) zooms in; one wheel notch ≈ 3 zoom steps, as before.
+        const delta = evt.deltaY ? (evt.deltaY < 0 ? 3 : -3) : 0;
         if (delta) {
             const pt = ctx.transformedPoint(lastX, lastY);
             ctx.translate(pt.x, pt.y);
@@ -738,8 +781,7 @@ function loadCanvas() {
         return false;
     };
 
-    canvas.addEventListener('DOMMouseScroll', handleScroll, false); // Firefox
-    canvas.addEventListener('mousewheel', handleScroll, false);     // Others
+    canvas.addEventListener('wheel', handleScroll, { passive: false });
 
     /**
      * Handles the click event for adding new points and lines.
@@ -815,7 +857,7 @@ function loadCanvas() {
                         const calibration = prompt("Enter the name for this calibration", "");
                         if (calibration && calibration.length > 0) {
                             // Check if the calibration name already exists
-                            const existingCalibrations = JSON.parse(localStorage.getItem('calibrations')) || [];
+                            const existingCalibrations = readStoredJSON('calibrations', []);
                             const calibrationExists = existingCalibrations.some(cal => cal.name === calibration);
                             if (calibrationExists) {
                                 // Ask user if they want to overwrite the existing calibration
@@ -843,17 +885,7 @@ function loadCanvas() {
                             alert(`${calibrationData.name} calibration added: ${calibrationData.value} px/µm`);
 
                             // Repopulate the dropdown with all the calibrations
-                            calibrationSelect.innerHTML = ''; // Clear existing options
-                            const defaultOption = document.createElement('option');
-                            defaultOption.value = '0';
-                            defaultOption.textContent = 'no calibration';
-                            calibrationSelect.appendChild(defaultOption);
-                            calibrations.forEach(calibration => {
-                                const option = document.createElement('option');
-                                option.value = calibration.name;
-                                option.textContent = `${calibration.name} (${calibration.value} px/µm)`;
-                                calibrationSelect.appendChild(option);
-                            });
+                            populateCalibrationSelect(calibrationSelect, calibrations);
 
                             // Set the new calibration as the active calibration
                             localStorage.setItem('activeCalibration', calibrationData.name);
@@ -1106,22 +1138,26 @@ document.addEventListener('DOMContentLoaded', function () {
             reader.onload = function (e) {
                 try {
                     const data = JSON.parse(e.target.result);
-                    if (Array.isArray(data)) {
+                    if (Array.isArray(data) && data.length > 0 && data.every(isValidCalibration)) {
                         calibrations.length = 0; // Clear existing calibrations
                         calibrations.push(...data); // Add new calibrations
                         localStorage.setItem('calibrations', JSON.stringify(calibrations)); // Update local storage
-                        alert("Calibrations uploaded successfully.");
 
-                        // Update the dropdown with the new calibrations
+                        // Rebuild the dropdown with the new calibrations
                         const calibrationSelect = document.getElementById('calibrationSelect');
-                        calibrations.forEach(calibration => {
-                            const option = document.createElement('option');
-                            option.value = calibration.name;
-                            option.textContent = `${calibration.name} (${calibration.value} px/µm)`;
-                            calibrationSelect.appendChild(option);
-                        });
+                        populateCalibrationSelect(calibrationSelect, calibrations);
+
+                        // Drop the active calibration if it no longer exists in the uploaded set
+                        const active = localStorage.getItem('activeCalibration');
+                        if (active && calibrations.some(c => c.name === active)) {
+                            calibrationSelect.value = active;
+                        } else {
+                            localStorage.removeItem('activeCalibration');
+                        }
+                        redraw(canvas.getContext('2d'));
+                        alert("Calibrations uploaded successfully.");
                     } else {
-                        alert("Invalid file format. Please upload a valid JSON file.");
+                        alert("Invalid calibration file. Expected a JSON array of {\"name\": string, \"value\": number} entries.");
                     }
                 } catch (error) {
                     alert("Error reading file: " + error.message);
@@ -1348,7 +1384,7 @@ document.addEventListener('DOMContentLoaded', function () {
     addNoteButton.addEventListener('click', (event) => {
         const note = prompt("Enter note:", "");
         if (note) {
-            const notes = JSON.parse(localStorage.getItem('notes')) || [];
+            const notes = readStoredJSON('notes', []);
             notes.push(note);
             localStorage.setItem('notes', JSON.stringify(notes));
             const ctx = canvas.getContext('2d');
@@ -1406,6 +1442,7 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     gkhead.onerror = function () {
         console.error("Failed to load image.");
+        alert("Failed to load the image. Please try a different file.");
     };
 
     /**
@@ -1414,6 +1451,7 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     gkhead2.onerror = function () {
         console.error("Failed to load image.");
+        alert("Failed to load the second image. Please try a different file.");
     };
 });
 

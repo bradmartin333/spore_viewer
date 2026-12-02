@@ -27,7 +27,7 @@ tooling for fungal microscopy
 
 - [ ] image markup
     - [ ] any number of additional images with any placement
-    - [ ] basic drawing elements (cirlce, square, line)
+    - [ ] basic drawing elements (circle, square, line)
 - [ ] allow user fine tuning and debugging of blob detection
 - [ ] automatic naming and metadata generation
     - [ ] add database of colors, sizes and shapes
