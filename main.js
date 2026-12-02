@@ -1219,8 +1219,8 @@ document.addEventListener('DOMContentLoaded', function () {
      * Uses OpenCV to detect blobs in the image and draws them on the canvas.
      * @param {Event} event - The click event object.
      */
-    detectBlobsButton.addEventListener('click', () => {
-        if (opencvInitialized) {
+    detectBlobsButton.addEventListener('click', async () => {
+        if (await ensureOpenCV()) {
             // Clear existing blobs
             blobs.length = 0;
 
@@ -1325,8 +1325,6 @@ document.addEventListener('DOMContentLoaded', function () {
             // Redraw the canvas with the detected blobs
             const ctx = canvas.getContext('2d');
             redraw(ctx);
-        } else {
-            alert("OpenCV is not initialized yet. Please try again.");
         }
     });
 
@@ -1436,12 +1434,43 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 });
 
-var Module = {
-    // https://emscripten.org/docs/api_reference/module.html#Module.onRuntimeInitialized
-    onRuntimeInitialized() {
-        opencvInitialized = true;
+/**
+ * Lazily loads the (large) OpenCV build the first time it is needed.
+ * Resolves true once OpenCV is ready; alerts and resolves false on failure.
+ * @returns {Promise<boolean>}
+ */
+let opencvPromise = null;
+function ensureOpenCV() {
+    if (opencvInitialized) return Promise.resolve(true);
+    if (!opencvPromise) {
+        opencvPromise = new Promise((resolve, reject) => {
+            // https://emscripten.org/docs/api_reference/module.html#Module.onRuntimeInitialized
+            window.Module = {
+                onRuntimeInitialized() {
+                    opencvInitialized = true;
+                    resolve();
+                }
+            };
+            const script = document.createElement('script');
+            script.src = `${import.meta.env.BASE_URL}opencv.js`;
+            script.onerror = () => reject(new Error('Failed to load opencv.js'));
+            document.head.appendChild(script);
+        });
     }
-};
+    const button = document.getElementById('detectBlobs');
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'loading opencv…';
+    return opencvPromise.then(() => true).catch((error) => {
+        console.error(error);
+        opencvPromise = null; // allow a retry
+        alert("Could not load OpenCV. Check your connection and try again.");
+        return false;
+    }).finally(() => {
+        button.disabled = false;
+        button.textContent = label;
+    });
+}
 
 window.onload = loadCanvas;
 
