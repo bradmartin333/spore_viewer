@@ -361,11 +361,6 @@ function redraw(ctx) {
             `stddev = ${stats.standardDeviationX} x ${stats.standardDeviationY} ${dataUnit}${activeCalibration ? `, ${activeCalibration} (${activePxPerMicron} px/µm)` : ''}\n`;
     }
 
-    if (dataString.length > 0) {
-        dataString += "\n";
-    }
-    dataString += "tinyurl.com/sporeviewer";
-
     // Draw the data string
     if (dataString.length > 0) {
         const bottomRight = ctx.transformedPoint(canvas.width - insetX, canvas.height - insetY);
@@ -800,7 +795,6 @@ function loadCanvas() {
             if (points.length === 2) {
                 const perpendicular = isPointBetweenPerpendiculars([pt.x, pt.y], [lines[0].x1, lines[0].y1], [lines[0].x2, lines[0].y2]);
                 if (!perpendicular) {
-                    console.log("Point is not between perpendiculars of the first line.");
                     return;
                 }
             }
@@ -814,7 +808,6 @@ function loadCanvas() {
                     { x: pt.x, y: pt.y } // Use the current click as the end of the second line
                 );
                 if (!intersection.intersect) {
-                    console.log("The second line does not intersect the first line.");
                     return;
                 }
             }
@@ -914,9 +907,6 @@ function loadCanvas() {
             }
 
             redraw(ctx);
-
-            const message = JSON.stringify({ x: pt.x, y: pt.y });
-            console.log(message);
         }
         dragged = false;
     }, false);
@@ -1258,18 +1248,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 const perimeter = cv.arcLength(contours.get(i), true);
                 const circularity = (4 * Math.PI * area) / (perimeter * perimeter);
                 if (circularity < 0.75) continue; // Skip non-circular contours
-                // Find the largest distance bewtween the points in the contour
-                const points = contours.get(i).data32S;
+                // Find the largest distance between points in the contour
+                const contourPoints = contours.get(i).data32S;
                 let maxDistance = 0;
                 let p1 = null;
                 let p2 = null;
-                for (let j = 0; j < points.length; j += 2) {
-                    for (let k = j + 2; k < points.length; k += 2) {
-                        const distance = Math.sqrt(Math.pow(points[j] - points[k], 2) + Math.pow(points[j + 1] - points[k + 1], 2));
-                        if (distance > maxDistance) {
-                            maxDistance = distance;
-                            p1 = [points[j], points[j + 1]];
-                            p2 = [points[k], points[k + 1]];
+                for (let j = 0; j < contourPoints.length; j += 2) {
+                    for (let k = j + 2; k < contourPoints.length; k += 2) {
+                        const segmentLength = Math.sqrt(Math.pow(contourPoints[j] - contourPoints[k], 2) + Math.pow(contourPoints[j + 1] - contourPoints[k + 1], 2));
+                        if (segmentLength > maxDistance) {
+                            maxDistance = segmentLength;
+                            p1 = [contourPoints[j], contourPoints[j + 1]];
+                            p2 = [contourPoints[k], contourPoints[k + 1]];
                         }
                     }
                 }
@@ -1278,10 +1268,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 let perpendicularP1 = null;
                 let perpendicularP2 = null;
 
-                for (let j = 0; j < points.length; j += 2) {
-                    const point1 = { x: points[j], y: points[j + 1] };
-                    for (let k = j + 2; k < points.length; k += 2) {
-                        const point2 = { x: points[k], y: points[k + 1] };
+                for (let j = 0; j < contourPoints.length; j += 2) {
+                    const point1 = { x: contourPoints[j], y: contourPoints[j + 1] };
+                    for (let k = j + 2; k < contourPoints.length; k += 2) {
+                        const point2 = { x: contourPoints[k], y: contourPoints[k + 1] };
                         // Calculate the slope of the line p1-p2
                         const dx = p2[0] - p1[0];
                         const dy = p2[1] - p1[1];
@@ -1295,13 +1285,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         angleDifference = Math.min(angleDifference, Math.abs(Math.PI - angleDifference)); // Normalize to [0, π/2]
                         // Check if the angle difference is within 15 degrees (~0.2618 radians)
                         if (Math.abs(angleDifference - Math.PI / 2) <= 0.2618) {
-                            const distance = Math.sqrt(Math.pow(point2.x - point1.x, 2) + Math.pow(point2.y - point1.y, 2));
-                            if (distance > maxPerpendicularDistance) {
-                                maxPerpendicularDistance = distance;
+                            const segmentLength = Math.sqrt(Math.pow(point2.x - point1.x, 2) + Math.pow(point2.y - point1.y, 2));
+                            if (segmentLength > maxPerpendicularDistance) {
+                                maxPerpendicularDistance = segmentLength;
                                 perpendicularP1 = [point1.x, point1.y];
                                 const angle = lineAngle + Math.PI / 2; // Perpendicular angle
-                                const offsetX = Math.cos(angle) * distance * 0.95;
-                                const offsetY = Math.sin(angle) * distance * 0.95;
+                                const offsetX = Math.cos(angle) * segmentLength * 0.95;
+                                const offsetY = Math.sin(angle) * segmentLength * 0.95;
                                 // Ensure p1 has the lower y-value for consistent calculations
                                 if (p1[1] > p2[1] || (p1[1] === p2[1] && p1[0] > p2[0])) {
                                     [p1, p2] = [p2, p1];
@@ -1325,21 +1315,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             }
 
-            // Breaks opening of images (Use for debugging OpenCV)
-            // Draw the detected blobs on the main canvas
-            // temp_ctx.drawImage(temp_canvas, 0, 0);
-            // cv.imshow(temp_canvas, dst);
-
             // Free resources
             src.delete();
             dst.delete();
             temp_canvas.remove();
             contours.delete(); // Delete the contours MatVector
             hierarchy.delete(); // Delete the hierarchy Mat
-
-            // Breaks opening of images (Use for debugging OpenCV)
-            // Update image
-            //gkhead = temp_canvas;
 
             // Redraw the canvas with the detected blobs
             const ctx = canvas.getContext('2d');
