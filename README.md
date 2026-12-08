@@ -37,6 +37,8 @@ Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `ren
 
 `.github/workflows/deploy.yml` runs the tests and build on every push and pull request, and deploys `dist/` to GitHub Pages when `main` is updated. In the repository settings, Pages > Source must be set to **GitHub Actions**.
 
+Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
 ## phase 1
 
 - [x] open images in pan/zoom canvas
@@ -57,6 +59,15 @@ Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `ren
 - [x] allow user to add a second, fixed image to the foreground
 - [x] add development button for detecting blobs
 - [x] write wiki documentation
+
+## maintenance
+
+- [x] fix calibration dropdown, upload and storage bugs
+- [x] build with Vite, split the code into ES modules
+- [x] unit tests and CI with automatic GitHub Pages deploys
+- [x] load OpenCV only when blob detection is used
+- [x] touch input and accessible labels
+- [x] changelog
 
 ## phase 2
 
