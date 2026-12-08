@@ -1,4 +1,4 @@
-import { canvas, ctx, baseImage, pinnedImage, points, lines, blobs, state } from './state.js';
+import { canvas, ctx, baseImage, pinnedImage, points, lines, blobs, state, detectDebug } from './state.js';
 import { getCanvasColor, getBarColor, getNotes, getActiveCalibration } from './storage.js';
 import { lineLength } from './geometry.js';
 import { calculateBlobData } from './stats.js';
@@ -44,6 +44,37 @@ function adjustLabelPosition(x, y, line, labelWidth) {
     }
 
     return { x: newX, y: newY };
+}
+
+/**
+ * Strokes a closed polygon given as flat [x0, y0, x1, y1, ...] coordinates,
+ * with the width in screen pixels.
+ * @param {ArrayLike<number>} pts
+ * @param {string} color
+ * @param {number} screenWidth
+ */
+function strokePolygon(pts, color, screenWidth) {
+    if (pts.length < 4) return;
+    ctx.beginPath();
+    ctx.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < pts.length; i += 2) {
+        ctx.lineTo(pts[i], pts[i + 1]);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = screenWidth / ctx.getTransform().a;
+    ctx.stroke();
+}
+
+/** Draws the blob-detection debug view (threshold mask or contours), if one is chosen. */
+function drawDetectDebug() {
+    if (detectDebug.view === 'mask' && detectDebug.mask) {
+        ctx.globalAlpha = 0.5;
+        ctx.drawImage(detectDebug.mask, 0, 0);
+        ctx.globalAlpha = 1.0;
+    } else if (detectDebug.view === 'contours') {
+        detectDebug.contours.forEach(c => strokePolygon(c.pts, c.accepted ? 'limegreen' : 'red', 1));
+    }
 }
 
 /** Tints the help icon green on the first visit and black afterwards. */
@@ -203,6 +234,7 @@ export function redraw() {
 
     // Draw the image
     ctx.drawImage(baseImage, 0, 0);
+    drawDetectDebug();
 
     ctx.save(); // Save again for drawing elements with zoom/pan
 

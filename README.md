@@ -10,6 +10,7 @@ Open the page, then:
 - **spore mode**: click four points per spore (long axis, then the width) to measure it; right-click removes a spore
 - **scale mode**: click the two ends of a known distance (e.g. a USAF target), enter its true length in µm and a name to save a calibration
 - pick a calibration from the dropdown to see measurements in µm
+- **detect blobs** measures spores automatically; open **detection settings** below the toolbar to tune it, and use its debug view to see the threshold mask or which outlines were kept and why others were rejected
 
 See the [wiki](https://github.com/bradmartin333/spore_viewer/wiki) for details. Calibrations, notes and colors are stored in your browser's local storage.
 
@@ -31,7 +32,7 @@ npm run build    # production build into dist/
 npm run preview  # serve dist/ locally
 ```
 
-Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
+Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `detectCore`, `detectPanel`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
 
 ### deployment
 
@@ -74,7 +75,7 @@ Changes are recorded in [CHANGELOG.md](CHANGELOG.md). To release, add a `## [x.y
 - [ ] image markup
     - [ ] any number of additional images with any placement
     - [ ] basic drawing elements (circle, square, line)
-- [ ] allow user fine tuning and debugging of blob detection
+- [x] allow user fine tuning and debugging of blob detection
 - [ ] automatic naming and metadata generation
     - [ ] add database of colors, sizes and shapes
     - [ ] allow for user contributions

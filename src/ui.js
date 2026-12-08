@@ -5,7 +5,7 @@ import {
 } from './storage.js';
 import { normalizeCalibration } from './calibration.js';
 import { redraw } from './render.js';
-import { detectBlobs } from './detect.js';
+import { initDetectPanel, resetDetectDebug } from './detectPanel.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -198,6 +198,7 @@ function initImageControls() {
             points.length = 0;
             lines.length = 0;
             blobs.length = 0;
+            resetDetectDebug();
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             redraw();
         }
@@ -215,7 +216,7 @@ function initImageControls() {
 
 /** Wires up blob detection and notes. */
 function initToolbar() {
-    $('detectBlobs').addEventListener('click', () => detectBlobs());
+    initDetectPanel();
 
     $('addNote').addEventListener('click', () => {
         const note = prompt("Enter note:", "");

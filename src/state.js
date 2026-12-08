@@ -45,6 +45,13 @@ export const blobs = [];
 /** User calibrations, each {name, value} where value is px per µm. */
 export const calibrations = [];
 
+/**
+ * Results of the last blob detection, for the debug view. `contours` holds
+ * every traced contour as {pts, accepted, reason}; `mask` is a canvas with the
+ * thresholded image; `view` is 'none', 'mask' or 'contours'.
+ */
+export const detectDebug = { mask: null, contours: [], view: 'none' };
+
 /** Small mutable flags. */
 export const state = {
     /** True once opencv.js has finished initialising. */

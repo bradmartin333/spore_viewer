@@ -166,6 +166,56 @@ select:hover {
     background-color: var(--primary-hover);
 }
 
+.panel {
+    width: var(--canvas-width);
+    margin: 0.5em auto 1em;
+    padding: 0.5em 1em;
+    box-sizing: border-box;
+    background: var(--white-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.panel summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.detect-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4em 2em;
+    margin: 0.75em 0;
+}
+
+.detect-field {
+    display: grid;
+    grid-template-columns: 13em 1fr 5em;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.85em;
+}
+
+.detect-field input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.panel-row {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.panel-button:hover {
+    background-color: var(--light-grey-hover);
+}
+
+.panel-summary {
+    margin: 0.5em 0 0;
+    font-size: 0.9em;
+}
+
 .text-center {
     text-align: center;
 }

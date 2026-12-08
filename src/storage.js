@@ -1,5 +1,6 @@
 import { calibrations } from './state.js';
 import { normalizeCalibration } from './calibration.js';
+import { normalizeDetectParams } from './detectCore.js';
 
 /**
  * localStorage keys. These are persisted in users' browsers, so they must not
@@ -12,6 +13,7 @@ export const KEYS = {
     activeCalibration: 'activeCalibration',
     calibrations: 'calibrations',
     notes: 'notes',
+    detectParams: 'detectParams',
 };
 
 /**
@@ -52,6 +54,10 @@ export const setBarColor = (color) => localStorage.setItem(KEYS.barColor, color)
 export const getNotes = () => readStoredJSON(KEYS.notes, []);
 export const addNote = (note) => localStorage.setItem(KEYS.notes, JSON.stringify([...getNotes(), note]));
 export const clearNotes = () => localStorage.removeItem(KEYS.notes);
+
+/** @returns {object} The saved blob-detection parameters, completed and clamped. */
+export const getDetectParams = () => normalizeDetectParams(readStoredJSON(KEYS.detectParams, {}));
+export const setDetectParams = (params) => localStorage.setItem(KEYS.detectParams, JSON.stringify(params));
 
 /**
  * Saved entries that could not be read as calibrations. They are not shown,

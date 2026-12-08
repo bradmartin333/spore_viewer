@@ -37,6 +37,21 @@
         <button id="addNote" class="note-button">add note</button>
         <button id="clearNotes" class="note-button">clear notes</button>
     </div>
+    <details id="detectPanel" class="panel">
+        <summary>detection settings</summary>
+        <div id="detectFields" class="detect-fields"></div>
+        <div class="panel-row">
+            <label><input type="checkbox" id="detectAutoRun" checked> auto re-run</label>
+            <label for="detectView">debug view</label>
+            <select id="detectView">
+                <option value="none">none</option>
+                <option value="mask">threshold mask</option>
+                <option value="contours">contours</option>
+            </select>
+            <button id="detectReset" class="panel-button">reset to defaults</button>
+        </div>
+        <p id="detectSummary" class="panel-summary" aria-live="polite"></p>
+    </details>
     <script type="module" src="/src/main.js"></script>
     <footer class="footer">
         <div class="footer-links">
