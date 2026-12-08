@@ -42,7 +42,8 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1em;
+    flex-wrap: wrap;
+    gap: 0.75em;
     padding: 1em;
     margin: 0.5em auto;
     margin-bottom: 1em;
@@ -100,6 +101,10 @@ select {
     padding: 0 var(--button-padding);
     white-space: nowrap;
     box-sizing: border-box;
+}
+
+.toolbar > * {
+    flex-shrink: 0;
 }
 
 .toolbar .fa-solid {
@@ -164,6 +169,35 @@ select:hover {
 
 .scale-mode:hover {
     background-color: var(--primary-hover);
+}
+
+.markup-mode-on {
+    background-color: var(--light-purple);
+}
+
+.markup-mode-off {
+    background-color: var(--light-grey);
+}
+
+.toolbar[hidden] {
+    display: none;
+}
+
+.toolbar .fa-regular {
+    font-size: 1.5em;
+}
+
+.rect-icon {
+    transform: scaleX(1.4);
+}
+
+#markupTools button:hover {
+    background-color: var(--light-grey-hover);
+}
+
+#markupTools button.tool-on {
+    background-color: var(--light-purple);
+    color: var(--white-color);
 }
 
 .panel {

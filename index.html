@@ -15,8 +15,9 @@
     <div class="toolbar">
         <button id="openImage" aria-label="open image" title="open image"><i class="fa-solid fa-image" aria-hidden="true"></i></button>
         <input type="file" id="imageInput" accept="image/*" style="display: none;" onclick="this.value=null;" />
-        <button id="sporeMode" class="spore-mode-on">spore mode</button>
-        <button id="scaleMode" class="scale-mode-off">scale mode</button>
+        <button id="sporeMode" class="spore-mode-on" aria-pressed="true">spore mode</button>
+        <button id="scaleMode" class="scale-mode-off" aria-pressed="false">scale mode</button>
+        <button id="markupMode" class="markup-mode-off" aria-pressed="false">markup mode</button>
         <select id="calibrationSelect" class="calibration-select" aria-label="calibration" title="calibration">
             <option value="" selected>no calibration</option>
         </select>
@@ -24,6 +25,17 @@
         <button id="upload" class="upload-button" aria-label="upload calibrations" title="upload calibrations"><i class="fa-solid fa-upload" aria-hidden="true"></i></button>
         <input type="file" id="uploadInput" accept=".json" style="display: none;" />
         <button id="reset" class="reset-button" aria-label="reset all saved data" title="reset all saved data"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+    </div>
+    <div id="markupTools" class="toolbar" role="toolbar" aria-label="markup tools" hidden>
+        <button data-tool="select" aria-label="select, move and resize" title="select, move and resize"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></button>
+        <button data-tool="line" aria-label="draw line" title="draw line"><i class="fa-solid fa-slash" aria-hidden="true"></i></button>
+        <button data-tool="rect" aria-label="draw rectangle (hold shift for a square)" title="draw rectangle (hold shift for a square)"><i class="fa-regular fa-square rect-icon" aria-hidden="true"></i></button>
+        <button data-tool="square" aria-label="draw square" title="draw square"><i class="fa-regular fa-square" aria-hidden="true"></i></button>
+        <button data-tool="circle" aria-label="draw circle" title="draw circle"><i class="fa-regular fa-circle" aria-hidden="true"></i></button>
+        <label for="markupColor">color</label>
+        <input type="color" id="markupColor" name="markupColor" value="#ff0000">
+        <button id="markupDelete" aria-label="delete selected" title="delete selected (Delete key)"><i class="fa-solid fa-delete-left" aria-hidden="true"></i></button>
+        <button id="markupClear" aria-label="remove all markup" title="remove all markup"><i class="fa-solid fa-eraser" aria-hidden="true"></i></button>
     </div>
     <canvas id="image-canvas" role="img" aria-label="microscope image with spore measurements; click to place measurement points, scroll or pinch to zoom, drag to pan"></canvas>
     <div class="toolbar">
@@ -33,7 +45,7 @@
         <input type="color" id="barColor" name="barColor" value="#000000">
         <button id="detectBlobs" class="detect-blobs-button">detect blobs</button>
         <button id="addImage" class="add-image-button">add image</button>
-        <input type="file" id="secondaryImageInput" accept="image/*" style="display: none;" />
+        <input type="file" id="secondaryImageInput" accept="image/*" multiple style="display: none;" onclick="this.value=null;" />
         <button id="addNote" class="note-button">add note</button>
         <button id="clearNotes" class="note-button">clear notes</button>
     </div>

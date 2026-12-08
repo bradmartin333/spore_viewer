@@ -1,7 +1,8 @@
-import { canvas, ctx, baseImage, points, lines, blobs, calibrations, state } from './state.js';
+import { canvas, ctx, baseImage, markupItems, points, lines, blobs, calibrations, state } from './state.js';
 import { lineLength, lineSegmentIntersection, isPointBetweenPerpendiculars } from './geometry.js';
 import { redraw } from './render.js';
-import { addCalibration, setCalibrationMode } from './ui.js';
+import { addCalibration, setMode, deleteSelectedItem } from './ui.js';
+import { hitTest, handleAt, moveItem, resizeItem, shapeFromDrag } from './markup.js';
 import { ZOOM_STEP, wheelSteps, clampZoomFactor } from './zoom.js';
 
 /**
@@ -178,7 +179,7 @@ function promptForCalibration() {
         const pxPerMicron = Math.round(rawPxPerMicron * 1000) / 1000;
         addCalibration(name, pxPerMicron);
         alert(`${name} calibration added: ${pxPerMicron} px/µm`);
-        setCalibrationMode(false); // Back to spore mode
+        setMode('spore');
         return;
     }
 }
@@ -235,7 +236,7 @@ function handleClick(evt) {
     }
 
     // If in scale mode, prompt the user for text entry after the second point
-    if (points.length === 2 && state.calibrationMode) {
+    if (points.length === 2 && state.mode === 'scale') {
         promptForCalibration();
         points.length = 0;
         lines.length = 0;
@@ -244,9 +245,76 @@ function handleClick(evt) {
     redraw();
 }
 
+/** How close (in screen pixels) the pointer must be to grab an item or handle. */
+const GRAB_TOLERANCE = 8;
+
+/** The grab tolerance in image pixels at the current zoom. */
+const grabTolerance = () => GRAB_TOLERANCE / ctx.getTransform().a;
+
+/**
+ * Starts a markup action for a pointer press at image point `pt`:
+ * drawing a shape, or (with the select tool) resizing or moving an item.
+ * @returns {object|null} The action, or null if the press should pan instead.
+ */
+function startMarkupAction(pt) {
+    if (state.markupTool !== 'select') {
+        state.selectedItem = null;
+        return { type: 'draw', start: pt };
+    }
+    const tol = grabTolerance();
+    const selected = state.selectedItem;
+    const handle = selected && handleAt(selected, pt, tol);
+    if (handle) {
+        return { type: 'resize', item: selected, handle };
+    }
+    const hit = hitTest(markupItems, pt, tol);
+    state.selectedItem = hit;
+    redraw();
+    return hit ? { type: 'move', item: hit, last: pt } : null;
+}
+
+/** Continues a markup action as the pointer moves to image point `pt`. */
+function updateMarkupAction(action, pt, evt) {
+    if (action.type === 'draw') {
+        state.draftShape = shapeFromDrag(state.markupTool, action.start, pt,
+            { square: evt.shiftKey, color: state.markupColor });
+    } else if (action.type === 'resize') {
+        resizeItem(action.item, action.handle, pt, grabTolerance());
+    } else if (action.type === 'move') {
+        moveItem(action.item, pt.x - action.last.x, pt.y - action.last.y);
+        action.last = pt;
+    }
+    redraw();
+}
+
+/** Finishes a markup action, keeping a drawn shape unless it is too small to see. */
+function endMarkupAction(action) {
+    const draft = state.draftShape;
+    state.draftShape = null;
+    if (action.type === 'draw' && draft) {
+        const size = Math.hypot(draft.x2 - draft.x1, draft.y2 - draft.y1) * ctx.getTransform().a;
+        if (size >= 4) {
+            markupItems.push(draft);
+            state.selectedItem = draft;
+        }
+    }
+    redraw();
+}
+
 /** Removes in-progress points and any blob under the cursor (right click). */
 function handleContextMenu(evt) {
     const pt = eventToImagePoint(evt);
+
+    // In markup mode, right click removes the item under the cursor
+    if (state.mode === 'markup') {
+        evt.preventDefault();
+        const hit = hitTest(markupItems, pt, grabTolerance());
+        if (hit) {
+            state.selectedItem = hit;
+            deleteSelectedItem();
+        }
+        return;
+    }
 
     // If points.length > 2 remove only the points beyond the first two and delete lines[1]
     if (points.length > 2) {
@@ -289,6 +357,8 @@ export function initInteraction() {
     /** Active pointers (mouse button, fingers) by pointerId -> canvas position. */
     const pointers = new Map();
     let pinchDistance = 0;
+    /** The markup action in progress (draw, move or resize), or null. */
+    let markupAction = null;
 
     const updateLast = (evt) => {
         lastX = evt.offsetX || (evt.pageX - canvas.offsetLeft);
@@ -319,13 +389,25 @@ export function initInteraction() {
         pointers.set(evt.pointerId, { x: lastX, y: lastY });
         if (pointers.size === 2) {
             dragStart = null;
+            // A second finger turns a markup drag into a pinch
+            if (markupAction) {
+                state.draftShape = null;
+                markupAction = null;
+                redraw();
+            }
             pinchDistance = pinchState().distance;
             dragged = true; // a pinch must never count as a click
         } else if (pointers.size === 1) {
-            dragStart = ctx.transformedPoint(lastX, lastY);
             downX = evt.clientX;
             downY = evt.clientY;
             dragged = false;
+            dragStart = null;
+            if (state.mode === 'markup' && evt.button === 0) {
+                markupAction = startMarkupAction(ctx.transformedPoint(lastX, lastY));
+            }
+            if (!markupAction) {
+                dragStart = ctx.transformedPoint(lastX, lastY);
+            }
         }
     }, false);
 
@@ -341,6 +423,11 @@ export function initInteraction() {
             pinchDistance = d;
             return;
         }
+        if (markupAction && pointers.has(evt.pointerId)) {
+            dragged = true;
+            updateMarkupAction(markupAction, ctx.transformedPoint(lastX, lastY), evt);
+            return;
+        }
         // Touch jitter must not turn a tap into a drag; a mouse moves freely
         const movedFar = Math.hypot(evt.clientX - downX, evt.clientY - downY) > 4;
         if (evt.pointerType === 'mouse' || !dragStart || movedFar) {
@@ -350,7 +437,7 @@ export function initInteraction() {
             const pt = ctx.transformedPoint(lastX, lastY);
             ctx.translate(pt.x - dragStart.x, pt.y - dragStart.y);
             redraw();
-        } else if (evt.pointerType !== 'touch' && !dragStart && points.length % 2 === 1) {
+        } else if (evt.pointerType !== 'touch' && !dragStart && state.mode !== 'markup' && points.length % 2 === 1) {
             // Drawing the second point of a line (mouse or hovering pen)
             updatePendingLine(eventToImagePoint(evt));
             redraw();
@@ -361,6 +448,10 @@ export function initInteraction() {
         pointers.delete(evt.pointerId);
         pinchDistance = 0;
         dragStart = null;
+        if (markupAction) {
+            endMarkupAction(markupAction);
+            markupAction = null;
+        }
     };
     canvas.addEventListener('pointerup', endPointer, false);
     canvas.addEventListener('pointercancel', endPointer, false);
@@ -374,11 +465,20 @@ export function initInteraction() {
     }, { passive: false });
 
     canvas.addEventListener('click', (evt) => {
-        if (!dragged) {
+        if (!dragged && state.mode !== 'markup') {
             handleClick(evt);
         }
         dragged = false;
     }, false);
 
     canvas.addEventListener('contextmenu', handleContextMenu, false);
+
+    // Delete or Backspace removes the selected markup item (unless typing in a field)
+    document.addEventListener('keydown', (evt) => {
+        if ((evt.key === 'Delete' || evt.key === 'Backspace') && state.mode === 'markup' && state.selectedItem &&
+            !evt.target.closest?.('input, select, textarea')) {
+            evt.preventDefault();
+            deleteSelectedItem();
+        }
+    });
 }

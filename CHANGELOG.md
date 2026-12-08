@@ -10,6 +10,12 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 
 - A "detection settings" panel for blob detection: change the threshold, blur, dilation, size and roundness limits, and the width-line settings. Detection re-runs as you change them, and the settings are saved in the browser.
 - A debug view for blob detection that shows the threshold mask or every outline found, with kept outlines in green and rejected ones in red, and a count of how many were rejected and why.
+- Markup mode: draw lines, rectangles, squares and circles in any color, and select, move, resize or delete them (Delete key or right-click).
+
+### Changed
+
+- "add image" adds any number of images (several can be picked at once) instead of a single second image. Each can be moved and resized (keeping its proportions) in markup mode. Markup is cleared when a new main image is opened.
+- Toolbar items wrap instead of shrinking when the toolbar is full.
 
 ## [1.1.0] - 2026-12-08
 

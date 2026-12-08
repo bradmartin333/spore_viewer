@@ -1,4 +1,5 @@
-import { canvas, baseImage, pinnedImage, points, lines, blobs, calibrations, state, INITIAL_IMAGE } from './state.js';
+import { canvas, baseImage, markupItems, points, lines, blobs, calibrations, state, INITIAL_IMAGE } from './state.js';
+import { defaultOverlayPlacement } from './markup.js';
 import {
     loadCalibrations, saveCalibrations, replaceStoredCalibrations, getActiveCalibrationName, setActiveCalibrationName,
     getCanvasColor, getBarColor, setCanvasColor, setBarColor, addNote, clearNotes, clearAllStoredData
@@ -64,26 +65,74 @@ function replaceCalibrations(items) {
     redraw();
 }
 
-/** Switches between spore mode (measuring) and scale mode (calibrating). */
-export function setCalibrationMode(on) {
-    const sporeMode = $('sporeMode');
-    const scaleMode = $('scaleMode');
-    state.calibrationMode = on;
-    sporeMode.classList.toggle('spore-mode-on', !on);
-    sporeMode.classList.toggle('spore-mode-off', on);
-    scaleMode.classList.toggle('scale-mode-on', on);
-    scaleMode.classList.toggle('scale-mode-off', !on);
-}
-
-/** Wires up the mode buttons. */
-function initModeButtons() {
-    $('sporeMode').addEventListener('click', () => setCalibrationMode(false));
-    $('scaleMode').addEventListener('click', () => {
-        setCalibrationMode(true);
-        // Clear points and lines when switching to scale mode
+/**
+ * Switches between spore mode (measuring), scale mode (calibrating) and
+ * markup mode (overlay images and shapes). Unfinished measurements are
+ * dropped when leaving spore mode.
+ * @param {'spore'|'scale'|'markup'} mode
+ */
+export function setMode(mode) {
+    if (mode !== state.mode) {
         points.length = 0;
         lines.length = 0;
-        redraw();
+    }
+    state.mode = mode;
+    state.draftShape = null;
+    if (mode !== 'markup') state.selectedItem = null;
+    for (const name of ['spore', 'scale', 'markup']) {
+        const button = $(`${name}Mode`);
+        button.classList.toggle(`${name}-mode-on`, mode === name);
+        button.classList.toggle(`${name}-mode-off`, mode !== name);
+        button.setAttribute('aria-pressed', String(mode === name));
+    }
+    $('markupTools').hidden = mode !== 'markup';
+    redraw();
+}
+
+/** Selects a markup tool and highlights its button. */
+function setMarkupTool(tool) {
+    state.markupTool = tool;
+    document.querySelectorAll('#markupTools [data-tool]').forEach(button => {
+        const on = button.dataset.tool === tool;
+        button.classList.toggle('tool-on', on);
+        button.setAttribute('aria-pressed', String(on));
+    });
+}
+
+/** Removes the selected markup item, if any. */
+export function deleteSelectedItem() {
+    const index = markupItems.indexOf(state.selectedItem);
+    if (index !== -1) markupItems.splice(index, 1);
+    state.selectedItem = null;
+    redraw();
+}
+
+/** Wires up the mode buttons and the markup tools. */
+function initModeButtons() {
+    $('sporeMode').addEventListener('click', () => setMode('spore'));
+    $('scaleMode').addEventListener('click', () => setMode('scale'));
+    $('markupMode').addEventListener('click', () => setMode('markup'));
+
+    document.querySelectorAll('#markupTools [data-tool]').forEach(button => {
+        button.addEventListener('click', () => setMarkupTool(button.dataset.tool));
+    });
+    setMarkupTool(state.markupTool);
+    $('markupColor').value = state.markupColor;
+    $('markupColor').addEventListener('input', (event) => {
+        state.markupColor = event.target.value;
+        // Recolour the selected shape too
+        if (state.selectedItem?.kind === 'shape') {
+            state.selectedItem.color = event.target.value;
+            redraw();
+        }
+    });
+    $('markupDelete').addEventListener('click', deleteSelectedItem);
+    $('markupClear').addEventListener('click', () => {
+        if (markupItems.length && confirm("Remove all overlay images and shapes?")) {
+            markupItems.length = 0;
+            state.selectedItem = null;
+            redraw();
+        }
     });
 }
 
@@ -175,15 +224,7 @@ function initImageControls() {
 
     $('addImage').addEventListener('click', () => $('secondaryImageInput').click());
     $('secondaryImageInput').addEventListener('change', (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => { pinnedImage.src = e.target.result; };
-            reader.readAsDataURL(file);
-        } else {
-            pinnedImage.src = ""; // Clear the image source if no file is selected
-            redraw();
-        }
+        [...event.target.files].forEach(addOverlayImage);
     });
 
     baseImage.onload = () => {
@@ -198,20 +239,43 @@ function initImageControls() {
             points.length = 0;
             lines.length = 0;
             blobs.length = 0;
+            markupItems.length = 0;
+            state.selectedItem = null;
             resetDetectDebug();
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             redraw();
         }
     };
-    pinnedImage.onload = () => redraw();
     baseImage.onerror = () => {
         console.error("Failed to load image.");
         alert("Failed to load the image. Please try a different file.");
     };
-    pinnedImage.onerror = () => {
-        console.error("Failed to load image.");
-        alert("Failed to load the second image. Please try a different file.");
+}
+
+/**
+ * Loads an image file and adds it as a markup overlay, selected and ready to
+ * move in markup mode.
+ * @param {File} file
+ */
+function addOverlayImage(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const overlayCount = markupItems.filter(item => item.kind === 'image').length;
+            const item = { kind: 'image', img, ...defaultOverlayPlacement(baseImage, img, overlayCount) };
+            markupItems.push(item);
+            state.selectedItem = item;
+            setMode('markup');
+            setMarkupTool('select');
+        };
+        img.onerror = () => {
+            console.error(`Failed to load ${file.name}.`);
+            alert(`Failed to load ${file.name}. Please try a different file.`);
+        };
+        img.src = e.target.result;
     };
+    reader.readAsDataURL(file);
 }
 
 /** Wires up blob detection and notes. */

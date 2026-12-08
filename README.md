@@ -10,6 +10,7 @@ Open the page, then:
 - **spore mode**: click four points per spore (long axis, then the width) to measure it; right-click removes a spore
 - **scale mode**: click the two ends of a known distance (e.g. a USAF target), enter its true length in µm and a name to save a calibration
 - pick a calibration from the dropdown to see measurements in µm
+- **markup mode**: draw lines, rectangles (hold Shift for a square), squares and circles; with the arrow tool, drag items to move them, drag their handles to resize, and press Delete or right-click to remove them. **add image** places extra images (e.g. a photo of the fruiting body) that you can move and resize the same way
 - **detect blobs** measures spores automatically; open **detection settings** below the toolbar to tune it, and use its debug view to see the threshold mask or which outlines were kept and why others were rejected
 
 See the [wiki](https://github.com/bradmartin333/spore_viewer/wiki) for details. Calibrations, notes and colors are stored in your browser's local storage.
@@ -32,7 +33,7 @@ npm run build    # production build into dist/
 npm run preview  # serve dist/ locally
 ```
 
-Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `detectCore`, `detectPanel`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
+Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `detectCore`, `detectPanel`, `markup`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
 
 ### deployment
 
@@ -72,9 +73,9 @@ Changes are recorded in [CHANGELOG.md](CHANGELOG.md). To release, add a `## [x.y
 
 ## phase 2
 
-- [ ] image markup
-    - [ ] any number of additional images with any placement
-    - [ ] basic drawing elements (circle, square, line)
+- [x] image markup
+    - [x] any number of additional images with any placement
+    - [x] basic drawing elements (circle, square, line)
 - [x] allow user fine tuning and debugging of blob detection
 - [ ] automatic naming and metadata generation
     - [ ] add database of colors, sizes and shapes

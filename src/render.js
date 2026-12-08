@@ -1,4 +1,5 @@
-import { canvas, ctx, baseImage, pinnedImage, points, lines, blobs, state, detectDebug } from './state.js';
+import { canvas, ctx, baseImage, markupItems, points, lines, blobs, state, detectDebug } from './state.js';
+import { bounds, circleRadius, handles } from './markup.js';
 import { getCanvasColor, getBarColor, getNotes, getActiveCalibration } from './storage.js';
 import { lineLength } from './geometry.js';
 import { calculateBlobData } from './stats.js';
@@ -75,6 +76,50 @@ function drawDetectDebug() {
     } else if (detectDebug.view === 'contours') {
         detectDebug.contours.forEach(c => strokePolygon(c.pts, c.accepted ? 'limegreen' : 'red', 1));
     }
+}
+
+/** Draws one markup item: an overlay image or a shape (2 px on screen). */
+function drawMarkupItem(item) {
+    if (item.kind === 'image') {
+        ctx.drawImage(item.img, item.x, item.y, item.w, item.h);
+        return;
+    }
+    if (item.type === 'line') {
+        strokeLine(item, item.color, 2);
+        return;
+    }
+    ctx.beginPath();
+    if (item.type === 'circle') {
+        ctx.arc(item.x1, item.y1, circleRadius(item), 0, 2 * Math.PI);
+    } else {
+        const b = bounds(item);
+        ctx.rect(b.x, b.y, b.w, b.h);
+    }
+    ctx.strokeStyle = item.color;
+    ctx.lineWidth = 2 / ctx.getTransform().a;
+    ctx.stroke();
+}
+
+/** Outlines the selected markup item and draws its resize handles. */
+function drawSelection() {
+    const item = state.selectedItem;
+    if (!item || state.mode !== 'markup') return;
+    const zoom = ctx.getTransform().a;
+    const b = bounds(item);
+    ctx.save();
+    ctx.setLineDash([4 / zoom, 4 / zoom]);
+    ctx.strokeStyle = '#007BFF';
+    ctx.lineWidth = 1 / zoom;
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+    ctx.restore();
+    const size = 8 / zoom;
+    ctx.fillStyle = 'white';
+    ctx.strokeStyle = '#007BFF';
+    ctx.lineWidth = 1 / zoom;
+    handles(item).forEach(h => {
+        ctx.fillRect(h.x - size / 2, h.y - size / 2, size, size);
+        ctx.strokeRect(h.x - size / 2, h.y - size / 2, size, size);
+    });
 }
 
 /** Tints the help icon green on the first visit and black afterwards. */
@@ -236,6 +281,9 @@ export function redraw() {
     ctx.drawImage(baseImage, 0, 0);
     drawDetectDebug();
 
+    markupItems.forEach(drawMarkupItem);
+    if (state.draftShape) drawMarkupItem(state.draftShape);
+
     ctx.save(); // Save again for drawing elements with zoom/pan
 
     const calibration = getActiveCalibration();
@@ -249,19 +297,12 @@ export function redraw() {
     points.forEach(point => {
         ctx.beginPath();
         ctx.arc(point.x, point.y, 5 / ctx.getTransform().a, 0, 2 * Math.PI); // Adjust radius based on zoom
-        ctx.fillStyle = state.calibrationMode ? 'yellow' : point.idx > 1 ? 'green' : 'red';
+        ctx.fillStyle = state.mode === 'scale' ? 'yellow' : point.idx > 1 ? 'green' : 'red';
         ctx.fill();
         ctx.closePath();
     });
 
-    // Draw the secondary image if it exists
-    // Scale the image to 30% of the base image width and position it at the bottom center
-    if (pinnedImage.src) {
-        const pinnedX = 0.3 * baseImage.width;
-        const pinnedScale = pinnedX / pinnedImage.width;
-        const pinnedY = 0.85 * baseImage.height;
-        ctx.drawImage(pinnedImage, pinnedX, pinnedY, pinnedImage.width * pinnedScale, pinnedImage.height * pinnedScale);
-    }
+    drawSelection();
 
     const barColor = getBarColor();
     const inset = 10;
