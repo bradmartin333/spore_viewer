@@ -4,12 +4,6 @@ All notable changes to spore viewer are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1.0 on. Earlier changes predate version numbers, so they are headed by the date they went live and the pull request that shipped them.
 
-## [Unreleased]
-
-### Security
-
-- Vitest upgraded to 5.1.2 ([#19](https://github.com/bradmartin333/spore_viewer/pull/19), [#20](https://github.com/bradmartin333/spore_viewer/pull/20)), fixing advisories in Vitest, `@vitest/mocker` and `tinypool`. These are test-only tools and are not part of the deployed app.
-
 ## [1.1.0] - 2026-12-08
 
 ### Added
@@ -46,6 +40,10 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 - "detect blobs" could stay stuck on "loading opencv…" if OpenCV failed to start, and each run leaked a little memory.
 - A hovering pen now previews the line being drawn, like a mouse.
 - Stray `</i>` tags in the toolbar markup and a typo in the README.
+
+### Security
+
+- Vitest upgraded to 5.1.2 ([#19](https://github.com/bradmartin333/spore_viewer/pull/19), [#20](https://github.com/bradmartin333/spore_viewer/pull/20)), fixing advisories in Vitest, `@vitest/mocker` and `tinypool`. These are test-only tools and are not part of the deployed app.
 
 Saved calibrations, notes and color settings from earlier versions carry over unchanged. Saved calibrations the app can't read are kept in storage rather than deleted.
 
