@@ -196,13 +196,16 @@ function handleClick(evt) {
         if (!ok) return;
     }
 
-    // The fourth point must make the second line intersect the first
+    // The fourth point must make the second line intersect the first. The
+    // second line is stored with its end made perpendicular to the first, so
+    // test that end rather than the raw click.
     if (points.length === 3) {
+        const end = constrainPerpendicular({ x: pt.x, y: pt.y });
         const intersection = lineSegmentIntersection(
             { x: lines[0].x1, y: lines[0].y1 },
             { x: lines[0].x2, y: lines[0].y2 },
             { x: lines[1].x1, y: lines[1].y1 },
-            { x: pt.x, y: pt.y } // Use the current click as the end of the second line
+            end
         );
         if (!intersection.intersect) return;
     }
@@ -347,8 +350,8 @@ export function initInteraction() {
             const pt = ctx.transformedPoint(lastX, lastY);
             ctx.translate(pt.x - dragStart.x, pt.y - dragStart.y);
             redraw();
-        } else if (evt.pointerType === 'mouse' && !dragStart && points.length % 2 === 1) {
-            // Drawing the second point of a line
+        } else if (evt.pointerType !== 'touch' && !dragStart && points.length % 2 === 1) {
+            // Drawing the second point of a line (mouse or hovering pen)
             updatePendingLine(eventToImagePoint(evt));
             redraw();
         }
