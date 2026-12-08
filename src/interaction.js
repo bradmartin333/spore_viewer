@@ -2,12 +2,7 @@ import { canvas, ctx, baseImage, points, lines, blobs, calibrations, state } fro
 import { lineLength, lineSegmentIntersection, isPointBetweenPerpendiculars } from './geometry.js';
 import { redraw } from './render.js';
 import { addCalibration, setCalibrationMode } from './ui.js';
-
-const ZOOM_STEP = 1.1;
-const MIN_SCALE = 0.1;
-const MAX_SCALE = 10;
-/** One wheel notch zooms by this many steps. */
-const WHEEL_STEPS = 3;
+import { ZOOM_STEP, wheelSteps, clampZoomFactor } from './zoom.js';
 
 /**
  * Enables zooming and panning functionality on the canvas.
@@ -297,8 +292,10 @@ export function initInteraction() {
         lastY = evt.offsetY || (evt.pageY - canvas.offsetTop);
     };
 
-    /** Zooms by `factor` around the canvas point (cx, cy). */
+    /** Zooms by `factor` around the canvas point (cx, cy), within MIN_SCALE..MAX_SCALE. */
     const zoomAt = (factor, cx, cy) => {
+        factor = clampZoomFactor(ctx.getTransform().a, factor);
+        if (factor === 1) return;
         const pt = ctx.transformedPoint(cx, cy);
         ctx.translate(pt.x, pt.y);
         ctx.scale(factor, factor);
@@ -337,9 +334,7 @@ export function initInteraction() {
         }
         if (pointers.size === 2) {
             const { distance: d, cx, cy } = pinchState();
-            const factor = pinchDistance > 0 ? d / pinchDistance : 1;
-            const newScale = ctx.getTransform().a * factor;
-            if (newScale >= MIN_SCALE && newScale <= MAX_SCALE) zoomAt(factor, cx, cy);
+            if (pinchDistance > 0) zoomAt(d / pinchDistance, cx, cy);
             pinchDistance = d;
             return;
         }
@@ -371,11 +366,7 @@ export function initInteraction() {
     canvas.addEventListener('wheel', (evt) => {
         evt.preventDefault();
         if (evt.deltaY) {
-            const steps = evt.deltaY < 0 ? WHEEL_STEPS : -WHEEL_STEPS;
-            const zoomingIn = steps > 0;
-            const newScale = ctx.getTransform().a * Math.pow(ZOOM_STEP, zoomingIn ? 1 : -1);
-            if ((newScale < MIN_SCALE && !zoomingIn) || (newScale > MAX_SCALE && zoomingIn)) return;
-            zoomAt(Math.pow(ZOOM_STEP, steps), lastX, lastY);
+            zoomAt(Math.pow(ZOOM_STEP, wheelSteps(evt.deltaY, evt.deltaMode)), lastX, lastY);
         }
     }, { passive: false });
 
