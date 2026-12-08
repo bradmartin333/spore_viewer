@@ -7,6 +7,7 @@ The app has no version numbers, so each entry is headed by the date it went live
 ## [Unreleased]
 
 ### Added
+
 - Unit tests (Vitest) for geometry, statistics and calibration files.
 - GitHub Actions workflow that runs the tests and build on every push and pull request, and deploys to GitHub Pages from `main`.
 - Touch support: one-finger drag pans, two-finger pinch zooms, tap places points.
@@ -14,6 +15,7 @@ The app has no version numbers, so each entry is headed by the date it went live
 - This changelog, linked from the footer.
 
 ### Changed
+
 - The app is built with Vite and the code is split into ES modules under `src/`.
 - OpenCV is loaded the first time "detect blobs" is clicked instead of at page load, so the page opens faster.
 - The canvas size comes from the CSS variables instead of being hard-coded.
@@ -21,10 +23,12 @@ The app has no version numbers, so each entry is headed by the date it went live
 - The README documents how to use the app, the calibration format, development and deployment.
 
 ### Removed
+
 - The mobile-device warning, now that touch input works.
 - The `tinyurl.com/sporeviewer` line from the data panel, debug logging and commented-out code.
 
 ### Fixed
+
 - Choosing "no calibration" in the dropdown did not clear the active calibration.
 - Uploading calibrations added duplicate entries to the dropdown and accepted entries without a valid `name` and `value`.
 - Corrupt saved calibrations or notes could stop the app from loading.
@@ -37,47 +41,57 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 ## 2026-05-13
 
 ### Added
+
 - GoatCounter page-view analytics.
 
 ## 2025-05-26 ([#16](https://github.com/bradmartin333/spore_viewer/pull/16))
 
 ### Added
+
 - Calibrations for the ELP camera, measured from USAF target images.
 
 ### Changed
+
 - README phases updated: phase 1 complete, phase 2 goals listed.
 
 ## 2025-05-11 ([#15](https://github.com/bradmartin333/spore_viewer/pull/15))
 
 ### Changed
+
 - The page title shows the name of the open image.
 
 ### Fixed
+
 - Opening the same image again now reloads it.
 
 ## 2025-04-22 ([#11](https://github.com/bradmartin333/spore_viewer/pull/11)-[#14](https://github.com/bradmartin333/spore_viewer/pull/14))
 
 ### Changed
+
 - Layout and styling cleanup: consistent spacing and shadows, toolbar button sizing, canvas size from CSS variables, more transparent canvas labels.
 - The help icon is highlighted on a first visit.
 
 ### Fixed
+
 - Cancelling the second-image file picker now clears the second image.
 
 ## 2025-04-21 ([#5](https://github.com/bradmartin333/spore_viewer/pull/5)-[#10](https://github.com/bradmartin333/spore_viewer/pull/10))
 
 ### Added
+
 - User notes, saved in the browser.
 - A second, fixed image in the foreground of the canvas.
 - Blob detection (OpenCV) that finds spores and measures them automatically ([#9](https://github.com/bradmartin333/spore_viewer/pull/9)).
 
 ### Changed
+
 - Measurements and blob statistics use the active calibration.
 - Zoom is limited to a sensible range.
 
 ## 2025-04-20 ([#2](https://github.com/bradmartin333/spore_viewer/pull/2)-[#4](https://github.com/bradmartin333/spore_viewer/pull/4))
 
 ### Added
+
 - Scale mode: create calibrations from two points and a known distance, save them in the browser, pick the active one, and download/upload them as JSON.
 - Dynamic scale bar, with its color and the canvas background color saved in the browser.
 - Data panel with spore length, width and Q statistics ([#3](https://github.com/bradmartin333/spore_viewer/pull/3)).
@@ -86,4 +100,5 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 ## 2025-04-04 ([#1](https://github.com/bradmartin333/spore_viewer/pull/1))
 
 ### Added
+
 - First web version: open an image in a pan/zoom canvas, draw points, and switch between spore and scale modes.
