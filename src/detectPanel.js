@@ -23,7 +23,7 @@ const FIELDS = [
     { key: 'minAreaFraction', label: 'min area (% of image)', scale: 100, digits: 3 },
     { key: 'maxAreaFraction', label: 'max area (% of image)', scale: 100, digits: 1 },
     { key: 'minCircularity', label: 'min circularity (0-1)', scale: 1, digits: 2 },
-    { key: 'perpendicularTolerance', label: 'perpendicular tolerance (°)', scale: 180 / Math.PI, digits: 0 },
+    { key: 'perpendicularTolerance', label: 'right-angle tolerance (°)', scale: 180 / Math.PI, digits: 0 },
     { key: 'perpendicularLengthFactor', label: 'width line factor', scale: 1, digits: 2 },
 ];
 
