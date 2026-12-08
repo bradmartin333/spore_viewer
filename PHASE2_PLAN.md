@@ -127,3 +127,37 @@ Order: **PR 1 detection tuning → PR 2 markup → PR 3 naming/database.** The o
   - **PR 2**: add three images and confirm they cascade. Move, resize and delete each one. Draw a line, a square and a circle at different zoom levels; strokes should keep the same width on screen. Confirm pinch and pan still work on touch, that spore mode measuring and calibration are unchanged, and that opening a new image clears the markup.
   - **PR 3**: calibrate, measure about 5 spores and confirm the description string and Q class. Pick a print color and confirm the candidates update. Export JSON/CSV and PNG and check the filenames. Confirm "contribute" opens a prefilled issue, but don't submit it.
 - Run `node scripts/scrape-species.mjs` once, check a sample of entries against their Wikipedia articles, and commit the output.
+
+---
+
+## Handoff notes (2026-12-08)
+
+Everything from phase 2 is pushed to `develop` (up to `98bdec5`). All 119 tests pass, `npm run build` succeeds, and each feature was checked in headless Edge with simulated clicks.
+
+### What shipped
+
+- **Detection settings:** a panel with a slider and number box for each detection setting, saved in the browser. Detection re-runs automatically (250 ms after the last change). The debug view shows either the threshold mask or every outline found, green if kept and red if rejected, with a count of rejections by reason. Pure logic is in `src/detectCore.js`; the panel is `src/detectPanel.js`.
+- **Markup mode:** "add image" adds any number of overlay images (you can pick several at once). You can draw lines, rectangles (Shift for a square), squares and circles. With the select tool you can move or resize items; Delete/Backspace or right-click removes them. Images keep their proportions when resized. Geometry is in `src/markup.js`. `state.calibrationMode` became `state.mode` (`'spore' | 'scale' | 'markup'`).
+- **Spore description panel:**
+  - **Description:** the standard description that updates as you measure, e.g. `10.5–10.9 × 6.6 µm, Q = 1.59–1.66, Qm = 1.63, oblong, n = 4`. You can add the spore print color from a dropdown.
+  - **Possible species:** with a calibration selected, it lists the closest species, each linking to its Wikipedia article. Equal fits are ordered by closeness to the middle of each species' range.
+  - **Exports:** "export data" downloads JSON and CSV, and "save image" downloads a PNG, both named after the image and the average spore size.
+  - **Contribute:** opens a prefilled GitHub issue with the `species-data` label. There is also `.github/ISSUE_TEMPLATE/species-data.md` for adding entries by hand.
+  - Code: `src/describe.js`, `src/describePanel.js`, `src/speciesDb.js`, `src/download.js`.
+- **Species data:** `public/species.json` holds 535 species taken from 1,871 English Wikipedia articles that have a "mycological characteristics" box (CC BY-SA, each entry links its source article). Rebuild it with `node scripts/scrape-species.mjs`, or add `--limit 100` for a quick trial. The parsers are in `scripts/lib/parseSpores.js`.
+
+### Things to check
+
+- **Species data accuracy:** the spore sizes are read automatically from article text and are mostly right, but some look wrong. For example, *Psilocybe aztecorum* came out at 6–7.5 × 6–7 µm, which looks too round. Spot-check entries against their articles. Matches are suggestions, not an identification; the README says the same.
+- **Departures from the plan:**
+  - Overlay images and shapes share one list (`markupItems`), so they stack in the order they were added. There are not separate lists for images and shapes.
+  - Each added overlay is offset up and to the right of the last one rather than downward, so it stays on the image.
+- **Not tested on real hardware:** pinch-zooming and panning in markup mode on a touch screen, and the actual file downloads (JSON/CSV/PNG) in a desktop browser.
+- **Contribute label:** the `species-data` label must exist in the GitHub repo, or GitHub drops it from prefilled issues.
+
+### Still open
+
+- [ ] Release 1.2.0: rename `## [Unreleased]` in CHANGELOG.md to `## [1.2.0] - <date>`, bump `package.json`, and update the compare links at the bottom.
+- [ ] Update the wiki for markup mode, detection settings and the description panel.
+- [ ] Open a pull request from `develop` to `main` (merging deploys to GitHub Pages).
+- [ ] Create the `species-data` label on GitHub.
