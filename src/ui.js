@@ -1,9 +1,9 @@
 import { canvas, baseImage, pinnedImage, points, lines, blobs, calibrations, state, INITIAL_IMAGE } from './state.js';
 import {
-    loadCalibrations, saveCalibrations, getActiveCalibrationName, setActiveCalibrationName,
+    loadCalibrations, saveCalibrations, replaceStoredCalibrations, getActiveCalibrationName, setActiveCalibrationName,
     getCanvasColor, getBarColor, setCanvasColor, setBarColor, addNote, clearNotes, clearAllStoredData
 } from './storage.js';
-import { isValidCalibration } from './calibration.js';
+import { normalizeCalibration } from './calibration.js';
 import { redraw } from './render.js';
 import { detectBlobs } from './detect.js';
 
@@ -56,9 +56,7 @@ export function addCalibration(name, pxPerMicron) {
  * @param {{name: string, value: number}[]} items
  */
 function replaceCalibrations(items) {
-    calibrations.length = 0;
-    calibrations.push(...items);
-    saveCalibrations();
+    replaceStoredCalibrations(items);
     if (!calibrations.some(c => c.name === getActiveCalibrationName())) {
         setActiveCalibrationName(null);
     }
@@ -108,12 +106,18 @@ function initCalibrationControls() {
         reader.onload = (e) => {
             try {
                 const data = JSON.parse(e.target.result);
-                if (Array.isArray(data) && data.length > 0 && data.every(isValidCalibration)) {
-                    replaceCalibrations(data);
-                    alert("Calibrations uploaded successfully.");
-                } else {
+                const items = Array.isArray(data) ? data.map(normalizeCalibration) : null;
+                if (!items || items.includes(null)) {
                     alert("Invalid calibration file. Expected a JSON array of {\"name\": string, \"value\": number} entries.");
+                    return;
                 }
+                // An empty file (downloaded with no calibrations) clears them all
+                if (items.length === 0 && calibrations.length > 0 &&
+                    !confirm("This file has no calibrations. Uploading it removes all of your calibrations. Continue?")) {
+                    return;
+                }
+                replaceCalibrations(items);
+                alert("Calibrations uploaded successfully.");
             } catch (error) {
                 alert("Error reading file: " + error.message);
             }

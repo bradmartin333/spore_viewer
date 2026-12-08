@@ -1,5 +1,5 @@
 import { calibrations } from './state.js';
-import { isValidCalibration } from './calibration.js';
+import { normalizeCalibration } from './calibration.js';
 
 /**
  * localStorage keys. These are persisted in users' browsers, so they must not
@@ -54,21 +54,51 @@ export const addNote = (note) => localStorage.setItem(KEYS.notes, JSON.stringify
 export const clearNotes = () => localStorage.removeItem(KEYS.notes);
 
 /**
- * Loads the saved calibrations into the shared calibrations array, skipping
- * invalid entries. Initialises the stored value if none exists.
+ * Saved entries that could not be read as calibrations. They are not shown,
+ * but are written back on every save so that no saved data is ever lost.
+ */
+const unreadableCalibrations = [];
+
+/**
+ * Loads the saved calibrations into the shared calibrations array. Entries
+ * saved by older versions in a looser shape are converted; entries that
+ * cannot be read are kept aside (see unreadableCalibrations).
+ * Initialises the stored value if none exists.
  */
 export function loadCalibrations() {
     const stored = readStoredJSON(KEYS.calibrations, null);
     if (Array.isArray(stored)) {
-        calibrations.push(...stored.filter(isValidCalibration));
+        stored.forEach(entry => {
+            const calibration = normalizeCalibration(entry);
+            if (calibration) {
+                calibrations.push(calibration);
+            } else {
+                unreadableCalibrations.push(entry);
+            }
+        });
+        if (unreadableCalibrations.length > 0) {
+            console.warn('Skipping unreadable saved calibrations (kept in storage):', unreadableCalibrations);
+        }
     } else {
         saveCalibrations();
     }
 }
 
-/** Persists the shared calibrations array. */
+/** Persists the shared calibrations array, plus any unreadable saved entries. */
 export function saveCalibrations() {
-    localStorage.setItem(KEYS.calibrations, JSON.stringify(calibrations));
+    localStorage.setItem(KEYS.calibrations, JSON.stringify([...calibrations, ...unreadableCalibrations]));
+}
+
+/**
+ * Replaces every saved calibration, including unreadable ones: used when the
+ * user uploads a calibration file, which is meant to replace them all.
+ * @param {{name: string, value: number}[]} items
+ */
+export function replaceStoredCalibrations(items) {
+    unreadableCalibrations.length = 0;
+    calibrations.length = 0;
+    calibrations.push(...items);
+    saveCalibrations();
 }
 
 /** @returns {string|null} The name of the active calibration, if one is set. */
