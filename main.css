@@ -197,3 +197,8 @@ footer .fa-circle-question:hover {
     color: var(--light-purple);
     cursor: pointer;
 }
+
+footer .fa-clock-rotate-left:hover {
+    color: var(--light-red);
+    cursor: pointer;
+}

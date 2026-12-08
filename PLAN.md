@@ -15,12 +15,12 @@ Static vanilla-JS microscopy measuring app (main.js 1429 lines, no build, no tes
 - [x] 6. **Tests (Vitest)** for geometry and stats; fixture-based check using `test/elp_usaf_target/calibrations.json`.
 - [x] 7. **Accessibility quick wins**: `aria-label`/`title` on icon buttons, canvas `role="img"`/label, pointer events for touch (replace mobile `alert`).
 - [x] 8. **Move ELP calibrations** out of `test/` to `calibrations/elp.json` (keep format); document in README, plus run/deploy instructions.
-- [ ] 9. **Phase 2 features** (separate commits each):
+- [~] 9. **Phase 2 features**: skipped for now, stays on the README roadmap. (separate commits each):
    a. Multiple pinned images with arbitrary placement (generalize `pinnedImage` to an array in state; drag to place/scale; keep legacy single-image behavior).
    b. Shapes: circle, square, line markup tools (new mode in interaction.js, drawn in render.js).
    c. Blob-detection tuning panel exposing the named constants from step 5 with live re-run.
    (Automatic naming/metadata database stays deferred; README unchecked.)
-- [ ] 10. **Changelog**: add `CHANGELOG.md` (Keep a Changelog format, seeded from git history/PRs #1-#16 plus this work, updated per step). Add a footer icon link (e.g. `fa-solid fa-clock-rotate-left`, with `aria-label`/`title`) in `index.html` `.footer-links` next to the wiki link, pointing to `https://github.com/bradmartin333/spore_viewer/blob/main/CHANGELOG.md`; add matching hover style in `main.css` following the existing `footer .fa-*:hover` pattern (:185-195).
+- [x] 10. **Changelog**: add `CHANGELOG.md` (Keep a Changelog format, seeded from git history/PRs #1-#16 plus this work, updated per step). Add a footer icon link (e.g. `fa-solid fa-clock-rotate-left`, with `aria-label`/`title`) in `index.html` `.footer-links` next to the wiki link, pointing to `https://github.com/bradmartin333/spore_viewer/blob/main/CHANGELOG.md`; add matching hover style in `main.css` following the existing `footer .fa-*:hover` pattern (:185-195).
 11. Update README phase checklist.
 
 ## Critical files
