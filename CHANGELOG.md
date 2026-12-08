@@ -30,13 +30,18 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 ### Fixed
 
 - Choosing "no calibration" in the dropdown did not clear the active calibration.
-- Uploading calibrations added duplicate entries to the dropdown and accepted entries without a valid `name` and `value`.
+- Uploading calibrations added duplicate entries to the dropdown and accepted entries without a valid `name` and `value`. Values written as numbers in quotes (e.g. `"2.5"`) are still accepted, and an empty file now clears all calibrations after asking.
 - Corrupt saved calibrations or notes could stop the app from loading.
-- Zooming used the deprecated `mousewheel`/`DOMMouseScroll` events instead of `wheel`.
+- Zooming used the deprecated `mousewheel`/`DOMMouseScroll` events instead of `wheel`; zoom now follows the scroll amount, so trackpads zoom smoothly, and stays within the 0.1x-10x limits.
 - Images that fail to load now show a message.
+- A spore could be saved with a width line that did not cross its length line.
+- The first-visit welcome message disappeared on the first mouse move.
+- Using the toolbar before the page finished loading caused an error.
+- "detect blobs" could stay stuck on "loading opencv…" if OpenCV failed to start, and each run leaked a little memory.
+- A hovering pen now previews the line being drawn, like a mouse.
 - Stray `</i>` tags in the toolbar markup and a typo in the README.
 
-Saved calibrations, notes and color settings from earlier versions carry over unchanged.
+Saved calibrations, notes and color settings from earlier versions carry over unchanged. Saved calibrations the app can't read are kept in storage rather than deleted.
 
 ## 2026-05-13
 
