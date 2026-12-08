@@ -80,7 +80,8 @@ function buildField({ key, label, scale, digits }) {
 
     const labelEl = document.createElement('label');
     labelEl.htmlFor = id;
-    labelEl.textContent = label;
+    // Keep a trailing unit such as "(°)" on the same line as the word before it
+    labelEl.textContent = label.replace(/ (\([^)]*\))$/, ' $1');
 
     const range = document.createElement('input');
     range.type = 'range';
