@@ -2,6 +2,43 @@
 
 tooling for fungal microscopy
 
+## using the app
+
+Open the page, then:
+
+- **open image** (image icon) to load a micrograph, scroll or pinch to zoom, drag to pan
+- **spore mode**: click four points per spore (long axis, then the width) to measure it; right-click removes a spore
+- **scale mode**: click the two ends of a known distance (e.g. a USAF target), enter its true length in µm and a name to save a calibration
+- pick a calibration from the dropdown to see measurements in µm
+
+See the [wiki](https://github.com/bradmartin333/spore_viewer/wiki) for details. Calibrations, notes and colors are stored in your browser's local storage.
+
+### calibrations
+
+Calibrations are JSON arrays of `{ "name": string, "value": number }`, where `value` is pixels per micrometer. Use the download/upload buttons to move them between browsers.
+
+`calibrations/elp.json` holds calibrations for the ELP camera (4x-60x objectives, i.e. the 40x-600x total magnifications); upload it to start from those. The USAF target images they were measured from are in `test/elp_usaf_target/`.
+
+## development
+
+Requires Node.js 20 or newer.
+
+```sh
+npm install
+npm run dev      # dev server with hot reload
+npm test         # unit tests (Vitest)
+npm run build    # production build into dist/
+npm run preview  # serve dist/ locally
+```
+
+Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
+
+### deployment
+
+`.github/workflows/deploy.yml` runs the tests and build on every push and pull request, and deploys `dist/` to GitHub Pages when `main` is updated. In the repository settings, Pages > Source must be set to **GitHub Actions**.
+
+Changes are recorded in [CHANGELOG.md](CHANGELOG.md). To release, add a `## [x.y.z] - date` section there and set the same `version` in `package.json` (a test checks they match); the footer shows that version.
+
 ## phase 1
 
 - [x] open images in pan/zoom canvas
@@ -23,11 +60,20 @@ tooling for fungal microscopy
 - [x] add development button for detecting blobs
 - [x] write wiki documentation
 
+## maintenance
+
+- [x] fix calibration dropdown, upload and storage bugs
+- [x] build with Vite, split the code into ES modules
+- [x] unit tests and CI with automatic GitHub Pages deploys
+- [x] load OpenCV only when blob detection is used
+- [x] touch input and accessible labels
+- [x] changelog
+
 ## phase 2
 
 - [ ] image markup
     - [ ] any number of additional images with any placement
-    - [ ] basic drawing elements (cirlce, square, line)
+    - [ ] basic drawing elements (circle, square, line)
 - [ ] allow user fine tuning and debugging of blob detection
 - [ ] automatic naming and metadata generation
     - [ ] add database of colors, sizes and shapes
