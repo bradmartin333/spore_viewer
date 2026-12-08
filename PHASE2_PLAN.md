@@ -1,5 +1,13 @@
 # Phase 2: blob detection tuning, image markup, spore naming/metadata
 
+## Status (2026-12-08)
+
+- [x] PR 1: detection tuning (`2732976`, fixes `5e9b3b4`, `a8f5bf3`)
+- [x] PR 2: markup (`7f67743`)
+- [x] PR 3: description, species data, contributions (`bcc3873`, `44572da`)
+- [ ] Release 1.2.0 (rename `## [Unreleased]`, bump package.json)
+- [ ] Update the wiki
+
 ## Context
 README "phase 2" lists three goals that are still open: (a) image markup (any number of overlay images anywhere, circle/square/line shapes), (b) letting users tune and debug blob detection, and (c) automatic naming/metadata from a database of spore colors, sizes and shapes, with user contributions. v1.1.0 split the app into ES modules with Vitest and CI, so each goal can now ship as its own PR from `develop`, with pure logic in testable modules.
 
