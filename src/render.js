@@ -1,5 +1,5 @@
 import { canvas, ctx, baseImage, pinnedImage, points, lines, blobs, state } from './state.js';
-import { getCanvasColor, getBarColor, getNotes, getActiveCalibration, consumeFirstVisit } from './storage.js';
+import { getCanvasColor, getBarColor, getNotes, getActiveCalibration } from './storage.js';
 import { lineLength } from './geometry.js';
 import { calculateBlobData } from './stats.js';
 
@@ -118,11 +118,16 @@ function drawScaleBar(calibration, barColor, inset) {
 
 /** Builds the text shown in the bottom-right data panel. */
 function buildDataString(calibration) {
-    let dataString = getNotes().map(note => note + "\n").join('');
+    const notes = getNotes();
+    let dataString = notes.map(note => note + "\n").join('');
 
-    const firstVisit = consumeFirstVisit();
-    updateHelpIcon(firstVisit);
-    if (firstVisit) {
+    // On a first visit the welcome stays up until the user measures a spore
+    // or adds a note
+    if (blobs.length > 0 || notes.length > 0) {
+        state.firstVisit = false;
+    }
+    updateHelpIcon(state.firstVisit);
+    if (state.firstVisit) {
         dataString = "welcome to spore viewer!\n" +
             "click the ? below to learn how to use this tool";
     } else if (blobs.length > 0) {
@@ -169,6 +174,10 @@ function drawDataPanel(dataString, canvasColor, barColor, inset) {
  * Redraws the canvas with the current image, transformations, and drawn elements.
  */
 export function redraw() {
+    // Nothing can be drawn until trackTransforms has run (on window load);
+    // initInteraction redraws once it has
+    if (!ctx.transformedPoint) return;
+
     // Clear the canvas based on the current transformation
     const p1 = ctx.transformedPoint(0, 0);
     const p2 = ctx.transformedPoint(canvas.width, canvas.height);

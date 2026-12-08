@@ -1,6 +1,10 @@
-import { baseImage, INITIAL_IMAGE } from './state.js';
+import { baseImage, state, INITIAL_IMAGE } from './state.js';
+import { consumeFirstVisit } from './storage.js';
 import { initUI } from './ui.js';
 import { initInteraction } from './interaction.js';
+
+// Checked once per page load: consumeFirstVisit marks the visit as seen
+state.firstVisit = consumeFirstVisit();
 
 // Module scripts run after the document has been parsed, so the DOM is ready.
 initUI();

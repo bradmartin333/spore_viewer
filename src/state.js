@@ -51,4 +51,6 @@ export const state = {
     opencvInitialized: false,
     /** True while "scale mode" (calibration) is active rather than "spore mode". */
     calibrationMode: false,
+    /** True on a first visit until the user measures a spore or adds a note (shows the welcome). */
+    firstVisit: false,
 };
