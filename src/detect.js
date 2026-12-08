@@ -25,6 +25,12 @@ export const DETECT_DEFAULTS = Object.freeze({
 });
 
 /**
+ * How long OpenCV may take to start after opencv.js has downloaded. The
+ * download itself is not timed, since it can be slow on a poor connection.
+ */
+const OPENCV_INIT_TIMEOUT_MS = 30000;
+
+/**
  * Lazily loads the (large) OpenCV build the first time it is needed.
  * Resolves true once OpenCV is ready; alerts and resolves false on failure.
  * @returns {Promise<boolean>}
@@ -34,16 +40,29 @@ export function ensureOpenCV() {
     if (state.opencvInitialized) return Promise.resolve(true);
     if (!opencvPromise) {
         opencvPromise = new Promise((resolve, reject) => {
-            // https://emscripten.org/docs/api_reference/module.html#Module.onRuntimeInitialized
+            const script = document.createElement('script');
+            let timer = null;
+            const fail = (error) => {
+                clearTimeout(timer);
+                if (state.opencvInitialized) return; // already started
+                script.remove(); // a retry adds a fresh script
+                reject(error);
+            };
+            // https://emscripten.org/docs/api_reference/module.html
             window.Module = {
                 onRuntimeInitialized() {
+                    clearTimeout(timer);
                     state.opencvInitialized = true;
                     resolve();
-                }
+                },
+                onAbort: (reason) => fail(new Error(`OpenCV aborted: ${reason}`)),
             };
-            const script = document.createElement('script');
             script.src = `${import.meta.env.BASE_URL}opencv.js`;
-            script.onerror = () => reject(new Error('Failed to load opencv.js'));
+            script.onload = () => {
+                if (state.opencvInitialized) return;
+                timer = setTimeout(() => fail(new Error('OpenCV did not start in time')), OPENCV_INIT_TIMEOUT_MS);
+            };
+            script.onerror = () => fail(new Error('Failed to load opencv.js'));
             document.head.appendChild(script);
         });
     }
@@ -162,12 +181,13 @@ export async function detectBlobs(params = DETECT_DEFAULTS) {
     const dst = new cv.Mat();
     const contours = new cv.MatVector();
     const hierarchy = new cv.Mat();
+    const dilateKernel = new cv.Mat(); // empty: the default 3x3 kernel
     try {
         const imageArea = baseImage.width * baseImage.height;
         cv.cvtColor(src, dst, cv.COLOR_RGBA2GRAY, 0); // Convert the image to grayscale
         cv.GaussianBlur(dst, dst, new cv.Size(params.blurKernel, params.blurKernel), 0, 0, cv.BORDER_DEFAULT);
         cv.threshold(dst, dst, params.threshold, 255, cv.THRESH_BINARY);
-        cv.dilate(dst, dst, new cv.Mat(), new cv.Point(-1, -1), params.dilateIterations, 1, new cv.Scalar(0));
+        cv.dilate(dst, dst, dilateKernel,new cv.Point(-1, -1), params.dilateIterations, 1, new cv.Scalar(0));
         cv.findContours(dst, contours, hierarchy, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE);
 
         for (let i = 0; i < contours.size(); ++i) {
@@ -193,6 +213,7 @@ export async function detectBlobs(params = DETECT_DEFAULTS) {
         dst.delete();
         contours.delete();
         hierarchy.delete();
+        dilateKernel.delete();
         tempCanvas.remove();
     }
 
