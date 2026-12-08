@@ -37,7 +37,7 @@ Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `ren
 
 `.github/workflows/deploy.yml` runs the tests and build on every push and pull request, and deploys `dist/` to GitHub Pages when `main` is updated. In the repository settings, Pages > Source must be set to **GitHub Actions**.
 
-Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+Changes are recorded in [CHANGELOG.md](CHANGELOG.md). To release, add a `## [x.y.z] - date` section there and set the same `version` in `package.json` (a test checks they match); the footer shows that version.
 
 ## phase 1
 

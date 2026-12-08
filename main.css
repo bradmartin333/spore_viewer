@@ -198,7 +198,19 @@ footer .fa-circle-question:hover {
     cursor: pointer;
 }
 
-footer .fa-clock-rotate-left:hover {
+footer .version-link {
+    vertical-align: middle;
+    margin: 0 10px;
+    padding: 0.15em 0.6em;
+    border: 2px solid black;
+    border-radius: var(--border-radius);
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+footer .version-link:hover {
+    border-color: var(--light-red);
     color: var(--light-red);
-    cursor: pointer;
 }

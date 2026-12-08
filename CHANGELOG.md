@@ -2,9 +2,9 @@
 
 All notable changes to spore viewer are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-The app has no version numbers, so each entry is headed by the date it went live and the pull request that shipped it.
+The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1.0 on. Earlier changes predate version numbers, so they are headed by the date they went live and the pull request that shipped them.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-08
 
 ### Added
 
@@ -12,7 +12,7 @@ The app has no version numbers, so each entry is headed by the date it went live
 - GitHub Actions workflow that runs the tests and build on every push and pull request, and deploys to GitHub Pages from `main`.
 - Touch support: one-finger drag pans, two-finger pinch zooms, tap places points.
 - Labels and tooltips on all icon buttons and footer links, and an accessible label on the canvas.
-- This changelog, linked from the footer.
+- This changelog, and a version number in the footer that links to it.
 
 ### Changed
 
@@ -102,3 +102,5 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 ### Added
 
 - First web version: open an image in a pan/zoom canvas, draw points, and switch between spore and scale modes.
+
+[1.1.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v1.1.0
