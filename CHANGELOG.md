@@ -8,7 +8,7 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 
 ### Security
 
-- Vitest upgraded to 5.1.2 ([#19](https://github.com/bradmartin333/spore_viewer/pull/19)), fixing advisories in Vitest, `@vitest/mocker` and `tinypool`. These are test-only tools and are not part of the deployed app.
+- Vitest upgraded to 5.1.2 ([#19](https://github.com/bradmartin333/spore_viewer/pull/19), [#20](https://github.com/bradmartin333/spore_viewer/pull/20)), fixing advisories in Vitest, `@vitest/mocker` and `tinypool`. These are test-only tools and are not part of the deployed app.
 
 ## [1.1.0] - 2026-12-08
 
