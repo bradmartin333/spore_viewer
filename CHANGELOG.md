@@ -41,6 +41,10 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 - A hovering pen now previews the line being drawn, like a mouse.
 - Stray `</i>` tags in the toolbar markup and a typo in the README.
 
+### Security
+
+- Vitest upgraded to 5.1.2 ([#19](https://github.com/bradmartin333/spore_viewer/pull/19), [#20](https://github.com/bradmartin333/spore_viewer/pull/20)), fixing advisories in Vitest, `@vitest/mocker` and `tinypool`. These are test-only tools and are not part of the deployed app.
+
 Saved calibrations, notes and color settings from earlier versions carry over unchanged. Saved calibrations the app can't read are kept in storage rather than deleted.
 
 ## 2026-05-13
@@ -108,4 +112,5 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 
 - First web version: open an image in a pan/zoom canvas, draw points, and switch between spore and scale modes.
 
+[Unreleased]: https://github.com/bradmartin333/spore_viewer/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v1.1.0
