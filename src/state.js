@@ -55,6 +55,9 @@ export const calibrations = [];
  */
 export const detectDebug = { mask: null, contours: [], view: 'none' };
 
+/** Functions called after every redraw (e.g. to refresh the description panel). */
+export const redrawListeners = [];
+
 /** Small mutable flags. */
 export const state = {
     /** True once opencv.js has finished initialising. */
@@ -69,6 +72,8 @@ export const state = {
     selectedItem: null,
     /** The shape being drawn (shown as a preview), or null. */
     draftShape: null,
+    /** The file name of the open image (the start image is "spores"). */
+    imageName: 'spores',
     /** True on a first visit until the user measures a spore or adds a note (shows the welcome). */
     firstVisit: false,
 };

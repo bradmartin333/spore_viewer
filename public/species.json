@@ -1,0 +1,5851 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-08",
+ "source": "English Wikipedia articles with a mycological characteristics box",
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); see each entry's source",
+ "species": [
+  {
+   "name": "Agaricus abruptibulbus",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_abruptibulbus"
+  },
+  {
+   "name": "Agaricus albolutescens",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_albolutescens"
+  },
+  {
+   "name": "Agaricus arorae",
+   "lengthMin": 4,
+   "lengthMax": 5.5,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_arorae"
+  },
+  {
+   "name": "Agaricus augustus",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_augustus"
+  },
+  {
+   "name": "Agaricus benesii",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_benesii"
+  },
+  {
+   "name": "Agaricus bernardii",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_bernardii"
+  },
+  {
+   "name": "Agaricus bitorquis",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_bitorquis"
+  },
+  {
+   "name": "Agaricus brunneofibrillosus",
+   "lengthMin": 5,
+   "lengthMax": 6.5,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_brunneofibrillosus"
+  },
+  {
+   "name": "Agaricus dulcidulus",
+   "lengthMin": 4.5,
+   "lengthMax": 6,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_dulcidulus"
+  },
+  {
+   "name": "Agaricus excellens",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "purple-black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_excellens"
+  },
+  {
+   "name": "Agaricus hondensis",
+   "lengthMin": 5.8,
+   "lengthMax": 7.3,
+   "widthMin": 3.7,
+   "widthMax": 4.4,
+   "printColor": [
+    "brown",
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_hondensis"
+  },
+  {
+   "name": "Agaricus lilaceps",
+   "lengthMin": 5,
+   "lengthMax": 6.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_lilaceps"
+  },
+  {
+   "name": "Agaricus macrosporus",
+   "lengthMin": 12,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_macrosporus"
+  },
+  {
+   "name": "Agaricus moelleri",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_moelleri"
+  },
+  {
+   "name": "Agaricus pattersoniae",
+   "lengthMin": 7,
+   "lengthMax": 8.5,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_pattersoniae"
+  },
+  {
+   "name": "Agaricus placomyces",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_placomyces"
+  },
+  {
+   "name": "Agaricus pocillator",
+   "lengthMin": 4.5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 3.8,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_pocillator"
+  },
+  {
+   "name": "Agaricus semotus",
+   "lengthMin": 4.5,
+   "lengthMax": 5.5,
+   "widthMin": 3,
+   "widthMax": 3.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_semotus"
+  },
+  {
+   "name": "Agaricus subrufescens",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_subrufescens"
+  },
+  {
+   "name": "Agaricus xanthodermus",
+   "lengthMin": 6,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agaricus_xanthodermus"
+  },
+  {
+   "name": "Agrocybe arvalis",
+   "lengthMin": 9,
+   "lengthMax": 10.5,
+   "widthMin": 5.2,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agrocybe_arvalis"
+  },
+  {
+   "name": "Agrocybe praecox",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agrocybe_praecox"
+  },
+  {
+   "name": "Agrocybe putaminum",
+   "lengthMin": 10,
+   "lengthMax": 12,
+   "widthMin": 5,
+   "widthMax": 9,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agrocybe_putaminum"
+  },
+  {
+   "name": "Albatrellus subrubescens",
+   "lengthMin": 3.4,
+   "lengthMax": 4.7,
+   "widthMin": 2.2,
+   "widthMax": 3.4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Albatrellus_subrubescens"
+  },
+  {
+   "name": "Amanita abrupta",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 5.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_abrupta"
+  },
+  {
+   "name": "Amanita albocreata",
+   "lengthMin": 7.7,
+   "lengthMax": 9.5,
+   "widthMin": 6.6,
+   "widthMax": 8.4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_albocreata"
+  },
+  {
+   "name": "Amanita altipes",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 7.5,
+   "widthMax": 9.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_altipes"
+  },
+  {
+   "name": "Amanita arenicola",
+   "lengthMin": 9,
+   "lengthMax": 12.5,
+   "widthMin": 7,
+   "widthMax": 10,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_arenicola"
+  },
+  {
+   "name": "Amanita arocheae",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 6.8,
+   "widthMax": 9.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_arocheae"
+  },
+  {
+   "name": "Amanita atkinsoniana",
+   "lengthMin": 9,
+   "lengthMax": 12.5,
+   "widthMin": 5.5,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_atkinsoniana"
+  },
+  {
+   "name": "Amanita australis",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 8,
+   "widthMax": 10.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_australis"
+  },
+  {
+   "name": "Amanita bisporigera",
+   "lengthMin": 7.8,
+   "lengthMax": 9.6,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_bisporigera"
+  },
+  {
+   "name": "Amanita brunnescens",
+   "lengthMin": 8,
+   "lengthMax": 9.2,
+   "widthMin": 7.2,
+   "widthMax": 8.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_brunnescens"
+  },
+  {
+   "name": "Amanita crocea",
+   "lengthMin": 9.4,
+   "lengthMax": 11.8,
+   "widthMin": 8.5,
+   "widthMax": 11,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_crocea"
+  },
+  {
+   "name": "Amanita exitialis",
+   "lengthMin": 9.5,
+   "lengthMax": 12,
+   "widthMin": 9,
+   "widthMax": 11.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_exitialis"
+  },
+  {
+   "name": "Amanita flavoconia",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_flavoconia"
+  },
+  {
+   "name": "Amanita flavorubens",
+   "lengthMin": 7.8,
+   "lengthMax": 11,
+   "widthMin": 5.4,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_flavorubens"
+  },
+  {
+   "name": "Amanita fuliginea",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 7,
+   "widthMax": 9.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_fuliginea"
+  },
+  {
+   "name": "Amanita fulva",
+   "lengthMin": 12,
+   "lengthMax": 12,
+   "widthMin": 9,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_fulva"
+  },
+  {
+   "name": "Amanita gemmata",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 6.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_gemmata"
+  },
+  {
+   "name": "Amanita jacksonii",
+   "lengthMin": 7.8,
+   "lengthMax": 9.8,
+   "widthMin": 5.8,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_jacksonii"
+  },
+  {
+   "name": "Amanita manginiana",
+   "lengthMin": 7,
+   "lengthMax": 8,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_manginiana"
+  },
+  {
+   "name": "Amanita multisquamosa",
+   "lengthMin": 7,
+   "lengthMax": 11.2,
+   "widthMin": 5.6,
+   "widthMax": 8.4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_multisquamosa"
+  },
+  {
+   "name": "Amanita muscaria",
+   "lengthMin": 9,
+   "lengthMax": 13,
+   "widthMin": 6.5,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_muscaria"
+  },
+  {
+   "name": "Amanita nehuta",
+   "lengthMin": 6.5,
+   "lengthMax": 9,
+   "widthMin": 5.5,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_nehuta"
+  },
+  {
+   "name": "Amanita nothofagi",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 7.5,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_nothofagi"
+  },
+  {
+   "name": "Amanita ocreata",
+   "lengthMin": 9,
+   "lengthMax": 14,
+   "widthMin": 7,
+   "widthMax": 10,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_ocreata"
+  },
+  {
+   "name": "Amanita onusta",
+   "lengthMin": 8.3,
+   "lengthMax": 11.6,
+   "widthMin": 4.9,
+   "widthMax": 6.6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_onusta"
+  },
+  {
+   "name": "Amanita orientifulva",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 9.5,
+   "widthMax": 13,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_orientifulva"
+  },
+  {
+   "name": "Amanita ovoidea",
+   "lengthMin": 10,
+   "lengthMax": 12,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_ovoidea"
+  },
+  {
+   "name": "Amanita parcivolvata",
+   "lengthMin": 9.1,
+   "lengthMax": 11.5,
+   "widthMin": 6.3,
+   "widthMax": 7.9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_parcivolvata"
+  },
+  {
+   "name": "Amanita phalloides",
+   "lengthMin": 7,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_phalloides"
+  },
+  {
+   "name": "Amanita ravenelii",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 5.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_ravenelii"
+  },
+  {
+   "name": "Amanita regalis",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_regalis"
+  },
+  {
+   "name": "Amanita roseotincta",
+   "lengthMin": 8.5,
+   "lengthMax": 11.8,
+   "widthMin": 6,
+   "widthMax": 8.2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_roseotincta"
+  },
+  {
+   "name": "Amanita rubrovolvata",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 7,
+   "widthMax": 8.5,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_rubrovolvata"
+  },
+  {
+   "name": "Amanita smithiana",
+   "lengthMin": 11,
+   "lengthMax": 12.5,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_smithiana"
+  },
+  {
+   "name": "Amanita virgineoides",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 6,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_virgineoides"
+  },
+  {
+   "name": "Amanita zambiana",
+   "lengthMin": 9,
+   "lengthMax": 13,
+   "widthMin": 8,
+   "widthMax": 10.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_zambiana"
+  },
+  {
+   "name": "Ampulloclitocybe clavipes",
+   "lengthMin": 4.5,
+   "lengthMax": 5,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ampulloclitocybe_clavipes"
+  },
+  {
+   "name": "Armillaria luteobubalina",
+   "lengthMin": 6.5,
+   "lengthMax": 7.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Armillaria_luteobubalina"
+  },
+  {
+   "name": "Armillaria mellea",
+   "lengthMin": 6,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Armillaria_mellea"
+  },
+  {
+   "name": "Arrhenia spathulata",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Arrhenia_spathulata"
+  },
+  {
+   "name": "Aseroe coccinea",
+   "lengthMin": 4,
+   "lengthMax": 5,
+   "widthMin": 2,
+   "widthMax": 2.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Aseroe_coccinea"
+  },
+  {
+   "name": "Aspropaxillus giganteus",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Aspropaxillus_giganteus"
+  },
+  {
+   "name": "Atheniella adonis",
+   "lengthMin": 6,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Atheniella_adonis"
+  },
+  {
+   "name": "Atheniella flavoalba",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 3,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Atheniella_flavoalba"
+  },
+  {
+   "name": "Aureoboletus betula",
+   "lengthMin": 16,
+   "lengthMax": 24,
+   "widthMin": 7,
+   "widthMax": 12,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Aureoboletus_betula"
+  },
+  {
+   "name": "Aureoboletus mirabilis",
+   "lengthMin": 18,
+   "lengthMax": 22,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Aureoboletus_mirabilis"
+  },
+  {
+   "name": "Aureoboletus russellii",
+   "lengthMin": 15,
+   "lengthMax": 20,
+   "widthMin": 7,
+   "widthMax": 11,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Aureoboletus_russellii"
+  },
+  {
+   "name": "Auricularia auricula-judae",
+   "lengthMin": 11,
+   "lengthMax": 13,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Auricularia_auricula-judae"
+  },
+  {
+   "name": "Auricularia heimuer",
+   "lengthMin": 11,
+   "lengthMax": 13,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Auricularia_heimuer"
+  },
+  {
+   "name": "Auriscalpium vulgare",
+   "lengthMin": 4.6,
+   "lengthMax": 5.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Auriscalpium_vulgare"
+  },
+  {
+   "name": "Austrocortinarius australiensis",
+   "lengthMin": 10,
+   "lengthMax": 13,
+   "widthMin": 5.4,
+   "widthMax": 6.9,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Austrocortinarius_australiensis"
+  },
+  {
+   "name": "Baorangia bicolor",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Baorangia_bicolor"
+  },
+  {
+   "name": "Battarrea phalloides",
+   "lengthMin": 5.75,
+   "lengthMax": 7,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Battarrea_phalloides"
+  },
+  {
+   "name": "Blusher",
+   "lengthMin": 8,
+   "lengthMax": 8,
+   "widthMin": 5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Blusher"
+  },
+  {
+   "name": "Bolbitius corrugatus",
+   "lengthMin": 9,
+   "lengthMax": 10.5,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bolbitius_corrugatus"
+  },
+  {
+   "name": "Boletus aereus",
+   "lengthMin": 10.5,
+   "lengthMax": 19,
+   "widthMin": 4,
+   "widthMax": 7,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_aereus"
+  },
+  {
+   "name": "Boletus auripes",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_auripes"
+  },
+  {
+   "name": "Boletus barrowsii",
+   "lengthMin": 13,
+   "lengthMax": 15,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_barrowsii"
+  },
+  {
+   "name": "Boletus curtisii",
+   "lengthMin": 9.5,
+   "lengthMax": 17,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_curtisii"
+  },
+  {
+   "name": "Boletus edulis",
+   "lengthMin": 12,
+   "lengthMax": 17,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_edulis"
+  },
+  {
+   "name": "Boletus nobilissimus",
+   "lengthMin": 11.5,
+   "lengthMax": 13.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_nobilissimus"
+  },
+  {
+   "name": "Boletus pinophilus",
+   "lengthMin": 15.5,
+   "lengthMax": 20,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_pinophilus"
+  },
+  {
+   "name": "Boletus rubroflammeus",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_rubroflammeus"
+  },
+  {
+   "name": "Boletus subluridellus",
+   "lengthMin": 8.5,
+   "lengthMax": 12,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_subluridellus"
+  },
+  {
+   "name": "Boletus subvelutipes",
+   "lengthMin": 13,
+   "lengthMax": 18,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Boletus_subvelutipes"
+  },
+  {
+   "name": "Bothia",
+   "lengthMin": 8.4,
+   "lengthMax": 10.5,
+   "widthMin": 4.2,
+   "widthMax": 4.9,
+   "printColor": [
+    "yellow-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bothia"
+  },
+  {
+   "name": "Bovista plumbea",
+   "lengthMin": 5,
+   "lengthMax": 6.5,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bovista_plumbea"
+  },
+  {
+   "name": "Butyriboletus appendiculatus",
+   "lengthMin": 12,
+   "lengthMax": 15,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Butyriboletus_appendiculatus"
+  },
+  {
+   "name": "Butyriboletus regius",
+   "lengthMin": 12,
+   "lengthMax": 17,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Butyriboletus_regius"
+  },
+  {
+   "name": "Callistosporium vinosobrunneum",
+   "lengthMin": 6.5,
+   "lengthMax": 8,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Callistosporium_vinosobrunneum"
+  },
+  {
+   "name": "Caloboletus calopus",
+   "lengthMin": 13,
+   "lengthMax": 19,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Caloboletus_calopus"
+  },
+  {
+   "name": "Caloboletus radicans",
+   "lengthMin": 11.5,
+   "lengthMax": 14,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Caloboletus_radicans"
+  },
+  {
+   "name": "Caloboletus rubripes",
+   "lengthMin": 12,
+   "lengthMax": 18,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Caloboletus_rubripes"
+  },
+  {
+   "name": "Calonarius osloensis",
+   "lengthMin": 11,
+   "lengthMax": 12.5,
+   "widthMin": 6.5,
+   "widthMax": 7.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Calonarius_osloensis"
+  },
+  {
+   "name": "Calostoma cinnabarinum",
+   "lengthMin": 14,
+   "lengthMax": 20,
+   "widthMin": 6,
+   "widthMax": 9,
+   "printColor": [
+    "yellow",
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Calostoma_cinnabarinum"
+  },
+  {
+   "name": "Candolleomyces candolleanus",
+   "lengthMin": 6.5,
+   "lengthMax": 8,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Candolleomyces_candolleanus"
+  },
+  {
+   "name": "Cantharellus applanatus",
+   "lengthMin": 7.3,
+   "lengthMax": 8.8,
+   "widthMin": 5.1,
+   "widthMax": 6.1,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cantharellus_applanatus"
+  },
+  {
+   "name": "Cantharellus flavus",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 4.5,
+   "widthMax": 6,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cantharellus_flavus"
+  },
+  {
+   "name": "Cantharellus lateritius",
+   "lengthMin": 7,
+   "lengthMax": 7.5,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "cream",
+    "salmon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cantharellus_lateritius"
+  },
+  {
+   "name": "Catathelasma evanescens",
+   "lengthMin": 14,
+   "lengthMax": 17.5,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Catathelasma_evanescens"
+  },
+  {
+   "name": "Catathelasma imperiale",
+   "lengthMin": 12.5,
+   "lengthMax": 16,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Catathelasma_imperiale"
+  },
+  {
+   "name": "Cerioporus squamosus",
+   "lengthMin": 11,
+   "lengthMax": 15,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cerioporus_squamosus"
+  },
+  {
+   "name": "Cerrena unicolor",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 2.5,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cerrena_unicolor"
+  },
+  {
+   "name": "Chalciporus piperatus",
+   "lengthMin": 7,
+   "lengthMax": 12,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chalciporus_piperatus"
+  },
+  {
+   "name": "Chlorociboria aeruginascens",
+   "lengthMin": 5,
+   "lengthMax": 8,
+   "widthMin": 0.7,
+   "widthMax": 2.8,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Chlorociboria_aeruginascens"
+  },
+  {
+   "name": "Chlorophyllum agaricoides",
+   "lengthMin": 6.5,
+   "lengthMax": 9.5,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chlorophyllum_agaricoides"
+  },
+  {
+   "name": "Chroogomphus ochraceus",
+   "lengthMin": 15,
+   "lengthMax": 24,
+   "widthMin": 5,
+   "widthMax": 8,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chroogomphus_ochraceus"
+  },
+  {
+   "name": "Chroogomphus vinicolor",
+   "lengthMin": 17,
+   "lengthMax": 23,
+   "widthMin": 4.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chroogomphus_vinicolor"
+  },
+  {
+   "name": "Clathrus archeri",
+   "lengthMin": 3.5,
+   "lengthMax": 6,
+   "widthMin": 1.5,
+   "widthMax": 2,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clathrus_archeri"
+  },
+  {
+   "name": "Clathrus columnatus",
+   "lengthMin": 3.5,
+   "lengthMax": 5,
+   "widthMin": 2,
+   "widthMax": 2.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clathrus_columnatus"
+  },
+  {
+   "name": "Clathrus ruber",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 1.5,
+   "widthMax": 2,
+   "printColor": [
+    "olive",
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clathrus_ruber"
+  },
+  {
+   "name": "Clavaria fragilis",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clavaria_fragilis"
+  },
+  {
+   "name": "Clavariadelphus ligula",
+   "lengthMin": 16,
+   "lengthMax": 24,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clavariadelphus_ligula"
+  },
+  {
+   "name": "Clavulina cristata",
+   "lengthMin": 7,
+   "lengthMax": 11,
+   "widthMin": 6,
+   "widthMax": 10,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clavulina_cristata"
+  },
+  {
+   "name": "Clitocybe albirhiza",
+   "lengthMin": 4.5,
+   "lengthMax": 6,
+   "widthMin": 2.5,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clitocybe_albirhiza"
+  },
+  {
+   "name": "Clitocybe amarescens",
+   "lengthMin": 6.4,
+   "lengthMax": 9.4,
+   "widthMin": 3.1,
+   "widthMax": 4.8,
+   "printColor": [
+    "buff",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clitocybe_amarescens"
+  },
+  {
+   "name": "Clitocybe glacialis",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clitocybe_glacialis"
+  },
+  {
+   "name": "Clitopaxillus alexandri",
+   "lengthMin": 4.5,
+   "lengthMax": 5.5,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clitopaxillus_alexandri"
+  },
+  {
+   "name": "Clitopilus prunulus",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Clitopilus_prunulus"
+  },
+  {
+   "name": "Collybia cookei",
+   "lengthMin": 3.9,
+   "lengthMax": 5.2,
+   "widthMin": 2.6,
+   "widthMax": 3.3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Collybia_cookei"
+  },
+  {
+   "name": "Collybia personata",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Collybia_personata"
+  },
+  {
+   "name": "Collybia phyllophila",
+   "lengthMin": 4,
+   "lengthMax": 5.5,
+   "widthMin": 2.5,
+   "widthMax": 4,
+   "printColor": [
+    "buff",
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Collybia_phyllophila"
+  },
+  {
+   "name": "Collybia tuberosa",
+   "lengthMin": 4.2,
+   "lengthMax": 6.2,
+   "widthMin": 2.8,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Collybia_tuberosa"
+  },
+  {
+   "name": "Conocybe anthuriae",
+   "lengthMin": 10.5,
+   "lengthMax": 13,
+   "widthMin": 7,
+   "widthMax": 8.3,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_anthuriae"
+  },
+  {
+   "name": "Conocybe aurea",
+   "lengthMin": 10.5,
+   "lengthMax": 13.5,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_aurea"
+  },
+  {
+   "name": "Conocybe corneri",
+   "lengthMin": 8.5,
+   "lengthMax": 11,
+   "widthMin": 6,
+   "widthMax": 6.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_corneri"
+  },
+  {
+   "name": "Conocybe crispella",
+   "lengthMin": 12,
+   "lengthMax": 14.5,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_crispella"
+  },
+  {
+   "name": "Conocybe macrospora",
+   "lengthMin": 15.6,
+   "lengthMax": 19,
+   "widthMin": 7.8,
+   "widthMax": 10.6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_macrospora"
+  },
+  {
+   "name": "Conocybe subpallida",
+   "lengthMin": 10,
+   "lengthMax": 11.6,
+   "widthMin": 5.8,
+   "widthMax": 6.8,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_subpallida"
+  },
+  {
+   "name": "Conocybe tenera",
+   "lengthMin": 12,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_tenera"
+  },
+  {
+   "name": "Conocybe vaginata",
+   "lengthMin": 8.5,
+   "lengthMax": 10,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_vaginata"
+  },
+  {
+   "name": "Conocybe volvata",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_volvata"
+  },
+  {
+   "name": "Conocybe volviornata",
+   "lengthMin": 9.5,
+   "lengthMax": 12,
+   "widthMin": 7.5,
+   "widthMax": 9.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_volviornata"
+  },
+  {
+   "name": "Conocybe volviradicata",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybe_volviradicata"
+  },
+  {
+   "name": "Conocybula cyanopus",
+   "lengthMin": 8,
+   "lengthMax": 8,
+   "widthMin": 5,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Conocybula_cyanopus"
+  },
+  {
+   "name": "Coprinellus domesticus",
+   "lengthMin": 6,
+   "lengthMax": 9,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinellus_domesticus"
+  },
+  {
+   "name": "Coprinopsis atramentaria",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_atramentaria"
+  },
+  {
+   "name": "Coprinopsis lagopus",
+   "lengthMin": 11,
+   "lengthMax": 13,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_lagopus"
+  },
+  {
+   "name": "Coprinopsis picacea",
+   "lengthMin": 14,
+   "lengthMax": 18.5,
+   "widthMin": 10,
+   "widthMax": 13,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_picacea"
+  },
+  {
+   "name": "Coprinopsis variegata",
+   "lengthMin": 7.5,
+   "lengthMax": 9.5,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_variegata"
+  },
+  {
+   "name": "Coprinus comatus",
+   "lengthMin": 10,
+   "lengthMax": 13,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinus_comatus"
+  },
+  {
+   "name": "Coprinus sterquilinus",
+   "lengthMin": 17,
+   "lengthMax": 26,
+   "widthMin": 10,
+   "widthMax": 15,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinus_sterquilinus"
+  },
+  {
+   "name": "Cortinarius armillatus",
+   "lengthMin": 9.5,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_armillatus"
+  },
+  {
+   "name": "Cortinarius camphoratus",
+   "lengthMin": 8.5,
+   "lengthMax": 11,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_camphoratus"
+  },
+  {
+   "name": "Cortinarius canarius",
+   "lengthMin": 7.5,
+   "lengthMax": 8.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "yellow",
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_canarius"
+  },
+  {
+   "name": "Cortinarius cardinalis",
+   "lengthMin": 8,
+   "lengthMax": 9.5,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_cardinalis"
+  },
+  {
+   "name": "Cortinarius cinnamomeus",
+   "lengthMin": 6,
+   "lengthMax": 9.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_cinnamomeus"
+  },
+  {
+   "name": "Cortinarius delibutus",
+   "lengthMin": 7,
+   "lengthMax": 8,
+   "widthMin": 6.3,
+   "widthMax": 6.5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_delibutus"
+  },
+  {
+   "name": "Cortinarius hemitrichus",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_hemitrichus"
+  },
+  {
+   "name": "Cortinarius iodes",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_iodes"
+  },
+  {
+   "name": "Cortinarius mucosus",
+   "lengthMin": 12,
+   "lengthMax": 14,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_mucosus"
+  },
+  {
+   "name": "Cortinarius praestans",
+   "lengthMin": 15,
+   "lengthMax": 17,
+   "widthMin": 8,
+   "widthMax": 10,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_praestans"
+  },
+  {
+   "name": "Cortinarius rotundisporus",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 6.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_rotundisporus"
+  },
+  {
+   "name": "Cortinarius traganus",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 5.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_traganus"
+  },
+  {
+   "name": "Cortinarius ursus",
+   "lengthMin": 10,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_ursus"
+  },
+  {
+   "name": "Cortinarius vanduzerensis",
+   "lengthMin": 12,
+   "lengthMax": 14,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_vanduzerensis"
+  },
+  {
+   "name": "Cortinarius varius",
+   "lengthMin": 10,
+   "lengthMax": 15,
+   "widthMin": 6.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_varius"
+  },
+  {
+   "name": "Craterellus cinereus",
+   "lengthMin": 7.5,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Craterellus_cinereus"
+  },
+  {
+   "name": "Crepidotus versutus",
+   "lengthMin": 7,
+   "lengthMax": 11,
+   "widthMin": 4.5,
+   "widthMax": 6,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Crepidotus_versutus"
+  },
+  {
+   "name": "Crinipellis zonata",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Crinipellis_zonata"
+  },
+  {
+   "name": "Crucibulum (fungus)",
+   "lengthMin": 11,
+   "lengthMax": 17,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Crucibulum_(fungus)"
+  },
+  {
+   "name": "Cyanoboletus pulverulentus",
+   "lengthMin": 11,
+   "lengthMax": 15,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cyanoboletus_pulverulentus"
+  },
+  {
+   "name": "Cyathus",
+   "lengthMin": 5,
+   "lengthMax": 15,
+   "widthMin": 5,
+   "widthMax": 8,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cyathus"
+  },
+  {
+   "name": "Cyclocybe aegerita",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cyclocybe_aegerita"
+  },
+  {
+   "name": "Cystoderma carcharias",
+   "lengthMin": 4,
+   "lengthMax": 5.5,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cystoderma_carcharias"
+  },
+  {
+   "name": "Cystodermella cinnabarina",
+   "lengthMin": 3.5,
+   "lengthMax": 5,
+   "widthMin": 2.5,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cystodermella_cinnabarina"
+  },
+  {
+   "name": "Daedaleopsis confragosa",
+   "lengthMin": 7,
+   "lengthMax": 11,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Daedaleopsis_confragosa"
+  },
+  {
+   "name": "Deconica montana",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 5,
+   "widthMax": 5.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Deconica_montana"
+  },
+  {
+   "name": "Dendrocollybia",
+   "lengthMin": 4,
+   "lengthMax": 5.5,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Dendrocollybia"
+  },
+  {
+   "name": "Discina ancilis",
+   "lengthMin": 25,
+   "lengthMax": 35,
+   "widthMin": 11,
+   "widthMax": 16,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Discina_ancilis"
+  },
+  {
+   "name": "Disciotis venosa",
+   "lengthMin": 21,
+   "lengthMax": 24,
+   "widthMin": 12,
+   "widthMax": 14,
+   "printColor": [
+    "cream",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Disciotis_venosa"
+  },
+  {
+   "name": "Entoloma flavostipitatum",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 5.5,
+   "widthMax": 7.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Entoloma_flavostipitatum"
+  },
+  {
+   "name": "Entoloma hochstetteri",
+   "lengthMin": 9.9,
+   "lengthMax": 13.2,
+   "widthMin": 11.8,
+   "widthMax": 13.2,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Entoloma_hochstetteri"
+  },
+  {
+   "name": "Entoloma murrayi",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 8,
+   "widthMax": 10,
+   "printColor": [
+    "salmon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Entoloma_murrayi"
+  },
+  {
+   "name": "Entoloma rodwayi",
+   "lengthMin": 10,
+   "lengthMax": 10,
+   "widthMin": 7,
+   "widthMax": 7,
+   "printColor": [
+    "salmon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Entoloma_rodwayi"
+  },
+  {
+   "name": "Entoloma sinuatum",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 7,
+   "widthMax": 9.5,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Entoloma_sinuatum"
+  },
+  {
+   "name": "Exsudoporus frostii",
+   "lengthMin": 11,
+   "lengthMax": 15,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Exsudoporus_frostii"
+  },
+  {
+   "name": "Fistulinella wolfeana",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 4.5,
+   "widthMax": 6,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fistulinella_wolfeana"
+  },
+  {
+   "name": "Floccularia albolanaripes",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Floccularia_albolanaripes"
+  },
+  {
+   "name": "Fomes fasciatus",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Fomes_fasciatus"
+  },
+  {
+   "name": "Fomitopsis betulina",
+   "lengthMin": 3,
+   "lengthMax": 6,
+   "widthMin": 1.5,
+   "widthMax": 2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fomitopsis_betulina"
+  },
+  {
+   "name": "Galerina marginata",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Galerina_marginata"
+  },
+  {
+   "name": "Galerina sulciceps",
+   "lengthMin": 7.2,
+   "lengthMax": 9.7,
+   "widthMin": 4.5,
+   "widthMax": 5.8,
+   "printColor": [
+    "yellow-orange",
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Galerina_sulciceps"
+  },
+  {
+   "name": "Galerina vittiformis",
+   "lengthMin": 10,
+   "lengthMax": 12.3,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Galerina_vittiformis"
+  },
+  {
+   "name": "Ganoderma australe",
+   "lengthMin": 7.5,
+   "lengthMax": 9.5,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ganoderma_australe"
+  },
+  {
+   "name": "Ganoderma sinense",
+   "lengthMin": 10.5,
+   "lengthMax": 13.5,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ganoderma_sinense"
+  },
+  {
+   "name": "Geopora cooperi",
+   "lengthMin": 18,
+   "lengthMax": 27,
+   "widthMin": 13,
+   "widthMax": 21,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Geopora_cooperi"
+  },
+  {
+   "name": "Geopyxis vulcanalis",
+   "lengthMin": 14,
+   "lengthMax": 21,
+   "widthMin": 8,
+   "widthMax": 11,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Geopyxis_vulcanalis"
+  },
+  {
+   "name": "Glutinoglossum glutinosum",
+   "lengthMin": 59,
+   "lengthMax": 65,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Glutinoglossum_glutinosum"
+  },
+  {
+   "name": "Gomphidius maculatus",
+   "lengthMin": 17.5,
+   "lengthMax": 23.5,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [
+    "olive",
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gomphidius_maculatus"
+  },
+  {
+   "name": "Gomphus clavatus",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 5,
+   "widthMax": 7.5,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gomphus_clavatus"
+  },
+  {
+   "name": "Guepinia",
+   "lengthMin": 9,
+   "lengthMax": 11,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Guepinia"
+  },
+  {
+   "name": "Guepiniopsis alpina",
+   "lengthMin": 11,
+   "lengthMax": 18,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Guepiniopsis_alpina"
+  },
+  {
+   "name": "Gymnopilus braendlei",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_braendlei"
+  },
+  {
+   "name": "Gymnopilus liquiritiae",
+   "lengthMin": 7,
+   "lengthMax": 8.5,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_liquiritiae"
+  },
+  {
+   "name": "Gymnopilus luteofolius",
+   "lengthMin": 6,
+   "lengthMax": 8.5,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_luteofolius"
+  },
+  {
+   "name": "Gymnopilus luteoviridis",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_luteoviridis"
+  },
+  {
+   "name": "Gymnopilus punctifolius",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_punctifolius"
+  },
+  {
+   "name": "Gymnopilus sapineus",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_sapineus"
+  },
+  {
+   "name": "Gymnopilus subtropicus",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_subtropicus"
+  },
+  {
+   "name": "Gymnopilus validipes",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_validipes"
+  },
+  {
+   "name": "Gymnopilus ventricosus",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_ventricosus"
+  },
+  {
+   "name": "Gymnopilus viridans",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopilus_viridans"
+  },
+  {
+   "name": "Gymnopus dryophilus",
+   "lengthMin": 6,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 3,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gymnopus_dryophilus"
+  },
+  {
+   "name": "Gyrodon lividus",
+   "lengthMin": 4.5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "olive",
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gyrodon_lividus"
+  },
+  {
+   "name": "Gyromitra californica",
+   "lengthMin": 13,
+   "lengthMax": 18,
+   "widthMin": 8,
+   "widthMax": 10.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Gyromitra_californica"
+  },
+  {
+   "name": "Gyromitra caroliniana",
+   "lengthMin": 30,
+   "lengthMax": 33,
+   "widthMin": 11.5,
+   "widthMax": 14,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gyromitra_caroliniana"
+  },
+  {
+   "name": "Gyroporus cyanescens",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "cream",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gyroporus_cyanescens"
+  },
+  {
+   "name": "Hapalopilus rutilans",
+   "lengthMin": 3.5,
+   "lengthMax": 5,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hapalopilus_rutilans"
+  },
+  {
+   "name": "Harrya chromapes",
+   "lengthMin": 11,
+   "lengthMax": 17,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Harrya_chromapes"
+  },
+  {
+   "name": "Hebeloma aminophilum",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 4.9,
+   "widthMax": 4.9,
+   "printColor": [
+    "pink",
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hebeloma_aminophilum"
+  },
+  {
+   "name": "Hebeloma gigaspermum",
+   "lengthMin": 13,
+   "lengthMax": 17,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hebeloma_gigaspermum"
+  },
+  {
+   "name": "Hebeloma sinapizans",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hebeloma_sinapizans"
+  },
+  {
+   "name": "Helvella acetabulum",
+   "lengthMin": 18,
+   "lengthMax": 20,
+   "widthMin": 12,
+   "widthMax": 14,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Helvella_acetabulum"
+  },
+  {
+   "name": "Helvella corium",
+   "lengthMin": 17,
+   "lengthMax": 21,
+   "widthMin": 10,
+   "widthMax": 12,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Helvella_corium"
+  },
+  {
+   "name": "Helvella crispa",
+   "lengthMin": 19,
+   "lengthMax": 19,
+   "widthMin": 11.5,
+   "widthMax": 11.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Helvella_crispa"
+  },
+  {
+   "name": "Helvella elastica",
+   "lengthMin": 18,
+   "lengthMax": 22,
+   "widthMin": 10,
+   "widthMax": 14,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Helvella_elastica"
+  },
+  {
+   "name": "Hemileccinum impolitum",
+   "lengthMin": 10,
+   "lengthMax": 16,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hemileccinum_impolitum"
+  },
+  {
+   "name": "Hericium abietis",
+   "lengthMin": 4.5,
+   "lengthMax": 5.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hericium_abietis"
+  },
+  {
+   "name": "Hericium flagellum",
+   "lengthMin": 5,
+   "lengthMax": 6.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hericium_flagellum"
+  },
+  {
+   "name": "Hexagonia hydnoides",
+   "lengthMin": 11,
+   "lengthMax": 14,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hexagonia_hydnoides"
+  },
+  {
+   "name": "Hirticlavula",
+   "lengthMin": 6.5,
+   "lengthMax": 6.5,
+   "widthMin": 3,
+   "widthMax": 4.2,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Hirticlavula"
+  },
+  {
+   "name": "Humaria hemisphaerica",
+   "lengthMin": 20,
+   "lengthMax": 22,
+   "widthMin": 10,
+   "widthMax": 11,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Humaria_hemisphaerica"
+  },
+  {
+   "name": "Hydnellum aurantiacum",
+   "lengthMin": 5.5,
+   "lengthMax": 8,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hydnellum_aurantiacum"
+  },
+  {
+   "name": "Hydnellum caeruleum",
+   "lengthMin": 5,
+   "lengthMax": 6.2,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hydnellum_caeruleum"
+  },
+  {
+   "name": "Hydnellum compactum",
+   "lengthMin": 5.5,
+   "lengthMax": 6,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hydnellum_compactum"
+  },
+  {
+   "name": "Hydnellum scrobiculatum",
+   "lengthMin": 5.5,
+   "lengthMax": 6.5,
+   "widthMin": 4,
+   "widthMax": 5.6,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Hydnellum_scrobiculatum"
+  },
+  {
+   "name": "Hydnum repandum",
+   "lengthMin": 5.5,
+   "lengthMax": 7.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hydnum_repandum"
+  },
+  {
+   "name": "Hygrocybe aurantipes",
+   "lengthMin": 8.5,
+   "lengthMax": 8.5,
+   "widthMin": 5.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrocybe_aurantipes"
+  },
+  {
+   "name": "Hygrocybe austropratensis",
+   "lengthMin": 7.5,
+   "lengthMax": 7.5,
+   "widthMin": 6.3,
+   "widthMax": 6.3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrocybe_austropratensis"
+  },
+  {
+   "name": "Hygrocybe coccinea",
+   "lengthMin": 7,
+   "lengthMax": 9.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrocybe_coccinea"
+  },
+  {
+   "name": "Hygrocybe lilaceolamellata",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Hygrocybe_lilaceolamellata"
+  },
+  {
+   "name": "Hygrocybe miniata",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrocybe_miniata"
+  },
+  {
+   "name": "Hygrocybe virescens",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrocybe_virescens"
+  },
+  {
+   "name": "Hygrophoropsis aurantiaca",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophoropsis_aurantiaca"
+  },
+  {
+   "name": "Hygrophorus agathosmus",
+   "lengthMin": 8,
+   "lengthMax": 10.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_agathosmus"
+  },
+  {
+   "name": "Hygrophorus bakerensis",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_bakerensis"
+  },
+  {
+   "name": "Hygrophorus eburneus",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_eburneus"
+  },
+  {
+   "name": "Hygrophorus goetzii",
+   "lengthMin": 12,
+   "lengthMax": 15,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_goetzii"
+  },
+  {
+   "name": "Hygrophorus hypothejus",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_hypothejus"
+  },
+  {
+   "name": "Hygrophorus olivaceoalbus",
+   "lengthMin": 9,
+   "lengthMax": 13,
+   "widthMin": 6,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_olivaceoalbus"
+  },
+  {
+   "name": "Hygrophorus pudorinus",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_pudorinus"
+  },
+  {
+   "name": "Hygrophorus purpurascens",
+   "lengthMin": 5.5,
+   "lengthMax": 8,
+   "widthMin": 3,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_purpurascens"
+  },
+  {
+   "name": "Hygrophorus russula",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_russula"
+  },
+  {
+   "name": "Hygrophorus subalpinus",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hygrophorus_subalpinus"
+  },
+  {
+   "name": "Hypholoma fasciculare",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hypholoma_fasciculare"
+  },
+  {
+   "name": "Hypholoma lateritium",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hypholoma_lateritium"
+  },
+  {
+   "name": "Hypomyces chrysospermus",
+   "lengthMin": 10,
+   "lengthMax": 30,
+   "widthMin": 5,
+   "widthMax": 12,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hypomyces_chrysospermus"
+  },
+  {
+   "name": "Ileodictyon cibarium",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 2,
+   "widthMax": 2.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ileodictyon_cibarium"
+  },
+  {
+   "name": "Imleria badia",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive",
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Imleria_badia"
+  },
+  {
+   "name": "Imperator torosus",
+   "lengthMin": 12,
+   "lengthMax": 15,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Imperator_torosus"
+  },
+  {
+   "name": "Inocybe aeruginascens",
+   "lengthMin": 6,
+   "lengthMax": 9.5,
+   "widthMin": 4.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "tan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inocybe_aeruginascens"
+  },
+  {
+   "name": "Inocybe corydalina var. corydalina",
+   "lengthMin": 8,
+   "lengthMax": 8,
+   "widthMin": 5.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inocybe_corydalina_var._corydalina"
+  },
+  {
+   "name": "Inocybe geophylla",
+   "lengthMin": 9,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inocybe_geophylla"
+  },
+  {
+   "name": "Inocybe griseolilacina",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inocybe_griseolilacina"
+  },
+  {
+   "name": "Inocybe hystrix",
+   "lengthMin": 8,
+   "lengthMax": 12.5,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inocybe_hystrix"
+  },
+  {
+   "name": "Inocybe tricolor",
+   "lengthMin": 7.5,
+   "lengthMax": 7.5,
+   "widthMin": 4.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "tan",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inocybe_tricolor"
+  },
+  {
+   "name": "Inosperma calamistratum",
+   "lengthMin": 9.5,
+   "lengthMax": 11.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Inosperma_calamistratum"
+  },
+  {
+   "name": "Laccaria amethysteo-occidentalis",
+   "lengthMin": 7,
+   "lengthMax": 16,
+   "widthMin": 7.5,
+   "widthMax": 10.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Laccaria_amethysteo-occidentalis"
+  },
+  {
+   "name": "Laccaria amethystina",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 7,
+   "widthMax": 10,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Laccaria_amethystina"
+  },
+  {
+   "name": "Lactarius affinis",
+   "lengthMin": 8,
+   "lengthMax": 10.5,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_affinis"
+  },
+  {
+   "name": "Lactarius alnicola",
+   "lengthMin": 7.5,
+   "lengthMax": 10,
+   "widthMin": 6,
+   "widthMax": 8.5,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_alnicola"
+  },
+  {
+   "name": "Lactarius argillaceifolius",
+   "lengthMin": 7,
+   "lengthMax": 11,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "white",
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_argillaceifolius"
+  },
+  {
+   "name": "Lactarius blennius",
+   "lengthMin": 6,
+   "lengthMax": 9,
+   "widthMin": 5.5,
+   "widthMax": 7,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_blennius"
+  },
+  {
+   "name": "Lactarius fumosus",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_fumosus"
+  },
+  {
+   "name": "Lactarius indigo",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 5.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_indigo"
+  },
+  {
+   "name": "Lactarius pubescens",
+   "lengthMin": 6,
+   "lengthMax": 8.5,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_pubescens"
+  },
+  {
+   "name": "Lactarius pyrogalus",
+   "lengthMin": 7,
+   "lengthMax": 8,
+   "widthMin": 5.5,
+   "widthMax": 7,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_pyrogalus"
+  },
+  {
+   "name": "Lactarius repraesentaneus",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 6.5,
+   "widthMax": 9,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_repraesentaneus"
+  },
+  {
+   "name": "Lactarius rufulus",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "cream",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_rufulus"
+  },
+  {
+   "name": "Lactarius sanguifluus",
+   "lengthMin": 7.9,
+   "lengthMax": 9.5,
+   "widthMin": 8,
+   "widthMax": 8.8,
+   "printColor": [
+    "tan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_sanguifluus"
+  },
+  {
+   "name": "Lactarius subflammeus",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 6.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_subflammeus"
+  },
+  {
+   "name": "Lactarius torminosus",
+   "lengthMin": 8,
+   "lengthMax": 10.2,
+   "widthMin": 5.8,
+   "widthMax": 6.6,
+   "printColor": [
+    "cream",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_torminosus"
+  },
+  {
+   "name": "Lactarius turpis",
+   "lengthMin": 7,
+   "lengthMax": 7,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_turpis"
+  },
+  {
+   "name": "Lactarius vinaceorufescens",
+   "lengthMin": 6.5,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactarius_vinaceorufescens"
+  },
+  {
+   "name": "Lactifluus deceptivus",
+   "lengthMin": 9,
+   "lengthMax": 13,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactifluus_deceptivus"
+  },
+  {
+   "name": "Lactifluus piperatus",
+   "lengthMin": 4.5,
+   "lengthMax": 9.5,
+   "widthMin": 5,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactifluus_piperatus"
+  },
+  {
+   "name": "Lactifluus rupestris",
+   "lengthMin": 7,
+   "lengthMax": 8.5,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Lactifluus_rupestris"
+  },
+  {
+   "name": "Lactifluus volemus",
+   "lengthMin": 7.5,
+   "lengthMax": 10,
+   "widthMin": 7.5,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lactifluus_volemus"
+  },
+  {
+   "name": "Leccinellum lepidum",
+   "lengthMin": 13.5,
+   "lengthMax": 22,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leccinellum_lepidum"
+  },
+  {
+   "name": "Leccinum albostipitatum",
+   "lengthMin": 11,
+   "lengthMax": 17,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leccinum_albostipitatum"
+  },
+  {
+   "name": "Leccinum arenicola",
+   "lengthMin": 11,
+   "lengthMax": 16,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leccinum_arenicola"
+  },
+  {
+   "name": "Leccinum holopus",
+   "lengthMin": 14,
+   "lengthMax": 20,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leccinum_holopus"
+  },
+  {
+   "name": "Leccinum manzanitae",
+   "lengthMin": 13,
+   "lengthMax": 17,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leccinum_manzanitae"
+  },
+  {
+   "name": "Leccinum scabrum",
+   "lengthMin": 13,
+   "lengthMax": 16,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leccinum_scabrum"
+  },
+  {
+   "name": "Lentinus brumalis",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 1.5,
+   "widthMax": 2.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lentinus_brumalis"
+  },
+  {
+   "name": "Lepiota castaneidisca",
+   "lengthMin": 5,
+   "lengthMax": 9,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lepiota_castaneidisca"
+  },
+  {
+   "name": "Lepiota cristata",
+   "lengthMin": 7,
+   "lengthMax": 8.5,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white",
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lepiota_cristata"
+  },
+  {
+   "name": "Lepiota ochrospora",
+   "lengthMin": 8,
+   "lengthMax": 8,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Lepiota_ochrospora"
+  },
+  {
+   "name": "Leucoagaricus flavus",
+   "lengthMin": 4.8,
+   "lengthMax": 5.3,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucoagaricus_flavus"
+  },
+  {
+   "name": "Leucocoprinus bakeri",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_bakeri"
+  },
+  {
+   "name": "Leucocoprinus brunnescens",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_brunnescens"
+  },
+  {
+   "name": "Leucocoprinus cepistipes",
+   "lengthMin": 7.5,
+   "lengthMax": 13,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_cepistipes"
+  },
+  {
+   "name": "Leucocoprinus cretaceus",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 5.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_cretaceus"
+  },
+  {
+   "name": "Leucocoprinus domingensis",
+   "lengthMin": 4.5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_domingensis"
+  },
+  {
+   "name": "Leucocoprinus erythrophaeus",
+   "lengthMin": 5.9,
+   "lengthMax": 8.8,
+   "widthMin": 3.5,
+   "widthMax": 4.9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_erythrophaeus"
+  },
+  {
+   "name": "Leucocoprinus gandour",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 8,
+   "widthMax": 8,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_gandour"
+  },
+  {
+   "name": "Leucocoprinus griseosquamosus",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_griseosquamosus"
+  },
+  {
+   "name": "Leucocoprinus ianthinus",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 5.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_ianthinus"
+  },
+  {
+   "name": "Leucocoprinus laosensis",
+   "lengthMin": 7,
+   "lengthMax": 7.5,
+   "widthMin": 4.3,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_laosensis"
+  },
+  {
+   "name": "Leucocoprinus mauritianus",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_mauritianus"
+  },
+  {
+   "name": "Leucocoprinus nanianae",
+   "lengthMin": 8.5,
+   "lengthMax": 12.25,
+   "widthMin": 5.5,
+   "widthMax": 8.5,
+   "printColor": [
+    "cream",
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_nanianae"
+  },
+  {
+   "name": "Leucocoprinus parvipileus",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 4.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_parvipileus"
+  },
+  {
+   "name": "Leucocoprinus rhodolepis",
+   "lengthMin": 7.7,
+   "lengthMax": 7.7,
+   "widthMin": 5.1,
+   "widthMax": 5.1,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_rhodolepis"
+  },
+  {
+   "name": "Leucocoprinus tanetensis",
+   "lengthMin": 12.5,
+   "lengthMax": 15.5,
+   "widthMin": 8.75,
+   "widthMax": 12,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tanetensis"
+  },
+  {
+   "name": "Leucocoprinus tephrolepis",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tephrolepis"
+  },
+  {
+   "name": "Leucocoprinus zeylanicus",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 4.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_zeylanicus"
+  },
+  {
+   "name": "Leucopaxillus albissimus",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucopaxillus_albissimus"
+  },
+  {
+   "name": "Lycoperdon radicatum",
+   "lengthMin": 4,
+   "lengthMax": 5,
+   "widthMin": 3,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lycoperdon_radicatum"
+  },
+  {
+   "name": "Lysurus cruciatus",
+   "lengthMin": 3,
+   "lengthMax": 4,
+   "widthMin": 1.5,
+   "widthMax": 2,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Lysurus_cruciatus"
+  },
+  {
+   "name": "Lysurus mokusin",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 2,
+   "widthMax": 2.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lysurus_mokusin"
+  },
+  {
+   "name": "Lysurus periphragmoides",
+   "lengthMin": 3.5,
+   "lengthMax": 4.5,
+   "widthMin": 1.5,
+   "widthMax": 2.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lysurus_periphragmoides"
+  },
+  {
+   "name": "Macropsalliota americana",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 6,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Macropsalliota_americana"
+  },
+  {
+   "name": "Marasmius rotula",
+   "lengthMin": 5,
+   "lengthMax": 5,
+   "widthMin": 2.5,
+   "widthMax": 2.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Marasmius_rotula"
+  },
+  {
+   "name": "Melanoleuca",
+   "lengthMin": 7,
+   "lengthMax": 11,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Melanoleuca"
+  },
+  {
+   "name": "Melanoleuca melaleuca",
+   "lengthMin": 6.5,
+   "lengthMax": 8.5,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Melanoleuca_melaleuca"
+  },
+  {
+   "name": "Meripilus giganteus",
+   "lengthMin": 6,
+   "lengthMax": 6.5,
+   "widthMin": 5.5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Meripilus_giganteus"
+  },
+  {
+   "name": "Micropsalliota albofelina",
+   "lengthMin": 5.5,
+   "lengthMax": 7.5,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Micropsalliota_albofelina"
+  },
+  {
+   "name": "Morchella populiphila",
+   "lengthMin": 20,
+   "lengthMax": 25,
+   "widthMin": 12,
+   "widthMax": 16,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Morchella_populiphila"
+  },
+  {
+   "name": "Morchella rufobrunnea",
+   "lengthMin": 20,
+   "lengthMax": 24,
+   "widthMin": 14,
+   "widthMax": 16,
+   "printColor": [
+    "cream",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Morchella_rufobrunnea"
+  },
+  {
+   "name": "Mutinus elegans",
+   "lengthMin": 4,
+   "lengthMax": 7,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mutinus_elegans"
+  },
+  {
+   "name": "Mycena acicula",
+   "lengthMin": 9,
+   "lengthMax": 11,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_acicula"
+  },
+  {
+   "name": "Mycena adscendens",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_adscendens"
+  },
+  {
+   "name": "Mycena atkinsoniana",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_atkinsoniana"
+  },
+  {
+   "name": "Mycena aurantiomarginata",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_aurantiomarginata"
+  },
+  {
+   "name": "Mycena californiensis",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_californiensis"
+  },
+  {
+   "name": "Mycena chlorophos",
+   "lengthMin": 7,
+   "lengthMax": 8.5,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_chlorophos"
+  },
+  {
+   "name": "Mycena cinerella",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_cinerella"
+  },
+  {
+   "name": "Mycena clariviolacea",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_clariviolacea"
+  },
+  {
+   "name": "Mycena crocea",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_crocea"
+  },
+  {
+   "name": "Mycena cystidiosa",
+   "lengthMin": 9,
+   "lengthMax": 10,
+   "widthMin": 7,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_cystidiosa"
+  },
+  {
+   "name": "Mycena fonticola",
+   "lengthMin": 11.5,
+   "lengthMax": 14,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_fonticola"
+  },
+  {
+   "name": "Mycena fuscoaurantiaca",
+   "lengthMin": 9,
+   "lengthMax": 10.5,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_fuscoaurantiaca"
+  },
+  {
+   "name": "Mycena galericulata",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5.5,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_galericulata"
+  },
+  {
+   "name": "Mycena galopus",
+   "lengthMin": 9,
+   "lengthMax": 13,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_galopus"
+  },
+  {
+   "name": "Mycena haematopus",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_haematopus"
+  },
+  {
+   "name": "Mycena inclinata",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_inclinata"
+  },
+  {
+   "name": "Mycena interrupta",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_interrupta"
+  },
+  {
+   "name": "Mycena intersecta",
+   "lengthMin": 7.5,
+   "lengthMax": 8.5,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_intersecta"
+  },
+  {
+   "name": "Mycena lanuginosa",
+   "lengthMin": 10,
+   "lengthMax": 12,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_lanuginosa"
+  },
+  {
+   "name": "Mycena leaiana",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_leaiana"
+  },
+  {
+   "name": "Mycena leptocephala",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_leptocephala"
+  },
+  {
+   "name": "Mycena maculata",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_maculata"
+  },
+  {
+   "name": "Mycena multiplicata",
+   "lengthMin": 8,
+   "lengthMax": 9.5,
+   "widthMin": 4,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_multiplicata"
+  },
+  {
+   "name": "Mycena mustea",
+   "lengthMin": 11,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_mustea"
+  },
+  {
+   "name": "Mycena nidificata",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_nidificata"
+  },
+  {
+   "name": "Mycena overholtsii",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_overholtsii"
+  },
+  {
+   "name": "Mycena polygramma",
+   "lengthMin": 7.5,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_polygramma"
+  },
+  {
+   "name": "Mycena purpureofusca",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_purpureofusca"
+  },
+  {
+   "name": "Mycena rosea",
+   "lengthMin": 10,
+   "lengthMax": 10,
+   "widthMin": 4.8,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_rosea"
+  },
+  {
+   "name": "Mycena rosella",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_rosella"
+  },
+  {
+   "name": "Mycena sanguinolenta",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_sanguinolenta"
+  },
+  {
+   "name": "Mycena strobilinoides",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_strobilinoides"
+  },
+  {
+   "name": "Mycena stylobates",
+   "lengthMin": 6,
+   "lengthMax": 10,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_stylobates"
+  },
+  {
+   "name": "Mycena vitilis",
+   "lengthMin": 9,
+   "lengthMax": 11,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_vitilis"
+  },
+  {
+   "name": "Mythicomyces",
+   "lengthMin": 6,
+   "lengthMax": 8.5,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mythicomyces"
+  },
+  {
+   "name": "Myxarium nucleatum",
+   "lengthMin": 8,
+   "lengthMax": 14,
+   "widthMin": 3.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Myxarium_nucleatum"
+  },
+  {
+   "name": "Naematelia aurantia",
+   "lengthMin": 5.5,
+   "lengthMax": 9.5,
+   "widthMin": 4.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Naematelia_aurantia"
+  },
+  {
+   "name": "Neofavolus alveolaris",
+   "lengthMin": 11,
+   "lengthMax": 14.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Neofavolus_alveolaris"
+  },
+  {
+   "name": "Neolentinus lepideus",
+   "lengthMin": 8,
+   "lengthMax": 12.5,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Neolentinus_lepideus"
+  },
+  {
+   "name": "Neolentinus ponderosus",
+   "lengthMin": 8,
+   "lengthMax": 10.5,
+   "widthMin": 3,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Neolentinus_ponderosus"
+  },
+  {
+   "name": "Omphalotus nidiformis",
+   "lengthMin": 7.5,
+   "lengthMax": 9.5,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Omphalotus_nidiformis"
+  },
+  {
+   "name": "Oudemansiella mucida",
+   "lengthMin": 13,
+   "lengthMax": 18,
+   "widthMin": 12,
+   "widthMax": 15,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Oudemansiella_mucida"
+  },
+  {
+   "name": "Panaeolus africanus",
+   "lengthMin": 13,
+   "lengthMax": 13,
+   "widthMin": 9,
+   "widthMax": 9,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_africanus"
+  },
+  {
+   "name": "Panaeolus cambodginiensis",
+   "lengthMin": 11,
+   "lengthMax": 11,
+   "widthMin": 8,
+   "widthMax": 8,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_cambodginiensis"
+  },
+  {
+   "name": "Panaeolus cinctulus",
+   "lengthMin": 11,
+   "lengthMax": 14,
+   "widthMin": 7.5,
+   "widthMax": 9.5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_cinctulus"
+  },
+  {
+   "name": "Panaeolus foenisecii",
+   "lengthMin": 12,
+   "lengthMax": 17,
+   "widthMin": 7,
+   "widthMax": 11,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_foenisecii"
+  },
+  {
+   "name": "Panaeolus olivaceus",
+   "lengthMin": 12,
+   "lengthMax": 17,
+   "widthMin": 7,
+   "widthMax": 10,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_olivaceus"
+  },
+  {
+   "name": "Panaeolus papilionaceus",
+   "lengthMin": 12,
+   "lengthMax": 18,
+   "widthMin": 7,
+   "widthMax": 10,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_papilionaceus"
+  },
+  {
+   "name": "Panaeolus tropicalis",
+   "lengthMin": 10.5,
+   "lengthMax": 12,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolus_tropicalis"
+  },
+  {
+   "name": "Panellus pusillus",
+   "lengthMin": 4.5,
+   "lengthMax": 6,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panellus_pusillus"
+  },
+  {
+   "name": "Panellus stipticus",
+   "lengthMin": 3,
+   "lengthMax": 6,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panellus_stipticus"
+  },
+  {
+   "name": "Panus conchatus",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 2.5,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panus_conchatus"
+  },
+  {
+   "name": "Paragyromitra infula",
+   "lengthMin": 17,
+   "lengthMax": 22,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "yellow",
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Paragyromitra_infula"
+  },
+  {
+   "name": "Parasola auricoma",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 5.75,
+   "widthMax": 8,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Parasola_auricoma"
+  },
+  {
+   "name": "Paxillus involutus",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Paxillus_involutus"
+  },
+  {
+   "name": "Peziza domiciliana",
+   "lengthMin": 11,
+   "lengthMax": 15,
+   "widthMin": 6,
+   "widthMax": 10,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Peziza_domiciliana"
+  },
+  {
+   "name": "Peziza violacea",
+   "lengthMin": 16,
+   "lengthMax": 17,
+   "widthMin": 8,
+   "widthMax": 10,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Peziza_violacea"
+  },
+  {
+   "name": "Phaeoclavulina abietina",
+   "lengthMin": 6,
+   "lengthMax": 9,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Phaeoclavulina_abietina"
+  },
+  {
+   "name": "Phaeoclavulina murrillii",
+   "lengthMin": 9.5,
+   "lengthMax": 9.5,
+   "widthMin": 3.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phaeoclavulina_murrillii"
+  },
+  {
+   "name": "Phallus hadriani",
+   "lengthMin": 3,
+   "lengthMax": 4,
+   "widthMin": 1,
+   "widthMax": 2,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phallus_hadriani"
+  },
+  {
+   "name": "Phallus indusiatus",
+   "lengthMin": 2,
+   "lengthMax": 3,
+   "widthMin": 1,
+   "widthMax": 1.5,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phallus_indusiatus"
+  },
+  {
+   "name": "Phallus rubicundus",
+   "lengthMin": 3.6,
+   "lengthMax": 4.2,
+   "widthMin": 1.6,
+   "widthMax": 2,
+   "printColor": [
+    "olive"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phallus_rubicundus"
+  },
+  {
+   "name": "Phlebia radiata",
+   "lengthMin": 3.5,
+   "lengthMax": 7,
+   "widthMin": 1,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phlebia_radiata"
+  },
+  {
+   "name": "Phlegmacium glaucopus",
+   "lengthMin": 6.5,
+   "lengthMax": 8.5,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phlegmacium_glaucopus"
+  },
+  {
+   "name": "Phlegmacium triumphans",
+   "lengthMin": 10,
+   "lengthMax": 12.5,
+   "widthMin": 5.5,
+   "widthMax": 7,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phlegmacium_triumphans"
+  },
+  {
+   "name": "Pholiota flammans",
+   "lengthMin": 3,
+   "lengthMax": 5,
+   "widthMin": 2,
+   "widthMax": 3,
+   "printColor": [
+    "brown",
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pholiota_flammans"
+  },
+  {
+   "name": "Pholiota gummosa",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pholiota_gummosa"
+  },
+  {
+   "name": "Pholiota multicingulata",
+   "lengthMin": 6.5,
+   "lengthMax": 8,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "yellow-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pholiota_multicingulata"
+  },
+  {
+   "name": "Pholiota nubigena",
+   "lengthMin": 7.5,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Pholiota_nubigena"
+  },
+  {
+   "name": "Pholiota squarrosa",
+   "lengthMin": 6.6,
+   "lengthMax": 8,
+   "widthMin": 3.7,
+   "widthMax": 4.4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pholiota_squarrosa"
+  },
+  {
+   "name": "Pholiota subflammans",
+   "lengthMin": 5.5,
+   "lengthMax": 6.5,
+   "widthMin": 3.8,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pholiota_subflammans"
+  },
+  {
+   "name": "Phylloporus arenicola",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phylloporus_arenicola"
+  },
+  {
+   "name": "Phylloporus rhodoxanthus",
+   "lengthMin": 9,
+   "lengthMax": 14,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "brown",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Phylloporus_rhodoxanthus"
+  },
+  {
+   "name": "Picipes badius",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Picipes_badius"
+  },
+  {
+   "name": "Plectania nannfeldtii",
+   "lengthMin": 30,
+   "lengthMax": 35,
+   "widthMin": 15,
+   "widthMax": 15,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Plectania_nannfeldtii"
+  },
+  {
+   "name": "Pleurotus citrinopileatus",
+   "lengthMin": 6,
+   "lengthMax": 9,
+   "widthMin": 2,
+   "widthMax": 3.5,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pleurotus_citrinopileatus"
+  },
+  {
+   "name": "Pleurotus populinus",
+   "lengthMin": 9,
+   "lengthMax": 15,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pleurotus_populinus"
+  },
+  {
+   "name": "Pleurotus pulmonarius",
+   "lengthMin": 7.5,
+   "lengthMax": 11,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pleurotus_pulmonarius"
+  },
+  {
+   "name": "Plicatura crispa",
+   "lengthMin": 3,
+   "lengthMax": 4.5,
+   "widthMin": 1,
+   "widthMax": 1.2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Plicatura_crispa"
+  },
+  {
+   "name": "Pluteus americanus",
+   "lengthMin": 6.5,
+   "lengthMax": 9.5,
+   "widthMin": 4.5,
+   "widthMax": 7,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pluteus_americanus"
+  },
+  {
+   "name": "Pluteus cervinus",
+   "lengthMin": 7,
+   "lengthMax": 8,
+   "widthMin": 5,
+   "widthMax": 5.5,
+   "printColor": [
+    "salmon",
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pluteus_cervinus"
+  },
+  {
+   "name": "Pluteus exilis",
+   "lengthMin": 7,
+   "lengthMax": 8,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pluteus_exilis"
+  },
+  {
+   "name": "Pluteus leoninus",
+   "lengthMin": 7,
+   "lengthMax": 7,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [
+    "salmon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pluteus_leoninus"
+  },
+  {
+   "name": "Pluteus nevadensis",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 4.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pluteus_nevadensis"
+  },
+  {
+   "name": "Pluteus salicinus",
+   "lengthMin": 7,
+   "lengthMax": 8.5,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pluteus_salicinus"
+  },
+  {
+   "name": "Podaxis pistillaris",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 9,
+   "widthMax": 12,
+   "printColor": [
+    "buff",
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Podaxis_pistillaris"
+  },
+  {
+   "name": "Polyozellus multiplex",
+   "lengthMin": 6,
+   "lengthMax": 8.5,
+   "widthMin": 5.5,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Polyozellus_multiplex"
+  },
+  {
+   "name": "Porpolomopsis lewelliniae",
+   "lengthMin": 9,
+   "lengthMax": 9,
+   "widthMin": 5.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Porpolomopsis_lewelliniae"
+  },
+  {
+   "name": "Protostropharia semiglobata",
+   "lengthMin": 16.1,
+   "lengthMax": 19,
+   "widthMin": 8.8,
+   "widthMax": 11,
+   "printColor": [
+    "purple-black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Protostropharia_semiglobata"
+  },
+  {
+   "name": "Pseudocolus fusiformis",
+   "lengthMin": 4.5,
+   "lengthMax": 5.5,
+   "widthMin": 2,
+   "widthMax": 2.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pseudocolus_fusiformis"
+  },
+  {
+   "name": "Psilocybe alutacea",
+   "lengthMin": 11.7,
+   "lengthMax": 15.8,
+   "widthMin": 7.9,
+   "widthMax": 9.2,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_alutacea"
+  },
+  {
+   "name": "Psilocybe angulospora",
+   "lengthMin": 5.8,
+   "lengthMax": 8.1,
+   "widthMin": 4.7,
+   "widthMax": 7.1,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_angulospora"
+  },
+  {
+   "name": "Psilocybe atlantis",
+   "lengthMin": 6,
+   "lengthMax": 6,
+   "widthMin": 5.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_atlantis"
+  },
+  {
+   "name": "Psilocybe aucklandiae",
+   "lengthMin": 4,
+   "lengthMax": 5.5,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_aucklandiae"
+  },
+  {
+   "name": "Psilocybe aztecorum",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_aztecorum"
+  },
+  {
+   "name": "Psilocybe caerulipes",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_caerulipes"
+  },
+  {
+   "name": "Psilocybe cubensis",
+   "lengthMin": 11.5,
+   "lengthMax": 17.3,
+   "widthMin": 8,
+   "widthMax": 11.5,
+   "printColor": [
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_cubensis"
+  },
+  {
+   "name": "Psilocybe cyanescens",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 5,
+   "widthMax": 8,
+   "printColor": [
+    "blackish-brown",
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_cyanescens"
+  },
+  {
+   "name": "Psilocybe guilartensis",
+   "lengthMin": 6,
+   "lengthMax": 6,
+   "widthMin": 5,
+   "widthMax": 5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_guilartensis"
+  },
+  {
+   "name": "Psilocybe hispanica",
+   "lengthMin": 12,
+   "lengthMax": 14.5,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_hispanica"
+  },
+  {
+   "name": "Psilocybe makarorae",
+   "lengthMin": 5.5,
+   "lengthMax": 6.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_makarorae"
+  },
+  {
+   "name": "Psilocybe mescaleroensis",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_mescaleroensis"
+  },
+  {
+   "name": "Psilocybe mexicana",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 5,
+   "widthMax": 8,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_mexicana"
+  },
+  {
+   "name": "Psilocybe ovoideocystidiata",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "blackish-brown",
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_ovoideocystidiata"
+  },
+  {
+   "name": "Psilocybe pelliculosa",
+   "lengthMin": 10,
+   "lengthMax": 13,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_pelliculosa"
+  },
+  {
+   "name": "Psilocybe samuiensis",
+   "lengthMin": 10.4,
+   "lengthMax": 12.8,
+   "widthMin": 6.4,
+   "widthMax": 8,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_samuiensis"
+  },
+  {
+   "name": "Psilocybe semilanceata",
+   "lengthMin": 10.5,
+   "lengthMax": 15,
+   "widthMin": 6.5,
+   "widthMax": 8.5,
+   "printColor": [
+    "brown",
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_semilanceata"
+  },
+  {
+   "name": "Psilocybe strictipes",
+   "lengthMin": 11,
+   "lengthMax": 11,
+   "widthMin": 6,
+   "widthMax": 6,
+   "printColor": [
+    "brown",
+    "purple"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_strictipes"
+  },
+  {
+   "name": "Psilocybe stuntzii",
+   "lengthMin": 7.1,
+   "lengthMax": 7.7,
+   "widthMin": 5.5,
+   "widthMax": 6.6,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_stuntzii"
+  },
+  {
+   "name": "Psilocybe subaeruginascens",
+   "lengthMin": 5,
+   "lengthMax": 6.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_subaeruginascens"
+  },
+  {
+   "name": "Psilocybe subaeruginosa",
+   "lengthMin": 6.6,
+   "lengthMax": 7.7,
+   "widthMin": 6,
+   "widthMax": 7.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_subaeruginosa"
+  },
+  {
+   "name": "Psilocybe subcaerulipes",
+   "lengthMin": 4,
+   "lengthMax": 4.5,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_subcaerulipes"
+  },
+  {
+   "name": "Psilocybe tampanensis",
+   "lengthMin": 5.2,
+   "lengthMax": 6.5,
+   "widthMin": 3.3,
+   "widthMax": 5.2,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_tampanensis"
+  },
+  {
+   "name": "Psilocybe tasmaniana",
+   "lengthMin": 12,
+   "lengthMax": 13,
+   "widthMin": 7.1,
+   "widthMax": 7.7,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_tasmaniana"
+  },
+  {
+   "name": "Psilocybe yungensis",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psilocybe_yungensis"
+  },
+  {
+   "name": "Pulveroboletus ravenelii",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pulveroboletus_ravenelii"
+  },
+  {
+   "name": "Ramaria araiospora",
+   "lengthMin": 43,
+   "lengthMax": 75,
+   "widthMin": 7,
+   "widthMax": 12,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Ramaria_araiospora"
+  },
+  {
+   "name": "Ramaria botrytis",
+   "lengthMin": 13.8,
+   "lengthMax": 13.8,
+   "widthMin": 4.7,
+   "widthMax": 4.7,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ramaria_botrytis"
+  },
+  {
+   "name": "Ramaria flavosaponaria",
+   "lengthMin": 7.2,
+   "lengthMax": 11.2,
+   "widthMin": 3.6,
+   "widthMax": 5.4,
+   "printColor": [
+    "ochre",
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ramaria_flavosaponaria"
+  },
+  {
+   "name": "Ramaria formosa",
+   "lengthMin": 8,
+   "lengthMax": 15,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ramaria_formosa"
+  },
+  {
+   "name": "Ramaria rasilispora",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "yellow-orange"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ramaria_rasilispora"
+  },
+  {
+   "name": "Ramaria stricta",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 3.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ramaria_stricta"
+  },
+  {
+   "name": "Ramariopsis kunzei",
+   "lengthMin": 3,
+   "lengthMax": 5.5,
+   "widthMin": 2.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ramariopsis_kunzei"
+  },
+  {
+   "name": "Rhizopogon roseolus",
+   "lengthMin": 7,
+   "lengthMax": 16,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Rhizopogon_roseolus"
+  },
+  {
+   "name": "Rhodocollybia purpurata",
+   "lengthMin": 7.7,
+   "lengthMax": 7.7,
+   "widthMin": 3.7,
+   "widthMax": 3.7,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rhodocollybia_purpurata"
+  },
+  {
+   "name": "Rhodotus",
+   "lengthMin": 6,
+   "lengthMax": 7.2,
+   "widthMin": 5.6,
+   "widthMax": 6.5,
+   "printColor": [
+    "white",
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rhodotus"
+  },
+  {
+   "name": "Roridomyces austrororidus",
+   "lengthMin": 9,
+   "lengthMax": 15,
+   "widthMin": 6,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Roridomyces_austrororidus"
+  },
+  {
+   "name": "Rubroboletus pulcherrimus",
+   "lengthMin": 13,
+   "lengthMax": 16,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rubroboletus_pulcherrimus"
+  },
+  {
+   "name": "Rubroboletus rhodoxanthus",
+   "lengthMin": 12.5,
+   "lengthMax": 14,
+   "widthMin": 4.5,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rubroboletus_rhodoxanthus"
+  },
+  {
+   "name": "Rubroboletus satanas",
+   "lengthMin": 10,
+   "lengthMax": 16,
+   "widthMin": 4.5,
+   "widthMax": 7.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rubroboletus_satanas"
+  },
+  {
+   "name": "Rubroboletus sinicus",
+   "lengthMin": 7.5,
+   "lengthMax": 11,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rubroboletus_sinicus"
+  },
+  {
+   "name": "Russula adusta",
+   "lengthMin": 7,
+   "lengthMax": 8,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_adusta"
+  },
+  {
+   "name": "Russula aeruginea",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_aeruginea"
+  },
+  {
+   "name": "Russula atropurpurea",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_atropurpurea"
+  },
+  {
+   "name": "Russula aurea",
+   "lengthMin": 7.5,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 8,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_aurea"
+  },
+  {
+   "name": "Russula brevipes",
+   "lengthMin": 9,
+   "lengthMax": 14,
+   "widthMin": 8,
+   "widthMax": 12,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_brevipes"
+  },
+  {
+   "name": "Russula claroflava",
+   "lengthMin": 9.5,
+   "lengthMax": 9.5,
+   "widthMin": 8,
+   "widthMax": 8,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_claroflava"
+  },
+  {
+   "name": "Russula delica",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_delica"
+  },
+  {
+   "name": "Russula densifolia",
+   "lengthMin": 7.6,
+   "lengthMax": 9.5,
+   "widthMin": 6.7,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_densifolia"
+  },
+  {
+   "name": "Russula firmula",
+   "lengthMin": 8.4,
+   "lengthMax": 8.4,
+   "widthMin": 7,
+   "widthMax": 7,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_firmula"
+  },
+  {
+   "name": "Russula heterophylla",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_heterophylla"
+  },
+  {
+   "name": "Russula mustelina",
+   "lengthMin": 7.5,
+   "lengthMax": 10.5,
+   "widthMin": 6.5,
+   "widthMax": 9,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_mustelina"
+  },
+  {
+   "name": "Russula paludosa",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 7,
+   "widthMax": 10,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_paludosa"
+  },
+  {
+   "name": "Russula virescens",
+   "lengthMin": 6,
+   "lengthMax": 9,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_virescens"
+  },
+  {
+   "name": "Russula xerampelina",
+   "lengthMin": 8.8,
+   "lengthMax": 9.9,
+   "widthMin": 6.7,
+   "widthMax": 7.8,
+   "printColor": [
+    "ochre"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Russula_xerampelina"
+  },
+  {
+   "name": "Sarcomyxa serotina",
+   "lengthMin": 4,
+   "lengthMax": 6,
+   "widthMin": 1,
+   "widthMax": 2,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sarcomyxa_serotina"
+  },
+  {
+   "name": "Sarcoscypha coccinea",
+   "lengthMin": 26,
+   "lengthMax": 40,
+   "widthMin": 10,
+   "widthMax": 12,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Sarcoscypha_coccinea"
+  },
+  {
+   "name": "Sarcoscypha dudleyi",
+   "lengthMin": 26,
+   "lengthMax": 40,
+   "widthMin": 10,
+   "widthMax": 12,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Sarcoscypha_dudleyi"
+  },
+  {
+   "name": "Sarcoscypha occidentalis",
+   "lengthMin": 19,
+   "lengthMax": 22,
+   "widthMin": 10,
+   "widthMax": 12,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Sarcoscypha_occidentalis"
+  },
+  {
+   "name": "Sebacina sparassoidea",
+   "lengthMin": 9,
+   "lengthMax": 13,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sebacina_sparassoidea"
+  },
+  {
+   "name": "Spathularia flavida",
+   "lengthMin": 30,
+   "lengthMax": 95,
+   "widthMin": 1.5,
+   "widthMax": 2.5,
+   "printColor": [
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Spathularia_flavida"
+  },
+  {
+   "name": "Staheliomyces",
+   "lengthMin": 2.5,
+   "lengthMax": 3,
+   "widthMin": 1.2,
+   "widthMax": 1.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Staheliomyces"
+  },
+  {
+   "name": "Stereum sanguinolentum",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 3,
+   "widthMax": 4.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Stereum_sanguinolentum"
+  },
+  {
+   "name": "Strobilomyces foveatus",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 6.3,
+   "widthMax": 8.3,
+   "printColor": [
+    "black",
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Strobilomyces_foveatus"
+  },
+  {
+   "name": "Strobilomyces strobilaceus",
+   "lengthMin": 9,
+   "lengthMax": 15,
+   "widthMin": 8,
+   "widthMax": 12,
+   "printColor": [
+    "blackish-brown",
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Strobilomyces_strobilaceus"
+  },
+  {
+   "name": "Stropharia aeruginosa",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Stropharia_aeruginosa"
+  },
+  {
+   "name": "Stropharia caerulea",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 4,
+   "widthMax": 5.5,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Stropharia_caerulea"
+  },
+  {
+   "name": "Stropharia hornemannii",
+   "lengthMin": 11.5,
+   "lengthMax": 13,
+   "widthMin": 6,
+   "widthMax": 6.5,
+   "printColor": [
+    "purple-brown",
+    "purple-black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Stropharia_hornemannii"
+  },
+  {
+   "name": "Suillellus amygdalinus",
+   "lengthMin": 11.2,
+   "lengthMax": 16,
+   "widthMin": 5.2,
+   "widthMax": 8,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillellus_amygdalinus"
+  },
+  {
+   "name": "Suillellus luridus",
+   "lengthMin": 12,
+   "lengthMax": 17,
+   "widthMin": 5.5,
+   "widthMax": 7,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillellus_luridus"
+  },
+  {
+   "name": "Suillus americanus",
+   "lengthMin": 7.5,
+   "lengthMax": 8.5,
+   "widthMin": 3,
+   "widthMax": 3,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_americanus"
+  },
+  {
+   "name": "Suillus bellinii",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_bellinii"
+  },
+  {
+   "name": "Suillus bovinus",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_bovinus"
+  },
+  {
+   "name": "Suillus brevipes",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_brevipes"
+  },
+  {
+   "name": "Suillus luteus",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 3,
+   "widthMax": 3.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_luteus"
+  },
+  {
+   "name": "Suillus pungens",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 2.5,
+   "widthMax": 3.2,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_pungens"
+  },
+  {
+   "name": "Suillus quiescens",
+   "lengthMin": 6.1,
+   "lengthMax": 14.7,
+   "widthMin": 2.4,
+   "widthMax": 3.7,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_quiescens"
+  },
+  {
+   "name": "Suillus salmonicolor",
+   "lengthMin": 7.6,
+   "lengthMax": 10,
+   "widthMin": 3,
+   "widthMax": 3.4,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_salmonicolor"
+  },
+  {
+   "name": "Suillus sibiricus",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 3.8,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_sibiricus"
+  },
+  {
+   "name": "Suillus spraguei",
+   "lengthMin": 9,
+   "lengthMax": 11,
+   "widthMin": 3,
+   "widthMax": 4.5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suillus_spraguei"
+  },
+  {
+   "name": "Tectella patellaris",
+   "lengthMin": 3,
+   "lengthMax": 4,
+   "widthMin": 1,
+   "widthMax": 1.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tectella_patellaris"
+  },
+  {
+   "name": "Thaxterogaster purpurascens",
+   "lengthMin": 9,
+   "lengthMax": 10,
+   "widthMin": 4.8,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Thaxterogaster_purpurascens"
+  },
+  {
+   "name": "Thelephora palmata",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Thelephora_palmata"
+  },
+  {
+   "name": "Trametes gibbosa",
+   "lengthMin": 4,
+   "lengthMax": 5.5,
+   "widthMin": 2,
+   "widthMax": 2.5,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Trametes_gibbosa"
+  },
+  {
+   "name": "Tremella mesenterica",
+   "lengthMin": 10,
+   "lengthMax": 16,
+   "widthMin": 6,
+   "widthMax": 9.5,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tremella_mesenterica"
+  },
+  {
+   "name": "Tremellodendropsis tuberosa",
+   "lengthMin": 13,
+   "lengthMax": 20,
+   "widthMin": 4.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tremellodendropsis_tuberosa"
+  },
+  {
+   "name": "Trichoglossum hirsutum",
+   "lengthMin": 110,
+   "lengthMax": 160,
+   "widthMin": 5,
+   "widthMax": 7,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Trichoglossum_hirsutum"
+  },
+  {
+   "name": "Tricholoma aurantium",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_aurantium"
+  },
+  {
+   "name": "Tricholoma columbetta",
+   "lengthMin": 5,
+   "lengthMax": 7.5,
+   "widthMin": 3.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_columbetta"
+  },
+  {
+   "name": "Tricholoma pardinum",
+   "lengthMin": 5,
+   "lengthMax": 7.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_pardinum"
+  },
+  {
+   "name": "Tricholoma robustum",
+   "lengthMin": 6,
+   "lengthMax": 7,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_robustum"
+  },
+  {
+   "name": "Tricholoma saponaceum",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_saponaceum"
+  },
+  {
+   "name": "Tricholoma ustaloides",
+   "lengthMin": 5.5,
+   "lengthMax": 7,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_ustaloides"
+  },
+  {
+   "name": "Tricholoma vaccinum",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_vaccinum"
+  },
+  {
+   "name": "Tricholoma vernaticum",
+   "lengthMin": 8,
+   "lengthMax": 12,
+   "widthMin": 4.8,
+   "widthMax": 6.2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_vernaticum"
+  },
+  {
+   "name": "Tricholoma viridiolivaceum",
+   "lengthMin": 6,
+   "lengthMax": 7,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholoma_viridiolivaceum"
+  },
+  {
+   "name": "Tricholomopsis rutilans",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tricholomopsis_rutilans"
+  },
+  {
+   "name": "Tuber borchii",
+   "lengthMin": 35,
+   "lengthMax": 55,
+   "widthMin": 25,
+   "widthMax": 40,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Tuber_borchii"
+  },
+  {
+   "name": "Tulosesus impatiens",
+   "lengthMin": 9,
+   "lengthMax": 12,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tulosesus_impatiens"
+  },
+  {
+   "name": "Turbinellus floccosus",
+   "lengthMin": 12.4,
+   "lengthMax": 16.8,
+   "widthMin": 5.8,
+   "widthMax": 7.3,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Turbinellus_floccosus"
+  },
+  {
+   "name": "Tylopilus alboater",
+   "lengthMin": 7,
+   "lengthMax": 11,
+   "widthMin": 3.5,
+   "widthMax": 5,
+   "printColor": [
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tylopilus_alboater"
+  },
+  {
+   "name": "Tylopilus atronicotianus",
+   "lengthMin": 7.5,
+   "lengthMax": 10.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tylopilus_atronicotianus"
+  },
+  {
+   "name": "Tylopilus felleus",
+   "lengthMin": 11,
+   "lengthMax": 17,
+   "widthMin": 3,
+   "widthMax": 5,
+   "printColor": [
+    "buff",
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tylopilus_felleus"
+  },
+  {
+   "name": "Tylopilus plumbeoviolaceus",
+   "lengthMin": 26,
+   "lengthMax": 26,
+   "widthMin": 6.5,
+   "widthMax": 6.5,
+   "printColor": [
+    "buff",
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tylopilus_plumbeoviolaceus"
+  },
+  {
+   "name": "Tylopilus tabacinus",
+   "lengthMin": 10,
+   "lengthMax": 17,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "pinkish-brown",
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tylopilus_tabacinus"
+  },
+  {
+   "name": "Tyromyces chioneus",
+   "lengthMin": 4,
+   "lengthMax": 5,
+   "widthMin": 1.5,
+   "widthMax": 2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tyromyces_chioneus"
+  },
+  {
+   "name": "Verpa bohemica",
+   "lengthMin": 60,
+   "lengthMax": 80,
+   "widthMin": 15,
+   "widthMax": 18,
+   "printColor": [
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Verpa_bohemica"
+  },
+  {
+   "name": "Verpa conica",
+   "lengthMin": 28,
+   "lengthMax": 34,
+   "widthMin": 15,
+   "widthMax": 19,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Verpa_conica"
+  },
+  {
+   "name": "Volvariella bombycina",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "pink",
+    "salmon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvariella_bombycina"
+  },
+  {
+   "name": "Volvariella leucocalix",
+   "lengthMin": 5,
+   "lengthMax": 5.6,
+   "widthMin": 2.6,
+   "widthMax": 3.6,
+   "printColor": [
+    "salmon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvariella_leucocalix"
+  },
+  {
+   "name": "Volvariella surrecta",
+   "lengthMin": 5.4,
+   "lengthMax": 7.6,
+   "widthMin": 3.4,
+   "widthMax": 4.9,
+   "printColor": [
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvariella_surrecta"
+  },
+  {
+   "name": "Volvopluteus asiaticus",
+   "lengthMin": 12,
+   "lengthMax": 14.5,
+   "widthMin": 7,
+   "widthMax": 8.5,
+   "printColor": [
+    "pink",
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvopluteus_asiaticus"
+  },
+  {
+   "name": "Volvopluteus earlei",
+   "lengthMin": 11,
+   "lengthMax": 16,
+   "widthMin": 8,
+   "widthMax": 11,
+   "printColor": [
+    "pink",
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvopluteus_earlei"
+  },
+  {
+   "name": "Volvopluteus gloiocephalus",
+   "lengthMin": 12,
+   "lengthMax": 16,
+   "widthMin": 8,
+   "widthMax": 9.5,
+   "printColor": [
+    "pink",
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvopluteus_gloiocephalus"
+  },
+  {
+   "name": "Volvopluteus michiganensis",
+   "lengthMin": 10.5,
+   "lengthMax": 13.5,
+   "widthMin": 6.5,
+   "widthMax": 8,
+   "printColor": [
+    "pink",
+    "pinkish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Volvopluteus_michiganensis"
+  },
+  {
+   "name": "Xerocomellus porosporus",
+   "lengthMin": 13,
+   "lengthMax": 15,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Xerocomellus_porosporus"
+  },
+  {
+   "name": "Xerocomellus zelleri",
+   "lengthMin": 12,
+   "lengthMax": 16,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "olive-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Xerocomellus_zelleri"
+  },
+  {
+   "name": "Xeromphalina cauticinalis",
+   "lengthMin": 4,
+   "lengthMax": 7,
+   "widthMin": 2.5,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Xeromphalina_cauticinalis"
+  },
+  {
+   "name": "Xerula megalospora",
+   "lengthMin": 18,
+   "lengthMax": 23,
+   "widthMin": 11,
+   "widthMax": 14,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Xerula_megalospora"
+  },
+  {
+   "name": "Xylaria culleniae",
+   "lengthMin": 8.5,
+   "lengthMax": 9.5,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Xylaria_culleniae"
+  },
+  {
+   "name": "Xylaria hypoxylon",
+   "lengthMin": 10,
+   "lengthMax": 14,
+   "widthMin": 4,
+   "widthMax": 6,
+   "printColor": [
+    "black",
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Xylaria_hypoxylon"
+  }
+ ]
+}

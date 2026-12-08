@@ -271,6 +271,31 @@ select:hover {
     background-color: var(--light-grey-hover);
 }
 
+.describe-text {
+    margin: 0.75em 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.candidate-list {
+    margin: 0.25em 0;
+    padding-left: 1.5em;
+    font-size: 0.9em;
+}
+
+.candidate-list a {
+    font-style: italic;
+}
+
+.candidate-detail {
+    color: #555;
+}
+
+.panel button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 .panel-summary {
     margin: 0.5em 0 0;
     font-size: 0.9em;

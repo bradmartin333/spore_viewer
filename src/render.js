@@ -1,4 +1,4 @@
-import { canvas, ctx, baseImage, markupItems, points, lines, blobs, state, detectDebug } from './state.js';
+import { canvas, ctx, baseImage, markupItems, points, lines, blobs, state, detectDebug, redrawListeners } from './state.js';
 import { bounds, circleRadius, handles } from './markup.js';
 import { getCanvasColor, getBarColor, getNotes, getActiveCalibration } from './storage.js';
 import { lineLength } from './geometry.js';
@@ -315,4 +315,6 @@ export function redraw() {
 
     // Restore the context state
     ctx.restore();
+
+    redrawListeners.forEach(listener => listener());
 }

@@ -64,6 +64,25 @@
         </div>
         <p id="detectSummary" class="panel-summary" aria-live="polite"></p>
     </details>
+    <details id="describePanel" class="panel">
+        <summary>spore description</summary>
+        <p id="describeText" class="describe-text" aria-live="polite"></p>
+        <div class="panel-row">
+            <label for="printColor">spore print</label>
+            <select id="printColor">
+                <option value="">unknown</option>
+            </select>
+            <button id="copyDescription" class="panel-button">copy description</button>
+            <button id="exportMetadata" class="panel-button" title="download the measurements as JSON and CSV">export data</button>
+            <button id="saveImage" class="panel-button" title="download the canvas as a PNG">save image</button>
+            <button id="contribute" class="panel-button" title="propose these measurements for the species data (opens a GitHub issue)">contribute</button>
+        </div>
+        <div id="candidates" hidden>
+            <p class="panel-summary"><strong>possible matches</strong> (spore size and print color only; species data from Wikipedia, CC BY-SA)</p>
+            <ol id="candidateList" class="candidate-list"></ol>
+            <p id="candidateNote" class="panel-summary"></p>
+        </div>
+    </details>
     <script type="module" src="/src/main.js"></script>
     <footer class="footer">
         <div class="footer-links">

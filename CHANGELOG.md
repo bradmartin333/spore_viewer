@@ -10,6 +10,10 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 
 - A "detection settings" panel for blob detection: change the threshold, blur, dilation, size and roundness limits, and the width-line settings. Detection re-runs as you change them, and the settings are saved in the browser.
 - A debug view for blob detection that shows the threshold mask or every outline found, with kept outlines in green and rejected ones in red, and a count of how many were rejected and why.
+- A "spore description" panel with the standard description of the measured spores (size ranges, Q, shape term, n and spore print color), which updates as you measure.
+- Possible species matches by spore size, Q and print color, from a database of 535 species built from Wikipedia (`public/species.json`, CC BY-SA). It is loaded only when the panel is opened.
+- Export of the measurements as JSON and CSV, and a "save image" button for the canvas, named after the image and the mean spore size.
+- A "contribute" button that opens a prefilled GitHub issue proposing your measurements for the species data, and a matching issue template.
 - Markup mode: draw lines, rectangles, squares and circles in any color, and select, move, resize or delete them (Delete key or right-click).
 
 ### Changed

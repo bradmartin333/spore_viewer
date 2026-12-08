@@ -1,6 +1,6 @@
 import { describe as group, it, expect } from 'vitest';
 import {
-    qClass, percentile, summarize, describe, rangeFit, matchSpecies, exportFilename, sporesCsv,
+    qClass, percentile, summarize, describe, rangeFit, matchSpecies, exportFilename, sporesCsv, contributionUrl,
 } from '../src/describe.js';
 import { validateEntry, readDatabase, databaseColors } from '../src/speciesDb.js';
 
@@ -95,6 +95,15 @@ group('matchSpecies', () => {
     it('penalizes a different spore print colour', () => {
         expect(matchSpecies(summary, db, { color: 'brown' }).map(m => m.species.name)).toEqual(['Exact match']);
     });
+    it('ranks equally fitting species by closeness to the middle of their ranges', () => {
+        const ties = readDatabase({
+            species: [
+                { name: 'A edge', lengthMin: 9, lengthMax: 13, widthMin: 5.5, widthMax: 8 },
+                { name: 'B centred', lengthMin: 8, lengthMax: 10, widthMin: 5, widthMax: 6 },
+            ],
+        });
+        expect(matchSpecies(summary, ties).map(m => m.species.name)).toEqual(['B centred', 'A edge']);
+    });
     it('needs calibrated measurements', () => {
         expect(matchSpecies(summarize([blob(9, 5.5)]), db)).toEqual([]);
     });
@@ -108,6 +117,21 @@ group('exportFilename', () => {
     it('falls back to "spores"', () => {
         expect(exportFilename('', null)).toBe('spores');
         expect(exportFilename('###.jpg', null)).toBe('spores');
+    });
+});
+
+group('contributionUrl', () => {
+    it('prefills an issue with a valid database entry', () => {
+        const s = summarize([blob(8, 5), blob(10, 6)], 1);
+        const url = new URL(contributionUrl('Agaricus testus', s, { color: 'brown', calibration: '40x' }));
+        expect(url.origin + url.pathname).toBe('https://github.com/bradmartin333/spore_viewer/issues/new');
+        expect(url.searchParams.get('title')).toBe('Species data: Agaricus testus');
+        expect(url.searchParams.get('labels')).toBe('species-data');
+        const json = url.searchParams.get('body').match(/```json\n([\s\S]*?)\n```/)[1];
+        const entry = validateEntry(JSON.parse(json));
+        expect(entry).toMatchObject({ name: 'Agaricus testus', lengthMin: 8.1, lengthMax: 9.9, printColor: ['brown'] });
+        expect(url.searchParams.get('body')).toContain('Calibration: 40x');
+        expect(url.href.length).toBeLessThan(6000);
     });
 });
 

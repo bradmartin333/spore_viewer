@@ -13,6 +13,8 @@ Open the page, then:
 - **markup mode**: draw lines, rectangles (hold Shift for a square), squares and circles; with the arrow tool, drag items to move them, drag their handles to resize, and press Delete or right-click to remove them. **add image** places extra images (e.g. a photo of the fruiting body) that you can move and resize the same way
 - **detect blobs** measures spores automatically; open **detection settings** below the toolbar to tune it, and use its debug view to see the threshold mask or which outlines were kept and why others were rejected
 
+- **spore description** (panel below the toolbar) writes the standard description of the measured spores, e.g. `(7.9) 8.4–9.6 (10.1) × 5–6.3 µm, Q = 1.45–1.7, Qm = 1.58, ellipsoid, n = 12` (ranges are 5th–95th percentile with the extremes in brackets; the shape follows Q). Pick the spore print color to add it. With a calibration it lists species whose published spore size and print color fit. **export data** downloads the measurements as JSON and CSV, **save image** downloads the canvas as a PNG, both named after the image and the mean size. **contribute** opens a prefilled GitHub issue proposing your measurements for the species data
+
 See the [wiki](https://github.com/bradmartin333/spore_viewer/wiki) for details. Calibrations, notes and colors are stored in your browser's local storage.
 
 ### calibrations
@@ -33,7 +35,19 @@ npm run build    # production build into dist/
 npm run preview  # serve dist/ locally
 ```
 
-Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `detectCore`, `detectPanel`, `markup`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
+Source is in `src/` as ES modules (`state`, `storage`, `geometry`, `stats`, `render`, `interaction`, `detect`, `detectCore`, `detectPanel`, `markup`, `describe`, `describePanel`, `speciesDb`, `download`, `ui`). OpenCV (`public/opencv.js`) is only loaded the first time "detect blobs" is clicked.
+
+### species data
+
+`public/species.json` lists spore sizes and spore print colors taken from English Wikipedia articles that have a "mycological characteristics" box. It is loaded the first time the spore description panel is opened. Wikipedia text is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and each entry links the article it came from. To rebuild it (takes a few minutes, not run in CI):
+
+```sh
+node scripts/scrape-species.mjs            # or --limit 100 for a quick trial
+```
+
+Matches are a starting point, not an identification: they use only spore size, Q and print color, and the sizes are parsed automatically from article text.
+
+Contributions arrive as `species-data` issues (from the app's **contribute** button or the issue template); merge an accepted entry by adding it to `species.json` with a `source`.
 
 ### deployment
 
@@ -77,6 +91,6 @@ Changes are recorded in [CHANGELOG.md](CHANGELOG.md). To release, add a `## [x.y
     - [x] any number of additional images with any placement
     - [x] basic drawing elements (circle, square, line)
 - [x] allow user fine tuning and debugging of blob detection
-- [ ] automatic naming and metadata generation
-    - [ ] add database of colors, sizes and shapes
-    - [ ] allow for user contributions
+- [x] automatic naming and metadata generation
+    - [x] add database of colors, sizes and shapes
+    - [x] allow for user contributions

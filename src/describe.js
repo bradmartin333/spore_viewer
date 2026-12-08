@@ -140,11 +140,17 @@ export function matchSpecies(summary, species, { color = '', limit = 10, minScor
             if (color && entry.printColor?.length && !entry.printColor.includes(color)) {
                 score *= 0.3;
             }
-            return { species: entry, score };
+            // Relative distance from the middle of the species' ranges, to rank
+            // species that fit equally well
+            const midL = (entry.lengthMin + entry.lengthMax) / 2;
+            const midW = (entry.widthMin + entry.widthMax) / 2;
+            const offset = Math.abs(L - midL) / midL + Math.abs(W - midW) / midW;
+            return { species: entry, score, offset };
         })
         .filter(m => m.score >= minScore)
-        .sort((a, b) => b.score - a.score || a.species.name.localeCompare(b.species.name))
-        .slice(0, limit);
+        .sort((a, b) => b.score - a.score || a.offset - b.offset || a.species.name.localeCompare(b.species.name))
+        .slice(0, limit)
+        .map(({ species: entry, score }) => ({ species: entry, score }));
 }
 
 /**
@@ -161,6 +167,58 @@ export function exportFilename(imageName, summary) {
     if (!summary) return base;
     const unit = summary.unit === 'µm' ? 'um' : 'px';
     return `${base}_${fmt(summary.length.mean)}x${fmt(summary.width.mean)}${unit}_Q${fmt(summary.q.mean, 2)}`;
+}
+
+/** Where contributions to the species database are proposed. */
+export const ISSUES_URL = 'https://github.com/bradmartin333/spore_viewer/issues/new';
+
+/**
+ * A database entry for the measured spores: the 5th-95th percentile ranges,
+ * rounded to 0.1 µm.
+ * @param {string} name - Species name.
+ * @param {object} summary - From summarize(), in µm.
+ * @param {string} [color] - Spore print colour.
+ */
+export function contributionEntry(name, summary, color = '') {
+    const round = (n) => Math.round(n * 10) / 10;
+    const round2 = (n) => Math.round(n * 100) / 100;
+    return {
+        name,
+        lengthMin: round(summary.length.p5),
+        lengthMax: round(summary.length.p95),
+        widthMin: round(summary.width.p5),
+        widthMax: round(summary.width.p95),
+        qMin: round2(summary.q.p5),
+        qMax: round2(summary.q.p95),
+        printColor: color ? [color] : [],
+    };
+}
+
+/**
+ * A link that opens a prefilled GitHub issue proposing a database entry.
+ * Only a summary is sent (no image), which keeps the URL short.
+ * @param {string} name - Species name.
+ * @param {object} summary - From summarize(), in µm.
+ * @param {{color?: string, calibration?: string}} [options]
+ * @returns {string}
+ */
+export function contributionUrl(name, summary, { color = '', calibration = '' } = {}) {
+    const entry = contributionEntry(name, summary, color);
+    const body = [
+        `Proposed species database entry for *${name}*, measured in spore viewer.`,
+        '',
+        '```json',
+        JSON.stringify(entry, null, 2),
+        '```',
+        '',
+        `Description: ${describe(summary, { color })}`,
+        calibration ? `Calibration: ${calibration}` : '',
+        '',
+        'Source / identification notes (how was the species identified? collection details?):',
+        '',
+    ].join('\n');
+    const params = new URLSearchParams({ title: `Species data: ${name}`, labels: 'species-data', body });
+    return `${ISSUES_URL}?${params}`;
 }
 
 /**

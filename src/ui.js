@@ -1,5 +1,7 @@
 import { canvas, baseImage, markupItems, points, lines, blobs, calibrations, state, INITIAL_IMAGE } from './state.js';
 import { defaultOverlayPlacement } from './markup.js';
+import { downloadFile } from './download.js';
+import { initDescribePanel } from './describePanel.js';
 import {
     loadCalibrations, saveCalibrations, replaceStoredCalibrations, getActiveCalibrationName, setActiveCalibrationName,
     getCanvasColor, getBarColor, setCanvasColor, setBarColor, addNote, clearNotes, clearAllStoredData
@@ -175,15 +177,7 @@ function initCalibrationControls() {
     });
 
     $('download').addEventListener('click', () => {
-        const dataStr = JSON.stringify(calibrations, null, 2);
-        const url = URL.createObjectURL(new Blob([dataStr], { type: 'application/json' }));
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'calibrations.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        downloadFile(JSON.stringify(calibrations, null, 2), 'calibrations.json', 'application/json');
     });
 
     $('reset').addEventListener('click', () => {
@@ -217,6 +211,7 @@ function initImageControls() {
         const file = event.target.files[0];
         if (!file) return;
         document.title = file.name;
+        state.imageName = file.name;
         const reader = new FileReader();
         reader.onload = (e) => { baseImage.src = e.target.result; };
         reader.readAsDataURL(file);
@@ -305,4 +300,5 @@ export function initUI() {
     initColorControls();
     initImageControls();
     initToolbar();
+    initDescribePanel();
 }
