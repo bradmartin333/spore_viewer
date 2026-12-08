@@ -4,6 +4,12 @@ All notable changes to spore viewer are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1.0 on. Earlier changes predate version numbers, so they are headed by the date they went live and the pull request that shipped them.
 
+## [Unreleased]
+
+### Security
+
+- Vitest upgraded to 5.1.2 ([#19](https://github.com/bradmartin333/spore_viewer/pull/19)), fixing advisories in Vitest, `@vitest/mocker` and `tinypool`. These are test-only tools and are not part of the deployed app.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
@@ -108,4 +114,5 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 
 - First web version: open an image in a pan/zoom canvas, draw points, and switch between spore and scale modes.
 
+[Unreleased]: https://github.com/bradmartin333/spore_viewer/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v1.1.0
