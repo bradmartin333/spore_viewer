@@ -60,6 +60,11 @@ async function run() {
 
 /** Saves a changed parameter and, if auto re-run is on, re-runs detection shortly. */
 function onParamInput(key, shownValue, scale) {
+    // An emptied or unreadable box keeps the current value instead of becoming 0
+    if (String(shownValue).trim() === '' || !Number.isFinite(Number(shownValue))) {
+        showParams();
+        return;
+    }
     params = normalizeDetectParams({ ...params, [key]: Number(shownValue) / scale });
     setDetectParams(params);
     clearTimeout(rerunTimer);

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "source": "English Wikipedia articles with a mycological characteristics box",
  "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); see each entry's source",
  "species": [
@@ -557,6 +557,17 @@
    "source": "https://en.wikipedia.org/wiki/Amanita_ovoidea"
   },
   {
+   "name": "Amanita pantherina",
+   "lengthMin": 8,
+   "lengthMax": 14,
+   "widthMin": 6,
+   "widthMax": 10,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Amanita_pantherina"
+  },
+  {
    "name": "Amanita parcivolvata",
    "lengthMin": 9.1,
    "lengthMax": 11.5,
@@ -779,10 +790,10 @@
   },
   {
    "name": "Auricularia auricula-judae",
-   "lengthMin": 11,
-   "lengthMax": 13,
-   "widthMin": 4,
-   "widthMax": 5,
+   "lengthMin": 15,
+   "lengthMax": 22,
+   "widthMin": 5,
+   "widthMax": 7,
    "printColor": [
     "white"
    ],
@@ -998,6 +1009,17 @@
    "source": "https://en.wikipedia.org/wiki/Bovista_plumbea"
   },
   {
+   "name": "Britzelmayria multipedata",
+   "lengthMin": 6.5,
+   "lengthMax": 10,
+   "widthMin": 3.5,
+   "widthMax": 4,
+   "printColor": [
+    "purple-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Britzelmayria_multipedata"
+  },
+  {
    "name": "Butyriboletus appendiculatus",
    "lengthMin": 12,
    "lengthMax": 15,
@@ -1018,6 +1040,17 @@
     "olive-brown"
    ],
    "source": "https://en.wikipedia.org/wiki/Butyriboletus_regius"
+  },
+  {
+   "name": "Callistosporium purpureomarginatum",
+   "lengthMin": 4.7,
+   "lengthMax": 4.7,
+   "widthMin": 2.5,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Callistosporium_purpureomarginatum"
   },
   {
    "name": "Callistosporium vinosobrunneum",
@@ -1094,6 +1127,18 @@
    "source": "https://en.wikipedia.org/wiki/Candolleomyces_candolleanus"
   },
   {
+   "name": "Cantharellus amethysteus",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5.5,
+   "widthMax": 6,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cantharellus_amethysteus"
+  },
+  {
    "name": "Cantharellus applanatus",
    "lengthMin": 7.3,
    "lengthMax": 8.8,
@@ -1126,6 +1171,17 @@
     "salmon"
    ],
    "source": "https://en.wikipedia.org/wiki/Cantharellus_lateritius"
+  },
+  {
+   "name": "Cantharellus subpruinosus",
+   "lengthMin": 7.5,
+   "lengthMax": 8.5,
+   "widthMin": 4,
+   "widthMax": 5,
+   "printColor": [
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cantharellus_subpruinosus"
   },
   {
    "name": "Catathelasma evanescens",
@@ -1201,6 +1257,17 @@
     "olive-brown"
    ],
    "source": "https://en.wikipedia.org/wiki/Chlorophyllum_agaricoides"
+  },
+  {
+   "name": "Chlorophyllum hortense",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chlorophyllum_hortense"
   },
   {
    "name": "Chroogomphus ochraceus",
@@ -1536,6 +1603,26 @@
    "source": "https://en.wikipedia.org/wiki/Coprinellus_domesticus"
   },
   {
+   "name": "Coprinellus micaceus",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 4.5,
+   "widthMax": 6,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinellus_micaceus"
+  },
+  {
+   "name": "Coprinopsis aesontiensis",
+   "lengthMin": 9.6,
+   "lengthMax": 10.6,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_aesontiensis"
+  },
+  {
    "name": "Coprinopsis atramentaria",
    "lengthMin": 8,
    "lengthMax": 11,
@@ -1556,6 +1643,28 @@
     "black"
    ],
    "source": "https://en.wikipedia.org/wiki/Coprinopsis_lagopus"
+  },
+  {
+   "name": "Coprinopsis martinii",
+   "lengthMin": 16,
+   "lengthMax": 16,
+   "widthMin": 6.5,
+   "widthMax": 8.5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_martinii"
+  },
+  {
+   "name": "Coprinopsis nivea",
+   "lengthMin": 15,
+   "lengthMax": 19,
+   "widthMin": 8.5,
+   "widthMax": 10.5,
+   "printColor": [
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coprinopsis_nivea"
   },
   {
    "name": "Coprinopsis picacea",
@@ -1667,6 +1776,17 @@
    "source": "https://en.wikipedia.org/wiki/Cortinarius_delibutus"
   },
   {
+   "name": "Cortinarius elatior",
+   "lengthMin": 11,
+   "lengthMax": 15,
+   "widthMin": 7.5,
+   "widthMax": 9,
+   "printColor": [
+    "reddish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cortinarius_elatior"
+  },
+  {
    "name": "Cortinarius hemitrichus",
    "lengthMin": 8,
    "lengthMax": 9,
@@ -1769,6 +1889,40 @@
    "source": "https://en.wikipedia.org/wiki/Craterellus_cinereus"
   },
   {
+   "name": "Crepidotus epibryus",
+   "lengthMin": 7,
+   "lengthMax": 9,
+   "widthMin": 3,
+   "widthMax": 3.5,
+   "printColor": [
+    "buff"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Crepidotus_epibryus"
+  },
+  {
+   "name": "Crepidotus praecipuus",
+   "lengthMin": 6.3,
+   "lengthMax": 7.8,
+   "widthMin": 5.1,
+   "widthMax": 6.6,
+   "printColor": [
+    "yellow-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Crepidotus_praecipuus"
+  },
+  {
+   "name": "Crepidotus variabilis",
+   "lengthMin": 5,
+   "lengthMax": 7,
+   "widthMin": 3,
+   "widthMax": 3.5,
+   "printColor": [
+    "buff",
+    "pink"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Crepidotus_variabilis"
+  },
+  {
    "name": "Crepidotus versutus",
    "lengthMin": 7,
    "lengthMax": 11,
@@ -1820,6 +1974,18 @@
    "source": "https://en.wikipedia.org/wiki/Cyathus"
   },
   {
+   "name": "Cyathus stercoreus",
+   "lengthMin": 20,
+   "lengthMax": 35,
+   "widthMin": 20,
+   "widthMax": 25,
+   "printColor": [
+    "blackish-brown",
+    "black"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cyathus_stercoreus"
+  },
+  {
    "name": "Cyclocybe aegerita",
    "lengthMin": 8,
    "lengthMax": 11,
@@ -1829,6 +1995,35 @@
     "brown"
    ],
    "source": "https://en.wikipedia.org/wiki/Cyclocybe_aegerita"
+  },
+  {
+   "name": "Cyptotrama nivea",
+   "lengthMin": 10.5,
+   "lengthMax": 16.8,
+   "widthMin": 6.7,
+   "widthMax": 9.3,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cyptotrama_nivea"
+  },
+  {
+   "name": "Cyptotrama pauper",
+   "lengthMin": 9.5,
+   "lengthMax": 12,
+   "widthMin": 4.7,
+   "widthMax": 5.3,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cyptotrama_pauper"
+  },
+  {
+   "name": "Cystoagaricus strobilomyces",
+   "lengthMin": 6,
+   "lengthMax": 7.5,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [
+    "brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cystoagaricus_strobilomyces"
   },
   {
    "name": "Cystoderma carcharias",
@@ -1851,6 +2046,15 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Cystodermella_cinnabarina"
+  },
+  {
+   "name": "Cystolepiota potassiovirens",
+   "lengthMin": 3.3,
+   "lengthMax": 4,
+   "widthMin": 2.5,
+   "widthMax": 3,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Cystolepiota_potassiovirens"
   },
   {
    "name": "Daedaleopsis confragosa",
@@ -1971,6 +2175,17 @@
     "olive-brown"
    ],
    "source": "https://en.wikipedia.org/wiki/Exsudoporus_frostii"
+  },
+  {
+   "name": "Faerberia",
+   "lengthMin": 8,
+   "lengthMax": 9.5,
+   "widthMin": 4.5,
+   "widthMax": 5.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Faerberia"
   },
   {
    "name": "Fistulinella wolfeana",
@@ -2443,6 +2658,15 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Hexagonia_hydnoides"
+  },
+  {
+   "name": "Hiatulopsis aureoflava",
+   "lengthMin": 7,
+   "lengthMax": 10,
+   "widthMin": 5.5,
+   "widthMax": 6.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Hiatulopsis_aureoflava"
   },
   {
    "name": "Hirticlavula",
@@ -3199,6 +3423,17 @@
    "source": "https://en.wikipedia.org/wiki/Leucoagaricus_flavus"
   },
   {
+   "name": "Leucocoprinus badhamii",
+   "lengthMin": 6.5,
+   "lengthMax": 8,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_badhamii"
+  },
+  {
    "name": "Leucocoprinus bakeri",
    "lengthMin": 5,
    "lengthMax": 7,
@@ -3208,6 +3443,38 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_bakeri"
+  },
+  {
+   "name": "Leucocoprinus beelianus",
+   "lengthMin": 8.4,
+   "lengthMax": 12.3,
+   "widthMin": 5.2,
+   "widthMax": 7.2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_beelianus"
+  },
+  {
+   "name": "Leucocoprinus biornatus",
+   "lengthMin": 10,
+   "lengthMax": 10,
+   "widthMin": 8,
+   "widthMax": 8,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_biornatus"
+  },
+  {
+   "name": "Leucocoprinus bonianus",
+   "lengthMin": 8,
+   "lengthMax": 10,
+   "widthMin": 5,
+   "widthMax": 6,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_bonianus"
   },
   {
    "name": "Leucocoprinus brunnescens",
@@ -3221,6 +3488,17 @@
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_brunnescens"
   },
   {
+   "name": "Leucocoprinus bulbipes",
+   "lengthMin": 10.2,
+   "lengthMax": 12.6,
+   "widthMin": 7,
+   "widthMax": 8.4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_bulbipes"
+  },
+  {
    "name": "Leucocoprinus cepistipes",
    "lengthMin": 7.5,
    "lengthMax": 13,
@@ -3230,6 +3508,17 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_cepistipes"
+  },
+  {
+   "name": "Leucocoprinus citrinellus",
+   "lengthMin": 6,
+   "lengthMax": 6,
+   "widthMin": 4,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_citrinellus"
   },
   {
    "name": "Leucocoprinus cretaceus",
@@ -3253,6 +3542,17 @@
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_domingensis"
   },
   {
+   "name": "Leucocoprinus elaeidis",
+   "lengthMin": 8.5,
+   "lengthMax": 11,
+   "widthMin": 5.3,
+   "widthMax": 7.4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_elaeidis"
+  },
+  {
    "name": "Leucocoprinus erythrophaeus",
    "lengthMin": 5.9,
    "lengthMax": 8.8,
@@ -3262,6 +3562,15 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_erythrophaeus"
+  },
+  {
+   "name": "Leucocoprinus fibrillosus",
+   "lengthMin": 7.3,
+   "lengthMax": 8.4,
+   "widthMin": 3.5,
+   "widthMax": 4.5,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_fibrillosus"
   },
   {
    "name": "Leucocoprinus gandour",
@@ -3282,6 +3591,17 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_griseosquamosus"
+  },
+  {
+   "name": "Leucocoprinus heinemannii",
+   "lengthMin": 6.3,
+   "lengthMax": 7.4,
+   "widthMin": 3.5,
+   "widthMax": 4.2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_heinemannii"
   },
   {
    "name": "Leucocoprinus ianthinus",
@@ -3315,6 +3635,29 @@
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_mauritianus"
   },
   {
+   "name": "Leucocoprinus medioflavus",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 3,
+   "widthMax": 3,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_medioflavus"
+  },
+  {
+   "name": "Leucocoprinus muticolor",
+   "lengthMin": 8,
+   "lengthMax": 9,
+   "widthMin": 6,
+   "widthMax": 7,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_muticolor"
+  },
+  {
    "name": "Leucocoprinus nanianae",
    "lengthMin": 8.5,
    "lengthMax": 12.25,
@@ -3325,6 +3668,17 @@
     "white"
    ],
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_nanianae"
+  },
+  {
+   "name": "Leucocoprinus nigricans",
+   "lengthMin": 6.5,
+   "lengthMax": 7.5,
+   "widthMin": 4,
+   "widthMax": 4.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_nigricans"
   },
   {
    "name": "Leucocoprinus parvipileus",
@@ -3345,6 +3699,50 @@
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_rhodolepis"
   },
   {
+   "name": "Leucocoprinus russoceps",
+   "lengthMin": 7.2,
+   "lengthMax": 9,
+   "widthMin": 4.2,
+   "widthMax": 4.6,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_russoceps"
+  },
+  {
+   "name": "Leucocoprinus straminellus",
+   "lengthMin": 6,
+   "lengthMax": 8,
+   "widthMin": 5.2,
+   "widthMax": 5.2,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_straminellus"
+  },
+  {
+   "name": "Leucocoprinus subglobisporus",
+   "lengthMin": 6.7,
+   "lengthMax": 9.7,
+   "widthMin": 5,
+   "widthMax": 7.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_subglobisporus"
+  },
+  {
+   "name": "Leucocoprinus submontagnei",
+   "lengthMin": 6.5,
+   "lengthMax": 8.1,
+   "widthMin": 4.2,
+   "widthMax": 5.1,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_submontagnei"
+  },
+  {
    "name": "Leucocoprinus tanetensis",
    "lengthMin": 12.5,
    "lengthMax": 15.5,
@@ -3356,6 +3754,17 @@
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tanetensis"
   },
   {
+   "name": "Leucocoprinus tenellus",
+   "lengthMin": 12,
+   "lengthMax": 14,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tenellus"
+  },
+  {
    "name": "Leucocoprinus tephrolepis",
    "lengthMin": 5.5,
    "lengthMax": 7,
@@ -3363,6 +3772,59 @@
    "widthMax": 4,
    "printColor": [],
    "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tephrolepis"
+  },
+  {
+   "name": "Leucocoprinus tricolor",
+   "lengthMin": 8,
+   "lengthMax": 11,
+   "widthMin": 7.2,
+   "widthMax": 9,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tricolor"
+  },
+  {
+   "name": "Leucocoprinus tropicus",
+   "lengthMin": 8.8,
+   "lengthMax": 13.2,
+   "widthMin": 5.5,
+   "widthMax": 7.7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_tropicus"
+  },
+  {
+   "name": "Leucocoprinus velutipes",
+   "lengthMin": 8.3,
+   "lengthMax": 9.8,
+   "widthMin": 6,
+   "widthMax": 6.8,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_velutipes"
+  },
+  {
+   "name": "Leucocoprinus violaceus",
+   "lengthMin": 6.3,
+   "lengthMax": 8.4,
+   "widthMin": 4.9,
+   "widthMax": 6.7,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_violaceus"
+  },
+  {
+   "name": "Leucocoprinus viridiflavus",
+   "lengthMin": 5,
+   "lengthMax": 8,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [],
+   "source": "https://en.wikipedia.org/wiki/Leucocoprinus_viridiflavus"
   },
   {
    "name": "Leucocoprinus zeylanicus",
@@ -3427,6 +3889,18 @@
     "olive-brown"
    ],
    "source": "https://en.wikipedia.org/wiki/Lysurus_periphragmoides"
+  },
+  {
+   "name": "Macrolepiota zeyheri",
+   "lengthMin": 12.5,
+   "lengthMax": 15,
+   "widthMin": 9,
+   "widthMax": 10.4,
+   "printColor": [
+    "pink",
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Macrolepiota_zeyheri"
   },
   {
    "name": "Macropsalliota americana",
@@ -3794,6 +4268,18 @@
    "source": "https://en.wikipedia.org/wiki/Mycena_mustea"
   },
   {
+   "name": "Mycena nargan",
+   "lengthMin": 7.4,
+   "lengthMax": 10.4,
+   "widthMin": 4.8,
+   "widthMax": 7.1,
+   "printColor": [
+    "white",
+    "cream"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mycena_nargan"
+  },
+  {
    "name": "Mycena nidificata",
    "lengthMin": 8,
    "lengthMax": 11,
@@ -3988,6 +4474,17 @@
    "widthMax": 15,
    "printColor": [],
    "source": "https://en.wikipedia.org/wiki/Oudemansiella_mucida"
+  },
+  {
+   "name": "Panaeolina castaneifolia",
+   "lengthMin": 12,
+   "lengthMax": 16,
+   "widthMin": 7,
+   "widthMax": 9,
+   "printColor": [
+    "blackish-brown"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Panaeolina_castaneifolia"
   },
   {
    "name": "Panaeolus africanus",
@@ -4515,6 +5012,18 @@
    "source": "https://en.wikipedia.org/wiki/Pseudocolus_fusiformis"
   },
   {
+   "name": "Pseudocraterellus undulatus",
+   "lengthMin": 9.5,
+   "lengthMax": 12,
+   "widthMin": 7,
+   "widthMax": 8,
+   "printColor": [
+    "white",
+    "yellow"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pseudocraterellus_undulatus"
+  },
+  {
    "name": "Psilocybe alutacea",
    "lengthMin": 11.7,
    "lengthMax": 15.8,
@@ -4762,10 +5271,10 @@
   },
   {
    "name": "Psilocybe tampanensis",
-   "lengthMin": 5.2,
-   "lengthMax": 6.5,
-   "widthMin": 3.3,
-   "widthMax": 5.2,
+   "lengthMin": 7,
+   "lengthMax": 8.8,
+   "widthMin": 5.5,
+   "widthMax": 6.6,
    "printColor": [
     "purple-brown"
    ],
@@ -4792,6 +5301,50 @@
     "purple-brown"
    ],
    "source": "https://en.wikipedia.org/wiki/Psilocybe_yungensis"
+  },
+  {
+   "name": "Pterula multifida",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 2.5,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pterula_multifida"
+  },
+  {
+   "name": "Pterula subulata",
+   "lengthMin": 5,
+   "lengthMax": 6,
+   "widthMin": 2.5,
+   "widthMax": 3.5,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pterula_subulata"
+  },
+  {
+   "name": "Pterulicium caricis-pendulae",
+   "lengthMin": 5.5,
+   "lengthMax": 7.5,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pterulicium_caricis-pendulae"
+  },
+  {
+   "name": "Pterulicium gracile",
+   "lengthMin": 5.5,
+   "lengthMax": 7.5,
+   "widthMin": 3,
+   "widthMax": 4,
+   "printColor": [
+    "white"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pterulicium_gracile"
   },
   {
    "name": "Pulveroboletus ravenelii",
@@ -5014,10 +5567,10 @@
   },
   {
    "name": "Russula brevipes",
-   "lengthMin": 9,
-   "lengthMax": 14,
-   "widthMin": 8,
-   "widthMax": 12,
+   "lengthMin": 7.5,
+   "lengthMax": 10,
+   "widthMin": 6.5,
+   "widthMax": 8.5,
    "printColor": [
     "white"
    ],
@@ -5274,10 +5827,10 @@
   },
   {
    "name": "Suillellus luridus",
-   "lengthMin": 12,
-   "lengthMax": 17,
-   "widthMin": 5.5,
-   "widthMax": 7,
+   "lengthMin": 13.3,
+   "lengthMax": 14.7,
+   "widthMin": 4.9,
+   "widthMax": 5.5,
    "printColor": [
     "olive-brown"
    ],

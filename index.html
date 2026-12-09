@@ -17,13 +17,13 @@
         <input type="file" id="imageInput" accept="image/*" style="display: none;" onclick="this.value=null;" />
         <button id="sporeMode" class="spore-mode-on" aria-pressed="true">spore mode</button>
         <button id="scaleMode" class="scale-mode-off" aria-pressed="false">scale mode</button>
-        <select id="calibrationSelect" class="calibration-select" aria-label="calibration" title="calibration">
+        <select id="calibrationSelect" aria-label="calibration" title="calibration">
             <option value="" selected>no calibration</option>
         </select>
-        <button id="download" class="download-button" aria-label="download calibrations" title="download calibrations"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
-        <button id="upload" class="upload-button" aria-label="upload calibrations" title="upload calibrations"><i class="fa-solid fa-upload" aria-hidden="true"></i></button>
+        <button id="download" aria-label="download calibrations" title="download calibrations"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+        <button id="upload" aria-label="upload calibrations" title="upload calibrations"><i class="fa-solid fa-upload" aria-hidden="true"></i></button>
         <input type="file" id="uploadInput" accept=".json" style="display: none;" />
-        <button id="reset" class="reset-button" aria-label="reset all saved data" title="reset all saved data"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+        <button id="reset" aria-label="reset all saved data" title="reset all saved data"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
     </div>
     <div id="markupTools" class="toolbar" role="toolbar" aria-label="markup tools" hidden>
         <label class="swatch" title="markup color">color <input type="color" id="markupColor" name="markupColor" value="#ff0000"></label>
@@ -33,17 +33,17 @@
         <button data-tool="rect" aria-label="draw rectangle (hold shift for a square)" title="draw rectangle (hold shift for a square)"><i class="fa-regular fa-square rect-icon" aria-hidden="true"></i></button>
         <button data-tool="circle" aria-label="draw circle" title="draw circle"><i class="fa-regular fa-circle" aria-hidden="true"></i></button>
         <button data-tool="text" aria-label="add text (double-click text to edit it)" title="add text (double-click text to edit it)"><i class="fa-solid fa-font" aria-hidden="true"></i></button>
-        <button id="addImage" class="add-image-button" aria-label="add image" title="add image"><i class="fa-solid fa-image" aria-hidden="true"></i></button>
+        <button id="addImage" aria-label="add image" title="add image"><i class="fa-solid fa-image" aria-hidden="true"></i></button>
         <input type="file" id="secondaryImageInput" accept="image/*" multiple style="display: none;" onclick="this.value=null;" />
-        <button id="addNote" class="note-button" aria-label="add note" title="add note"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>
-        <button id="clearNotes" class="note-button">clear notes</button>
+        <button id="addNote" aria-label="add note" title="add note"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>
+        <button id="clearNotes">clear notes</button>
     </div>
     <canvas id="image-canvas" role="img" aria-label="microscope image with spore measurements; click to place measurement points, scroll or pinch to zoom, drag to pan"></canvas>
     <div class="toolbar">
         <label class="swatch" title="canvas background color">canvas <input type="color" id="canvasColor" name="canvasColor" value="#ffffff"></label>
         <label class="swatch" title="scale bar and data text color">bar <input type="color" id="barColor" name="barColor" value="#000000"></label>
         <label class="swatch" title="spore measurement line color">lines <input type="color" id="measureColor" name="measureColor" value="#800080"></label>
-        <button id="detectBlobs" class="detect-blobs-button">detect blobs</button>
+        <button id="detectBlobs">detect blobs</button>
         <button id="markupMode" class="markup-mode-off" aria-pressed="false">markup</button>
     </div>
     <details id="detectPanel" class="panel">

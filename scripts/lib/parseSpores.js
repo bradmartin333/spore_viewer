@@ -57,6 +57,19 @@ function lastMatchEnd(re, text) {
 }
 
 /**
+ * A sentence end: a line break, or a full stop followed by a capital letter,
+ * unless the stop closes an abbreviation such as "ca." or "e.g.".
+ */
+const SENTENCE_END = /\n|(?<!\b(?:ca|c|approx|cf|e\.g|i\.e|var|sp|spp|subsp))\.\s+(?=[A-Z])/g;
+
+/** Where the sentence containing position `index` starts. */
+function sentenceStart(text, index) {
+    let start = 0;
+    for (const m of text.slice(0, index).matchAll(SENTENCE_END)) start = m.index + m[0].length;
+    return start;
+}
+
+/**
  * Finds the first spore measurement in plain text, such as
  * "spores measure 7–9 by 4–5 µm" or "(6–)7–9 × 4–5 μm". Measurements whose
  * nearest preceding subject (within the same sentence) is another structure,
@@ -67,8 +80,7 @@ function lastMatchEnd(re, text) {
  */
 export function parseSporeDimensions(text) {
     for (const m of text.matchAll(DIMENSIONS)) {
-        const sentenceStart = Math.max(text.lastIndexOf('. ', m.index), text.lastIndexOf('\n', m.index)) + 1;
-        const before = text.slice(sentenceStart, m.index);
+        const before = text.slice(sentenceStart(text, m.index), m.index);
         const sporeAt = lastMatchEnd(SPORE, before);
         if (sporeAt < 0 || lastMatchEnd(OTHER_STRUCTURES, before) > sporeAt) continue;
 

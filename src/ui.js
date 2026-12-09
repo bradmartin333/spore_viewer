@@ -210,7 +210,6 @@ function initImageControls() {
         const file = event.target.files[0];
         if (!file) return;
         document.title = file.name;
-        state.imageName = file.name;
         const reader = new FileReader();
         reader.onload = (e) => { baseImage.src = e.target.result; };
         reader.readAsDataURL(file);

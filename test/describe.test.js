@@ -1,6 +1,6 @@
 import { describe as group, it, expect } from 'vitest';
 import {
-    qClass, percentile, summarize, describe, rangeFit, matchSpecies, exportFilename, sporesCsv, contributionUrl,
+    qClass, percentile, summarize, describe, rangeFit, matchSpecies, contributionUrl,
 } from '../src/describe.js';
 import { validateEntry, readDatabase, databaseColors } from '../src/speciesDb.js';
 
@@ -109,14 +109,16 @@ group('matchSpecies', () => {
     });
 });
 
-group('exportFilename', () => {
-    it('combines a cleaned image name with the mean size', () => {
-        const s = summarize([blob(9, 5.6)], 1);
-        expect(exportFilename('my sample (1).png', s)).toBe('my_sample_1_9x5.6um_Q1.61');
+group('zero-length measurements', () => {
+    it('are left out of the summary', () => {
+        const s = summarize([blob(8, 4), blob(9, 0)], 1);
+        expect(s.n).toBe(1);
+        expect(s.q.mean).toBe(2);
+        expect(summarize([blob(9, 0)], 1)).toBeNull();
     });
-    it('falls back to "spores"', () => {
-        expect(exportFilename('', null)).toBe('spores');
-        expect(exportFilename('###.jpg', null)).toBe('spores');
+    it('give no shape term instead of throwing', () => {
+        expect(qClass(NaN)).toBe('');
+        expect(qClass(0)).toBe('');
     });
 });
 
@@ -135,11 +137,6 @@ group('contributionUrl', () => {
     });
 });
 
-group('sporesCsv', () => {
-    it('writes one row per spore', () => {
-        expect(sporesCsv(summarize([blob(8, 4)], 1))).toBe('spore,length_µm,width_µm,q\n1,8.000,4.000,2.000\n');
-    });
-});
 
 group('speciesDb', () => {
     it('validates and normalizes entries', () => {

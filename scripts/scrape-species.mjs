@@ -20,6 +20,11 @@ const OUTPUT = new URL('../public/species.json', import.meta.url);
 
 const limitArg = process.argv.indexOf('--limit');
 const limit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : Infinity;
+// A missing or bad limit would scrape nothing and overwrite species.json with an empty list
+if (limit !== Infinity && !(Number.isInteger(limit) && limit > 0)) {
+    console.error('--limit needs a positive whole number, e.g. --limit 100');
+    process.exit(1);
+}
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 

@@ -54,9 +54,30 @@ function currentSummary() {
     return summarize(blobs, getActiveCalibration()?.value ?? null);
 }
 
-/** Refreshes the candidate list (only while the panel is open). */
+/** What the candidate list was last built from (see inputsKey). */
+let lastKey = null;
+
+/**
+ * Everything the candidate list depends on, as a string: the spores, the
+ * calibration, the print color and whether the database has loaded. Redraws
+ * happen on every pan, zoom and hover, and most change none of these.
+ */
+function inputsKey() {
+    const coords = blobs.map(({ line1: a, line2: b }) => [a.x1, a.y1, a.x2, a.y2, b.x1, b.y1, b.x2, b.y2].join(','));
+    return [
+        $('printColor').value,
+        species === null ? 'loading' : species.length,
+        getActiveCalibration()?.value ?? '',
+        coords.join(';'),
+    ].join('|');
+}
+
+/** Refreshes the candidate list (only while the panel is open, and only if its inputs changed). */
 function update() {
     if (!$('describePanel').open) return;
+    const key = inputsKey();
+    if (key === lastKey) return;
+    lastKey = key;
     const summary = currentSummary();
     const color = $('printColor').value;
     $('contribute').disabled = !summary || summary.unit !== 'µm';

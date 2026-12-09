@@ -72,8 +72,6 @@ export const state = {
     selectedItem: null,
     /** The shape being drawn (shown as a preview), or null. */
     draftShape: null,
-    /** The file name of the open image (the start image is "spores"). */
-    imageName: 'spores',
     /** True on a first visit until the user measures a spore or adds a note (shows the welcome). */
     firstVisit: false,
 };

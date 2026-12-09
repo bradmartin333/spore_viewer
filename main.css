@@ -1,5 +1,4 @@
 :root {
-    --equal-spacing: 0px;
     --button-height: 2.5em;
     --button-width: 3.5em;
     --button-padding: 0.5em;
@@ -32,11 +31,6 @@ body {
     font-weight: normal;
 }
 
-h1 {
-    margin-bottom: var(--equal-spacing);
-    text-align: center;
-}
-
 .toolbar {
     width: var(--canvas-width);
     display: flex;
@@ -50,7 +44,6 @@ h1 {
     box-shadow: var(--box-shadow);
     box-sizing: border-box;
     min-height: fit-content;
-    max-height: 2*var(--button-height);
     background: var(--white-color);
     border: none;
     border-radius: var(--border-radius);
@@ -84,12 +77,10 @@ canvas {
     width: var(--canvas-width);
     height: var(--canvas-height);
     display: block;
-    margin-top: var(--equal-spacing);
     margin: 0.5em auto;
     margin-bottom: 1em;
     box-shadow: var(--box-shadow);
     min-height: fit-content;
-    max-height: 2*var(--button-height);
     background: var(--white-color);
     border: none;
     border-radius: var(--border-radius);
@@ -154,19 +145,11 @@ select:hover {
     background-color: var(--light-red);
 }
 
-#help:hover {
-    background-color: var(--light-purple);
+#detectBlobs {
+    background-color: var(--light-grey);
 }
 
 #detectBlobs:hover {
-    background-color: var(--light-grey-hover);
-}
-
-#addImage:hover {
-    background-color: var(--light-grey-hover);
-}
-
-.note-button:hover {
     background-color: var(--light-grey-hover);
 }
 
@@ -178,20 +161,12 @@ select:hover {
     background-color: var(--light-grey);
 }
 
-.spore-mode:hover {
-    background-color: var(--success-hover);
-}
-
 .scale-mode-on {
     background-color: var(--primary-color);
 }
 
 .scale-mode-off {
     background-color: var(--light-grey);
-}
-
-.scale-mode:hover {
-    background-color: var(--primary-hover);
 }
 
 .markup-mode-on {
@@ -330,10 +305,6 @@ select:hover {
 .panel-summary {
     margin: 0.5em 0 0;
     font-size: 0.9em;
-}
-
-.text-center {
-    text-align: center;
 }
 
 footer {

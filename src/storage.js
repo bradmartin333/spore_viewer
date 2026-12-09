@@ -131,10 +131,6 @@ export function getActiveCalibration() {
     return (name && calibrations.find(cal => cal.name === name)) || null;
 }
 
-/** @returns {number|null} The active calibration in px/µm, or null if none. */
-export function getActivePxPerMicron() {
-    return getActiveCalibration()?.value ?? null;
-}
 
 /** Removes every key this app stores. */
 export function clearAllStoredData() {

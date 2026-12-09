@@ -4,6 +4,13 @@ import { wikitextToPlain, parseSporeDimensions, parseMycomorphbox } from '../scr
 describe('parseSporeDimensions', () => {
     const dims = (lengthMin, lengthMax, widthMin, widthMax) => ({ lengthMin, lengthMax, widthMin, widthMax });
 
+    it('does not treat abbreviations such as "ca." as sentence ends', () => {
+        expect(parseSporeDimensions('Spores measure ca. 7–9 × 4–5 µm.')).toEqual(dims(7, 9, 4, 5));
+        expect(parseSporeDimensions('The spores are approx. 10 by 6 µm')).toEqual(dims(10, 10, 6, 6));
+        // A real sentence end still separates the spores from another structure
+        expect(parseSporeDimensions('Spores are smooth. Basidia are 20–30 × 5–7 µm.')).toBeNull();
+    });
+
     it('reads "by" and "×" forms with either micro sign', () => {
         expect(parseSporeDimensions('The spores measure 7–9 by 4–5 µm.')).toEqual(dims(7, 9, 4, 5));
         expect(parseSporeDimensions('Spores are 7.5–9.2 × 4–5.5 μm, smooth.')).toEqual(dims(7.5, 9.2, 4, 5.5));

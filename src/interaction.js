@@ -496,7 +496,14 @@ export function initInteraction() {
         pinchDistance = 0;
         dragStart = null;
         if (markupAction) {
-            endMarkupAction(markupAction);
+            if (evt.type === 'pointercancel') {
+                // The browser took the pointer (palm rejection, a system
+                // gesture): drop the action instead of finishing it
+                state.draftShape = null;
+                redraw();
+            } else {
+                endMarkupAction(markupAction);
+            }
             markupAction = null;
         }
     };
@@ -518,15 +525,20 @@ export function initInteraction() {
     let beforeClick = null;
 
     canvas.addEventListener('click', (evt) => {
-        // The second click of a double-click never places a point
-        if (!dragged && state.mode !== 'markup' && evt.detail <= 1) {
-            beforeClick = {
-                points: points.map(p => ({ ...p })),
-                lines: lines.map(l => ({ ...l })),
-                blobCount: blobs.length,
-            };
-            handleClick(evt);
+        if (evt.detail <= 1) {
+            // Only the click just before a double-click may be undone by it;
+            // a skipped click (a drag, markup mode) must not leave an old copy
+            beforeClick = null;
+            if (!dragged && state.mode !== 'markup') {
+                beforeClick = {
+                    points: points.map(p => ({ ...p })),
+                    lines: lines.map(l => ({ ...l })),
+                    blobCount: blobs.length,
+                };
+                handleClick(evt);
+            }
         }
+        // The second click of a double-click never places a point
         dragged = false;
     }, false);
 

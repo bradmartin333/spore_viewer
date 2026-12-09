@@ -20,8 +20,9 @@ export const Q_CLASSES = Object.freeze([
     { max: Infinity, name: 'cylindrical' },
 ]);
 
-/** The shape term for a Q value. */
+/** The shape term for a Q value ('' if Q is not a positive number). */
 export function qClass(q) {
+    if (!(Number.isFinite(q) && q > 0)) return '';
     return Q_CLASSES.find(c => q < c.max).name;
 }
 
@@ -47,18 +48,19 @@ function describeValues(values) {
  * Summarizes measured spores. Length is each blob's line1, width its line2.
  * @param {Array<{line1: object, line2: object}>} blobs
  * @param {number|null} pxPerMicron - Active calibration, or null for pixels.
+ * Blobs with a zero-length line (e.g. both width points clicked on the same
+ * pixel) are not measurements and are left out.
  * @returns {object|null} {unit, n, spores: [{length, width, q}], length, width, q}
  *   where length/width/q hold count, mean, min, max, stdDev, p5 and p95;
  *   null if there are no spores.
  */
 export function summarize(blobs, pxPerMicron = null) {
-    if (blobs.length === 0) return null;
     const scale = pxPerMicron || 1;
-    const spores = blobs.map(blob => {
-        const length = lineLength(blob.line1) / scale;
-        const width = lineLength(blob.line2) / scale;
-        return { length, width, q: width > 0 ? length / width : NaN };
-    });
+    const spores = blobs
+        .map(blob => ({ length: lineLength(blob.line1) / scale, width: lineLength(blob.line2) / scale }))
+        .filter(s => s.length > 0 && s.width > 0)
+        .map(s => ({ ...s, q: s.length / s.width }));
+    if (spores.length === 0) return null;
     return {
         unit: pxPerMicron ? 'µm' : 'px',
         n: spores.length,
@@ -101,7 +103,8 @@ export function describe(summary, { color = '' } = {}) {
         `Q = ${formatRange(summary.q, 2)}`,
         `Qm = ${fmt(summary.q.mean, 2)}`,
     ];
-    if (summary.unit === 'µm') parts.push(qClass(summary.q.mean));
+    const shape = summary.unit === 'µm' ? qClass(summary.q.mean) : '';
+    if (shape) parts.push(shape);
     parts.push(`n = ${summary.n}`);
     return parts.join(', ') + (color ? `; spore print ${color}` : '');
 }
@@ -151,22 +154,6 @@ export function matchSpecies(summary, species, { color = '', limit = 10, minScor
         .sort((a, b) => b.score - a.score || a.offset - b.offset || a.species.name.localeCompare(b.species.name))
         .slice(0, limit)
         .map(({ species: entry, score }) => ({ species: entry, score }));
-}
-
-/**
- * A file name (without extension) for exports, from the image name and the
- * mean spore size, e.g. "sample_9x5.6um_Q1.6".
- * @param {string} imageName - The opened file's name (any extension is dropped).
- * @param {object|null} summary - From summarize().
- */
-export function exportFilename(imageName, summary) {
-    const base = (imageName || 'spores')
-        .replace(/\.[^.]+$/, '')
-        .replace(/[^A-Za-z0-9_-]+/g, '_')
-        .replace(/^_+|_+$/g, '') || 'spores';
-    if (!summary) return base;
-    const unit = summary.unit === 'µm' ? 'um' : 'px';
-    return `${base}_${fmt(summary.length.mean)}x${fmt(summary.width.mean)}${unit}_Q${fmt(summary.q.mean, 2)}`;
 }
 
 /** Where contributions to the species database are proposed. */
@@ -221,13 +208,3 @@ export function contributionUrl(name, summary, { color = '', calibration = '' } 
     return `${ISSUES_URL}?${params}`;
 }
 
-/**
- * One CSV row per spore, with a header.
- * @param {object|null} summary - From summarize().
- */
-export function sporesCsv(summary) {
-    const unit = summary?.unit ?? 'px';
-    const rows = [`spore,length_${unit},width_${unit},q`];
-    summary?.spores.forEach((s, i) => rows.push(`${i + 1},${s.length.toFixed(3)},${s.width.toFixed(3)},${s.q.toFixed(3)}`));
-    return rows.join('\n') + '\n';
-}
