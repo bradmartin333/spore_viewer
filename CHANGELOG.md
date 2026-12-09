@@ -19,8 +19,6 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 ### Changed
 
 - "add image" adds any number of images (several can be picked at once) instead of a single second image. Each can be moved and resized (keeping its proportions) in markup mode. Markup is cleared when a new main image is opened.
-- Toolbar items wrap instead of shrinking when the toolbar is full; the top toolbar always stays on one line. The color pickers are smaller.
-- The blob detection debug view no longer shows (or counts) the outline of the whole image.
 
 ## [1.1.0] - 2026-12-08
 
