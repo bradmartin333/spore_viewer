@@ -42,3 +42,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Publishes a GitHub release when package.json has a version that has no
+  # release yet. The notes are that version's section of CHANGELOG.md.
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag and release if the version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          if gh release view "$v" >/dev/null 2>&1; then
+            echo "$v already released, skipping"; exit 0
+          fi
+          ver="${v#v}"
+          awk -v ver="$ver" 'index($0, "## [" ver "]")==1{f=1;next} /^## \[/{f=0} f' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No CHANGELOG section for $ver"; exit 1; }
+          gh release create "$v" --title "$v" --notes-file notes.md --target "$GITHUB_SHA"
