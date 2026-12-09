@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     DETECT_DEFAULTS, normalizeDetectParams, classifyContour, summarizeContours,
-    findLongestChord, contourToBlob,
+    findLongestChord, contourToBlob, isImageBoundary,
 } from '../src/detectCore.js';
 import { lineLength } from '../src/geometry.js';
 
@@ -103,5 +103,19 @@ describe('contourToBlob', () => {
     });
     it('returns null without enough points', () => {
         expect(contourToBlob([1, 1], DETECT_DEFAULTS)).toBeNull();
+    });
+});
+
+describe('isImageBoundary', () => {
+    const box = (x0, y0, x1, y1) => [x0, y0, x1, y0, x1, y1, x0, y1];
+    it('recognises the frame of the whole image', () => {
+        expect(isImageBoundary(box(0, 0, 99, 49), 100, 50)).toBe(true);
+        expect(isImageBoundary(box(1, 1, 98, 48), 100, 50)).toBe(true);
+    });
+    it('keeps small contours and ones touching only some edges', () => {
+        expect(isImageBoundary(box(10, 10, 20, 20), 100, 50)).toBe(false);
+        expect(isImageBoundary(box(0, 10, 20, 20), 100, 50)).toBe(false);
+        expect(isImageBoundary(box(0, 0, 99, 30), 100, 50)).toBe(false);
+        expect(isImageBoundary([], 100, 50)).toBe(false);
     });
 });

@@ -56,6 +56,29 @@ h1 {
     border-radius: var(--border-radius);
 }
 
+.toolbar.header {
+    flex-wrap: nowrap;
+    gap: 0.6em;
+}
+
+.toolbar .swatch {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.toolbar input[type="color"] {
+    width: 2em;
+    height: 1.6em;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+}
+
 canvas {
     touch-action: none; /* let pointer events handle pan/pinch on touch screens */
     width: var(--canvas-width);
@@ -179,6 +202,10 @@ select:hover {
     background-color: var(--light-grey);
 }
 
+.markup-mode-off:hover {
+    background-color: var(--light-grey-hover);
+}
+
 .toolbar[hidden] {
     display: none;
 }
@@ -253,6 +280,15 @@ select:hover {
     font-size: 0.9em;
 }
 
+/* Same gap under the summary as the detection settings' fields */
+.panel-first {
+    margin-top: 0.75em;
+}
+
+.panel-last {
+    margin: 0.75em 0 0.25em;
+}
+
 .panel-row label {
     display: flex;
     align-items: center;
@@ -271,10 +307,9 @@ select:hover {
     background-color: var(--light-grey-hover);
 }
 
-.describe-text {
-    margin: 0.75em 0;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 0.9em;
+.hint {
+    color: #555;
+    font-size: 0.85em;
 }
 
 .candidate-list {
@@ -285,10 +320,6 @@ select:hover {
 
 .candidate-list a {
     font-style: italic;
-}
-
-.candidate-detail {
-    color: #555;
 }
 
 .panel button:disabled {
@@ -352,4 +383,8 @@ footer .version-link:hover {
 .footer-links {
     display: flex;
     align-items: center;
+}
+
+.panel-summary:empty {
+    display: none;
 }

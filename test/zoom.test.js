@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { wheelSteps, clampZoomFactor, MIN_SCALE, MAX_SCALE } from '../src/zoom.js';
+import { wheelSteps, clampZoomFactor, fitTransform, MIN_SCALE, MAX_SCALE } from '../src/zoom.js';
 
 describe('wheelSteps', () => {
     it('zooms about 3 steps per mouse notch', () => {
@@ -27,5 +27,27 @@ describe('clampZoomFactor', () => {
     it('stops at MIN_SCALE', () => {
         expect(0.15 * clampZoomFactor(0.15, 0.5)).toBeCloseTo(MIN_SCALE);
         expect(clampZoomFactor(MIN_SCALE, 0.5)).toBe(1);
+    });
+});
+
+describe('fitTransform', () => {
+    it('fits a wide box to the canvas width, centred vertically', () => {
+        const t = fitTransform(800, 600, { x: 0, y: 0, w: 1600, h: 400 });
+        expect(t.scale).toBe(0.5);
+        expect(t.offsetX).toBe(0);
+        expect(t.offsetY).toBe(200);
+    });
+    it('fits a tall box to the canvas height, centred horizontally', () => {
+        const t = fitTransform(800, 600, { x: 0, y: 0, w: 300, h: 1200 });
+        expect(t.scale).toBe(0.5);
+        expect(t.offsetX).toBe(325);
+        expect(t.offsetY).toBe(0);
+    });
+    it('accounts for the box origin and padding', () => {
+        const t = fitTransform(800, 600, { x: -100, y: -50, w: 780, h: 290 }, 10);
+        expect(t.scale).toBe(1);
+        // The box's corners land inside the padded canvas
+        expect(-100 * t.scale + t.offsetX).toBe(10);
+        expect(-50 * t.scale + t.offsetY).toBe(155);
     });
 });

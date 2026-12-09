@@ -14,6 +14,7 @@ export const KEYS = {
     calibrations: 'calibrations',
     notes: 'notes',
     detectParams: 'detectParams',
+    measureColor: 'measureColor',
 };
 
 /**
@@ -50,6 +51,8 @@ export const getCanvasColor = () => localStorage.getItem(KEYS.canvasColor) || '#
 export const setCanvasColor = (color) => localStorage.setItem(KEYS.canvasColor, color);
 export const getBarColor = () => localStorage.getItem(KEYS.barColor) || '#000000';
 export const setBarColor = (color) => localStorage.setItem(KEYS.barColor, color);
+export const getMeasureColor = () => localStorage.getItem(KEYS.measureColor) || '#800080';
+export const setMeasureColor = (color) => localStorage.setItem(KEYS.measureColor, color);
 
 export const getNotes = () => readStoredJSON(KEYS.notes, []);
 export const addNote = (note) => localStorage.setItem(KEYS.notes, JSON.stringify([...getNotes(), note]));

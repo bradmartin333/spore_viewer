@@ -3,10 +3,19 @@
  * on plain objects, so they can be unit-tested without a canvas.
  *
  * An overlay image is {kind: 'image', img, x, y, w, h}.
- * A shape is {kind: 'shape', type: 'line'|'rect'|'circle', x1, y1, x2, y2, color}.
+ * A text label is {kind: 'text', text, color, x, y, w, h}: its box, with h the
+ * font size and w the text's width at that size.
+ * A shape is {kind: 'shape', type: 'line'|'arrow'|'rect'|'circle', x1, y1, x2, y2, color}.
+ * An arrow points from (x1, y1) to (x2, y2).
  * For a circle, (x1, y1) is the centre and (x2, y2) a point on the rim.
  * All coordinates are in base-image pixels.
  */
+
+/** Whether the item is a box (x, y, w, h) that keeps its aspect ratio: an image or text. */
+const isBoxItem = (item) => item.kind === 'image' || item.kind === 'text';
+
+/** Whether the item is a straight line or arrow, defined by its two ends. */
+const isSegment = (item) => item.kind === 'shape' && (item.type === 'line' || item.type === 'arrow');
 
 /** Distance from point p to the segment a-b. */
 export function distanceToSegment(p, a, b) {
@@ -25,7 +34,7 @@ export const circleRadius = (s) => Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
  * @returns {{x: number, y: number, w: number, h: number}}
  */
 export function bounds(item) {
-    if (item.kind === 'image') {
+    if (isBoxItem(item)) {
         return { x: item.x, y: item.y, w: item.w, h: item.h };
     }
     if (item.type === 'circle') {
@@ -42,7 +51,7 @@ export function bounds(item) {
  * hit anywhere inside them; lines only near the line itself.
  */
 export function hitsItem(item, pt, tol) {
-    if (item.kind === 'image' || item.type === 'rect') {
+    if (isBoxItem(item) || item.type === 'rect') {
         const b = bounds(item);
         return pt.x >= b.x - tol && pt.x <= b.x + b.w + tol && pt.y >= b.y - tol && pt.y <= b.y + b.h + tol;
     }
@@ -66,11 +75,11 @@ export function hitTest(items, pt, tol) {
 
 /**
  * The resize handles of an item: the corners of its box for images and
- * rectangles, the two ends for a line, the rim point for a circle.
+ * rectangles and text, the two ends for a line or arrow, the rim point for a circle.
  * @returns {{name: string, x: number, y: number}[]}
  */
 export function handles(item) {
-    if (item.kind === 'shape' && item.type === 'line') {
+    if (isSegment(item)) {
         return [{ name: 'p1', x: item.x1, y: item.y1 }, { name: 'p2', x: item.x2, y: item.y2 }];
     }
     if (item.kind === 'shape' && item.type === 'circle') {
@@ -93,7 +102,7 @@ export function handleAt(item, pt, tol) {
 
 /** Moves an item by (dx, dy), in place. */
 export function moveItem(item, dx, dy) {
-    if (item.kind === 'image') {
+    if (isBoxItem(item)) {
         item.x += dx;
         item.y += dy;
     } else {
@@ -109,7 +118,7 @@ const OPPOSITE = { nw: 'se', ne: 'sw', se: 'nw', sw: 'ne' };
 
 /**
  * Drags a handle of an item to `pt`, in place. Box corners keep the opposite
- * corner fixed; images keep their aspect ratio.
+ * corner fixed; images and text keep their aspect ratio.
  * @param {object} item
  * @param {string} handle - A name from handles(item).
  * @param {{x: number, y: number}} pt
@@ -129,14 +138,14 @@ export function resizeItem(item, handle, pt, minSize = 1) {
     const anchor = handles(item).find(h => h.name === OPPOSITE[handle]);
     let w = Math.max(minSize, Math.abs(pt.x - anchor.x));
     let h = Math.max(minSize, Math.abs(pt.y - anchor.y));
-    if (item.kind === 'image') {
+    if (isBoxItem(item)) {
         // Keep the aspect ratio, following whichever side was dragged further
         const aspect = item.w / item.h;
         if (w / h > aspect) h = w / aspect; else w = h * aspect;
     }
     const x = handle === 'nw' || handle === 'sw' ? anchor.x - w : anchor.x;
     const y = handle === 'nw' || handle === 'ne' ? anchor.y - h : anchor.y;
-    if (item.kind === 'image') {
+    if (isBoxItem(item)) {
         Object.assign(item, { x, y, w, h });
     } else {
         Object.assign(item, { x1: x, y1: y, x2: x + w, y2: y + h });
@@ -144,9 +153,9 @@ export function resizeItem(item, handle, pt, minSize = 1) {
 }
 
 /**
- * Makes a shape from a drag. A 'rect' drag with `square` set (or the
- * 'square' tool) becomes a square on the side of the drag.
- * @param {'line'|'rect'|'square'|'circle'} tool
+ * Makes a shape from a drag. A 'rect' drag with `square` set (shift held)
+ * becomes a square on the side of the drag.
+ * @param {'line'|'arrow'|'rect'|'circle'} tool
  * @param {{x: number, y: number}} start
  * @param {{x: number, y: number}} end
  * @param {{square?: boolean, color?: string}} [options]
@@ -154,13 +163,44 @@ export function resizeItem(item, handle, pt, minSize = 1) {
  */
 export function shapeFromDrag(tool, start, end, { square = false, color = '#ff0000' } = {}) {
     let { x, y } = end;
-    const type = tool === 'square' ? 'rect' : tool;
-    if (type === 'rect' && (square || tool === 'square')) {
+    if (tool === 'rect' && square) {
         const side = Math.max(Math.abs(end.x - start.x), Math.abs(end.y - start.y));
         x = start.x + side * (end.x < start.x ? -1 : 1);
         y = start.y + side * (end.y < start.y ? -1 : 1);
     }
-    return { kind: 'shape', type, x1: start.x, y1: start.y, x2: x, y2: y, color };
+    return { kind: 'shape', type: tool, x1: start.x, y1: start.y, x2: x, y2: y, color };
+}
+
+/**
+ * Makes a text label with its top-left corner at `pt`.
+ * @param {{x: number, y: number}} pt
+ * @param {string} text
+ * @param {number} width - The text's width at font size `size`, in image px.
+ * @param {number} size - The font size, in image px.
+ * @param {string} color
+ * @returns {object} A text item.
+ */
+export function makeText(pt, text, width, size, color) {
+    return { kind: 'text', text, color, x: pt.x, y: pt.y, w: Math.max(width, 1), h: size };
+}
+
+/**
+ * The box around the base image and every markup item, so that "fit to
+ * contents" also shows overlays placed off the image.
+ * @param {{width: number, height: number}} base - The base image size.
+ * @param {object[]} items - Markup items.
+ * @returns {{x: number, y: number, w: number, h: number}}
+ */
+export function contentBounds(base, items) {
+    let minX = 0, minY = 0, maxX = base.width, maxY = base.height;
+    items.forEach(item => {
+        const b = bounds(item);
+        minX = Math.min(minX, b.x);
+        minY = Math.min(minY, b.y);
+        maxX = Math.max(maxX, b.x + b.w);
+        maxY = Math.max(maxY, b.y + b.h);
+    });
+    return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 }
 
 /**

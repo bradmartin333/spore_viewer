@@ -1,6 +1,6 @@
 import { canvas, ctx, baseImage, markupItems, points, lines, blobs, state, detectDebug, redrawListeners } from './state.js';
 import { bounds, circleRadius, handles } from './markup.js';
-import { getCanvasColor, getBarColor, getNotes, getActiveCalibration } from './storage.js';
+import { getCanvasColor, getBarColor, getMeasureColor, getNotes, getActiveCalibration } from './storage.js';
 import { lineLength } from './geometry.js';
 import { calculateBlobData } from './stats.js';
 
@@ -78,14 +78,45 @@ function drawDetectDebug() {
     }
 }
 
-/** Draws one markup item: an overlay image or a shape (2 px on screen). */
+/** Arrowhead length, in screen pixels. */
+const ARROWHEAD_SIZE = 12;
+
+/** Fills an arrowhead at the (x2, y2) end of a line. */
+function fillArrowhead(item) {
+    const size = ARROWHEAD_SIZE / ctx.getTransform().a;
+    const angle = Math.atan2(item.y2 - item.y1, item.x2 - item.x1);
+    const spread = Math.PI / 7;
+    ctx.beginPath();
+    ctx.moveTo(item.x2, item.y2);
+    ctx.lineTo(item.x2 - size * Math.cos(angle - spread), item.y2 - size * Math.sin(angle - spread));
+    ctx.lineTo(item.x2 - size * Math.cos(angle + spread), item.y2 - size * Math.sin(angle + spread));
+    ctx.closePath();
+    ctx.fillStyle = item.color;
+    ctx.fill();
+}
+
+/** Draws one markup item: an overlay image, a text label or a shape (2 px on screen). */
 function drawMarkupItem(item) {
     if (item.kind === 'image') {
         ctx.drawImage(item.img, item.x, item.y, item.w, item.h);
         return;
     }
-    if (item.type === 'line') {
+    if (item.kind === 'text') {
+        ctx.save();
+        ctx.font = `${item.h}px Arial`;
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = item.color;
+        // Scale to the stored width so a resized label stays in its box
+        const natural = ctx.measureText(item.text).width || 1;
+        ctx.translate(item.x, item.y);
+        ctx.scale(item.w / natural, 1);
+        ctx.fillText(item.text, 0, 0);
+        ctx.restore();
+        return;
+    }
+    if (item.type === 'line' || item.type === 'arrow') {
         strokeLine(item, item.color, 2);
+        if (item.type === 'arrow') fillArrowhead(item);
         return;
     }
     ctx.beginPath();
@@ -132,9 +163,10 @@ function updateHelpIcon(firstVisit) {
 
 /** Draws the measured blobs (pairs of lines) with their length labels. */
 function drawBlobs(calibration) {
+    const color = getMeasureColor();
     blobs.forEach(blob => {
-        strokeLine(blob.line1, 'purple', 2);
-        strokeLine(blob.line2, 'purple', 2);
+        strokeLine(blob.line1, color, 2);
+        strokeLine(blob.line2, color, 2);
 
         let line1Length = lineLength(blob.line1);
         let line2Length = lineLength(blob.line2);

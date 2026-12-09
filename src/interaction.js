@@ -1,9 +1,9 @@
 import { canvas, ctx, baseImage, markupItems, points, lines, blobs, calibrations, state } from './state.js';
 import { lineLength, lineSegmentIntersection, isPointBetweenPerpendiculars } from './geometry.js';
 import { redraw } from './render.js';
-import { addCalibration, setMode, deleteSelectedItem } from './ui.js';
-import { hitTest, handleAt, moveItem, resizeItem, shapeFromDrag } from './markup.js';
-import { ZOOM_STEP, wheelSteps, clampZoomFactor } from './zoom.js';
+import { addCalibration, setMode, setMarkupTool, deleteSelectedItem } from './ui.js';
+import { hitTest, handleAt, moveItem, resizeItem, shapeFromDrag, makeText, contentBounds } from './markup.js';
+import { ZOOM_STEP, wheelSteps, clampZoomFactor, fitTransform } from './zoom.js';
 
 /**
  * Enables zooming and panning functionality on the canvas.
@@ -67,10 +67,9 @@ export function trackTransforms(ctx) {
     };
 
     const pt = svg.createSVGPoint();
-    const fit = Math.min(canvas.width / baseImage.width, canvas.height / baseImage.height);
-    ctx.setTransform(fit, 0, 0, fit,
-        (canvas.width - baseImage.width * fit) / 2,
-        (canvas.height - baseImage.height * fit) / 2);
+    const { scale: fit, offsetX, offsetY } = fitTransform(canvas.width, canvas.height,
+        { x: 0, y: 0, w: baseImage.width, h: baseImage.height });
+    ctx.setTransform(fit, 0, 0, fit, offsetX, offsetY);
     ctx.transformedPoint = function (x, y) {
         pt.x = x; pt.y = y;
         return pt.matrixTransform(xform.inverse());
@@ -248,6 +247,9 @@ function handleClick(evt) {
 /** How close (in screen pixels) the pointer must be to grab an item or handle. */
 const GRAB_TOLERANCE = 8;
 
+/** Space left around the contents (screen px) when double-click fits them into view. */
+const FIT_PADDING = 10;
+
 /** The grab tolerance in image pixels at the current zoom. */
 const grabTolerance = () => GRAB_TOLERANCE / ctx.getTransform().a;
 
@@ -257,6 +259,11 @@ const grabTolerance = () => GRAB_TOLERANCE / ctx.getTransform().a;
  * @returns {object|null} The action, or null if the press should pan instead.
  */
 function startMarkupAction(pt) {
+    if (state.markupTool === 'text') {
+        // Placed on release: a prompt during the press would swallow the pointerup
+        state.selectedItem = null;
+        return { type: 'text', start: pt };
+    }
     if (state.markupTool !== 'select') {
         state.selectedItem = null;
         return { type: 'draw', start: pt };
@@ -273,6 +280,39 @@ function startMarkupAction(pt) {
     return hit ? { type: 'move', item: hit, last: pt } : null;
 }
 
+/** Font size of new text labels, in screen pixels. */
+const TEXT_SIZE = 16;
+
+/** The width of `text` at font size `size` (image px). */
+function measureTextWidth(text, size) {
+    ctx.save();
+    ctx.font = `${size}px Arial`;
+    const width = ctx.measureText(text).width;
+    ctx.restore();
+    return width;
+}
+
+/** Asks for text and adds it as a label at image point `pt`, then selects it. */
+function placeText(pt) {
+    const text = prompt("Enter text:", "");
+    if (!text || !text.trim()) return;
+    const size = TEXT_SIZE / ctx.getTransform().a;
+    const item = makeText(pt, text, measureTextWidth(text, size), size, state.markupColor);
+    markupItems.push(item);
+    state.selectedItem = item;
+    setMarkupTool('select');
+    redraw();
+}
+
+/** Asks for new text for a text label, keeping its font size. */
+function editText(item) {
+    const text = prompt("Edit text:", item.text);
+    if (!text || !text.trim()) return;
+    item.text = text;
+    item.w = Math.max(measureTextWidth(text, item.h), 1);
+    redraw();
+}
+
 /** Continues a markup action as the pointer moves to image point `pt`. */
 function updateMarkupAction(action, pt, evt) {
     if (action.type === 'draw') {
@@ -287,8 +327,15 @@ function updateMarkupAction(action, pt, evt) {
     redraw();
 }
 
-/** Finishes a markup action, keeping a drawn shape unless it is too small to see. */
+/**
+ * Finishes a markup action: places a text label, or keeps a drawn shape
+ * unless it is too small to see.
+ */
 function endMarkupAction(action) {
+    if (action.type === 'text') {
+        placeText(action.start);
+        return;
+    }
     const draft = state.draftShape;
     state.draftShape = null;
     if (action.type === 'draw' && draft) {
@@ -464,11 +511,45 @@ export function initInteraction() {
         }
     }, { passive: false });
 
+    /**
+     * The measurement state before the latest single click, so that a
+     * double-click (which also fires a click first) can undo that click.
+     */
+    let beforeClick = null;
+
     canvas.addEventListener('click', (evt) => {
-        if (!dragged && state.mode !== 'markup') {
+        // The second click of a double-click never places a point
+        if (!dragged && state.mode !== 'markup' && evt.detail <= 1) {
+            beforeClick = {
+                points: points.map(p => ({ ...p })),
+                lines: lines.map(l => ({ ...l })),
+                blobCount: blobs.length,
+            };
             handleClick(evt);
         }
         dragged = false;
+    }, false);
+
+    // Double-click fits the image and every markup item into view (in markup
+    // mode, double-clicking a text label edits it instead)
+    canvas.addEventListener('dblclick', (evt) => {
+        if (state.mode === 'markup') {
+            const hit = hitTest(markupItems, eventToImagePoint(evt), grabTolerance());
+            if (hit?.kind === 'text' && state.markupTool === 'select') {
+                state.selectedItem = hit;
+                editText(hit);
+                return;
+            }
+        } else if (beforeClick) {
+            points.splice(0, points.length, ...beforeClick.points);
+            lines.splice(0, lines.length, ...beforeClick.lines);
+            blobs.length = Math.min(blobs.length, beforeClick.blobCount);
+            beforeClick = null;
+        }
+        const box = contentBounds(baseImage, markupItems);
+        const { scale, offsetX, offsetY } = fitTransform(canvas.width, canvas.height, box, FIT_PADDING);
+        ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
+        redraw();
     }, false);
 
     canvas.addEventListener('contextmenu', handleContextMenu, false);

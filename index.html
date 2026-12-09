@@ -12,12 +12,11 @@
 </head>
 
 <body>
-    <div class="toolbar">
+    <div class="toolbar header">
         <button id="openImage" aria-label="open image" title="open image"><i class="fa-solid fa-image" aria-hidden="true"></i></button>
         <input type="file" id="imageInput" accept="image/*" style="display: none;" onclick="this.value=null;" />
         <button id="sporeMode" class="spore-mode-on" aria-pressed="true">spore mode</button>
         <button id="scaleMode" class="scale-mode-off" aria-pressed="false">scale mode</button>
-        <button id="markupMode" class="markup-mode-off" aria-pressed="false">markup mode</button>
         <select id="calibrationSelect" class="calibration-select" aria-label="calibration" title="calibration">
             <option value="" selected>no calibration</option>
         </select>
@@ -27,27 +26,25 @@
         <button id="reset" class="reset-button" aria-label="reset all saved data" title="reset all saved data"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
     </div>
     <div id="markupTools" class="toolbar" role="toolbar" aria-label="markup tools" hidden>
-        <button data-tool="select" aria-label="select, move and resize" title="select, move and resize"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></button>
+        <label class="swatch" title="markup color">color <input type="color" id="markupColor" name="markupColor" value="#ff0000"></label>
+        <button data-tool="select" aria-label="select, move and resize (Delete key or right-click removes)" title="select, move and resize (Delete key or right-click removes)"><i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i></button>
         <button data-tool="line" aria-label="draw line" title="draw line"><i class="fa-solid fa-slash" aria-hidden="true"></i></button>
+        <button data-tool="arrow" aria-label="draw arrow" title="draw arrow"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></button>
         <button data-tool="rect" aria-label="draw rectangle (hold shift for a square)" title="draw rectangle (hold shift for a square)"><i class="fa-regular fa-square rect-icon" aria-hidden="true"></i></button>
-        <button data-tool="square" aria-label="draw square" title="draw square"><i class="fa-regular fa-square" aria-hidden="true"></i></button>
         <button data-tool="circle" aria-label="draw circle" title="draw circle"><i class="fa-regular fa-circle" aria-hidden="true"></i></button>
-        <label for="markupColor">color</label>
-        <input type="color" id="markupColor" name="markupColor" value="#ff0000">
-        <button id="markupDelete" aria-label="delete selected" title="delete selected (Delete key)"><i class="fa-solid fa-delete-left" aria-hidden="true"></i></button>
-        <button id="markupClear" aria-label="remove all markup" title="remove all markup"><i class="fa-solid fa-eraser" aria-hidden="true"></i></button>
+        <button data-tool="text" aria-label="add text (double-click text to edit it)" title="add text (double-click text to edit it)"><i class="fa-solid fa-font" aria-hidden="true"></i></button>
+        <button id="addImage" class="add-image-button" aria-label="add image" title="add image"><i class="fa-solid fa-image" aria-hidden="true"></i></button>
+        <input type="file" id="secondaryImageInput" accept="image/*" multiple style="display: none;" onclick="this.value=null;" />
+        <button id="addNote" class="note-button" aria-label="add note" title="add note"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>
+        <button id="clearNotes" class="note-button">clear notes</button>
     </div>
     <canvas id="image-canvas" role="img" aria-label="microscope image with spore measurements; click to place measurement points, scroll or pinch to zoom, drag to pan"></canvas>
     <div class="toolbar">
-        <label for="canvasColor">canvas</label>
-        <input type="color" id="canvasColor" name="canvasColor" value="#ffffff">
-        <label for="barColor">bar</label>
-        <input type="color" id="barColor" name="barColor" value="#000000">
+        <label class="swatch" title="canvas background color">canvas <input type="color" id="canvasColor" name="canvasColor" value="#ffffff"></label>
+        <label class="swatch" title="scale bar and data text color">bar <input type="color" id="barColor" name="barColor" value="#000000"></label>
+        <label class="swatch" title="spore measurement line color">lines <input type="color" id="measureColor" name="measureColor" value="#800080"></label>
         <button id="detectBlobs" class="detect-blobs-button">detect blobs</button>
-        <button id="addImage" class="add-image-button">add image</button>
-        <input type="file" id="secondaryImageInput" accept="image/*" multiple style="display: none;" onclick="this.value=null;" />
-        <button id="addNote" class="note-button">add note</button>
-        <button id="clearNotes" class="note-button">clear notes</button>
+        <button id="markupMode" class="markup-mode-off" aria-pressed="false">markup</button>
     </div>
     <details id="detectPanel" class="panel">
         <summary>detection settings</summary>
@@ -66,21 +63,20 @@
     </details>
     <details id="describePanel" class="panel">
         <summary>spore description</summary>
-        <p id="describeText" class="describe-text" aria-live="polite"></p>
-        <div class="panel-row">
-            <label for="printColor">spore print</label>
-            <select id="printColor">
-                <option value="">unknown</option>
+        <div class="panel-row panel-first">
+            <label for="printColor">spore <em>print</em> color</label>
+            <select id="printColor" title="color of a spore deposit on paper, not of spores under the microscope">
+                <option value="">print color unknown</option>
             </select>
-            <button id="copyDescription" class="panel-button">copy description</button>
-            <button id="exportMetadata" class="panel-button" title="download the measurements as JSON and CSV">export data</button>
-            <button id="saveImage" class="panel-button" title="download the canvas as a PNG">save image</button>
-            <button id="contribute" class="panel-button" title="propose these measurements for the species data (opens a GitHub issue)">contribute</button>
+            <span class="hint">(color of a spore deposit on paper, not of spores under the microscope)</span>
         </div>
-        <div id="candidates" hidden>
+        <div id="candidates">
             <p class="panel-summary"><strong>possible matches</strong> (spore size and print color only; species data from Wikipedia, CC BY-SA)</p>
             <ol id="candidateList" class="candidate-list"></ol>
             <p id="candidateNote" class="panel-summary"></p>
+        </div>
+        <div class="panel-row panel-last">
+            <button id="contribute" class="panel-button" title="propose these measurements for the species data (opens a GitHub issue)">contribute</button>
         </div>
     </details>
     <script type="module" src="/src/main.js"></script>

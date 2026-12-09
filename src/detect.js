@@ -1,6 +1,6 @@
 import { baseImage, blobs, state, detectDebug } from './state.js';
 import { redraw } from './render.js';
-import { DETECT_DEFAULTS, normalizeDetectParams, classifyContour, contourToBlob } from './detectCore.js';
+import { DETECT_DEFAULTS, normalizeDetectParams, classifyContour, contourToBlob, isImageBoundary } from './detectCore.js';
 
 export { DETECT_DEFAULTS };
 
@@ -95,9 +95,12 @@ export function runDetection(params) {
         for (let i = 0; i < contours.size(); ++i) {
             const contour = contours.get(i);
             try {
+                const pts = Int32Array.from(contour.data32S); // copy: the Mat is freed below
+                // The frame of the whole image is never a spore: leave it out
+                // of the blobs, the debug view and the rejected counts
+                if (isImageBoundary(pts, baseImage.width, baseImage.height)) continue;
                 const area = cv.contourArea(contour);
                 const perimeter = cv.arcLength(contour, true);
-                const pts = Int32Array.from(contour.data32S); // copy: the Mat is freed below
                 let reason = classifyContour({ area, perimeter }, imageArea, params);
                 if (!reason) {
                     const blob = contourToBlob(pts, params);

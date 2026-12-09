@@ -64,7 +64,7 @@ export const state = {
     opencvInitialized: false,
     /** The active mode: 'spore' (measuring), 'scale' (calibrating) or 'markup'. */
     mode: 'spore',
-    /** The markup tool: 'select', 'line', 'rect', 'square' or 'circle'. */
+    /** The markup tool: 'select', 'line', 'arrow', 'rect', 'circle' or 'text'. */
     markupTool: 'select',
     /** The colour new shapes are drawn in. */
     markupColor: '#ff0000',

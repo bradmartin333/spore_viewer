@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     distanceToSegment, bounds, hitTest, handleAt, moveItem, resizeItem,
-    shapeFromDrag, defaultOverlayPlacement,
+    shapeFromDrag, defaultOverlayPlacement, handles, makeText, contentBounds,
 } from '../src/markup.js';
 
 const image = () => ({ kind: 'image', img: null, x: 10, y: 10, w: 100, h: 50 });
@@ -98,11 +98,49 @@ describe('shapeFromDrag', () => {
             .toEqual({ kind: 'shape', type: 'line', x1: 0, y1: 0, x2: 3, y2: 4, color: 'blue' });
         expect(shapeFromDrag('circle', { x: 0, y: 0 }, { x: 3, y: 4 }).type).toBe('circle');
     });
-    it('makes a square on the side of the drag', () => {
-        const s = shapeFromDrag('square', { x: 10, y: 10 }, { x: 0, y: 30 });
+    it('makes a square on the side of the drag when shift is held', () => {
+        const s = shapeFromDrag('rect', { x: 10, y: 10 }, { x: 0, y: 30 }, { square: true });
         expect(s.type).toBe('rect');
         expect(bounds(s)).toEqual({ x: -10, y: 10, w: 20, h: 20 });
-        expect(bounds(shapeFromDrag('rect', { x: 0, y: 0 }, { x: 5, y: 8 }, { square: true }))).toEqual({ x: 0, y: 0, w: 8, h: 8 });
+        expect(bounds(shapeFromDrag('rect', { x: 0, y: 0 }, { x: 5, y: 8 }))).toEqual({ x: 0, y: 0, w: 5, h: 8 });
+    });
+    it('makes arrows that behave like lines', () => {
+        const a = shapeFromDrag('arrow', { x: 0, y: 0 }, { x: 100, y: 0 });
+        expect(a.type).toBe('arrow');
+        expect(handles(a).map(h => h.name)).toEqual(['p1', 'p2']);
+        expect(hitTest([a], { x: 50, y: 2 }, 3)).toBe(a);
+        expect(hitTest([a], { x: 50, y: 20 }, 3)).toBe(null);
+    });
+});
+
+describe('text labels', () => {
+    const text = () => makeText({ x: 10, y: 20 }, 'spore', 50, 10, 'red');
+    it('is a box at the point', () => {
+        expect(bounds(text())).toEqual({ x: 10, y: 20, w: 50, h: 10 });
+        expect(hitTest([text()], { x: 30, y: 25 }, 0)).not.toBe(null);
+    });
+    it('moves', () => {
+        const t = text();
+        moveItem(t, 5, -5);
+        expect([t.x, t.y]).toEqual([15, 15]);
+    });
+    it('keeps its proportions when resized', () => {
+        const t = text();
+        resizeItem(t, 'se', { x: 110, y: 22 });
+        expect(t.w / t.h).toBeCloseTo(5);
+        expect(t.w).toBeCloseTo(100);
+        expect([t.x, t.y]).toEqual([10, 20]);
+    });
+});
+
+describe('contentBounds', () => {
+    const base = { width: 100, height: 50 };
+    it('is the base image when there is no markup', () => {
+        expect(contentBounds(base, [])).toEqual({ x: 0, y: 0, w: 100, h: 50 });
+    });
+    it('grows to include items off the image', () => {
+        const overlay = { kind: 'image', img: null, x: 80, y: -20, w: 50, h: 30 };
+        expect(contentBounds(base, [overlay, line()])).toEqual({ x: 0, y: -20, w: 130, h: 70 });
     });
 });
 

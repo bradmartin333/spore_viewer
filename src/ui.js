@@ -1,10 +1,11 @@
 import { canvas, baseImage, markupItems, points, lines, blobs, calibrations, state, INITIAL_IMAGE } from './state.js';
 import { defaultOverlayPlacement } from './markup.js';
 import { downloadFile } from './download.js';
+import { fitTransform } from './zoom.js';
 import { initDescribePanel } from './describePanel.js';
 import {
     loadCalibrations, saveCalibrations, replaceStoredCalibrations, getActiveCalibrationName, setActiveCalibrationName,
-    getCanvasColor, getBarColor, setCanvasColor, setBarColor, addNote, clearNotes, clearAllStoredData
+    getCanvasColor, getBarColor, getMeasureColor, setCanvasColor, setBarColor, setMeasureColor, addNote, clearNotes, clearAllStoredData
 } from './storage.js';
 import { normalizeCalibration } from './calibration.js';
 import { redraw } from './render.js';
@@ -92,7 +93,7 @@ export function setMode(mode) {
 }
 
 /** Selects a markup tool and highlights its button. */
-function setMarkupTool(tool) {
+export function setMarkupTool(tool) {
     state.markupTool = tool;
     document.querySelectorAll('#markupTools [data-tool]').forEach(button => {
         const on = button.dataset.tool === tool;
@@ -113,7 +114,8 @@ export function deleteSelectedItem() {
 function initModeButtons() {
     $('sporeMode').addEventListener('click', () => setMode('spore'));
     $('scaleMode').addEventListener('click', () => setMode('scale'));
-    $('markupMode').addEventListener('click', () => setMode('markup'));
+    // The markup button toggles markup mode, returning to spore mode
+    $('markupMode').addEventListener('click', () => setMode(state.mode === 'markup' ? 'spore' : 'markup'));
 
     document.querySelectorAll('#markupTools [data-tool]').forEach(button => {
         button.addEventListener('click', () => setMarkupTool(button.dataset.tool));
@@ -122,17 +124,9 @@ function initModeButtons() {
     $('markupColor').value = state.markupColor;
     $('markupColor').addEventListener('input', (event) => {
         state.markupColor = event.target.value;
-        // Recolour the selected shape too
-        if (state.selectedItem?.kind === 'shape') {
+        // Recolour the selected shape or text too
+        if (state.selectedItem && state.selectedItem.kind !== 'image') {
             state.selectedItem.color = event.target.value;
-            redraw();
-        }
-    });
-    $('markupDelete').addEventListener('click', deleteSelectedItem);
-    $('markupClear').addEventListener('click', () => {
-        if (markupItems.length && confirm("Remove all overlay images and shapes?")) {
-            markupItems.length = 0;
-            state.selectedItem = null;
             redraw();
         }
     });
@@ -192,6 +186,7 @@ function initCalibrationControls() {
 function initColorControls() {
     $('canvasColor').value = getCanvasColor();
     $('barColor').value = getBarColor();
+    $('measureColor').value = getMeasureColor();
 
     $('canvasColor').addEventListener('input', (event) => {
         setCanvasColor(event.target.value);
@@ -200,6 +195,10 @@ function initColorControls() {
     });
     $('barColor').addEventListener('input', (event) => {
         setBarColor(event.target.value);
+        redraw();
+    });
+    $('measureColor').addEventListener('input', (event) => {
+        setMeasureColor(event.target.value);
         redraw();
     });
 }
@@ -224,9 +223,8 @@ function initImageControls() {
 
     baseImage.onload = () => {
         const ctx = canvas.getContext('2d');
-        const scale = Math.min(canvas.width / baseImage.width, canvas.height / baseImage.height);
-        const offsetX = (canvas.width - baseImage.width * scale) / 2;
-        const offsetY = (canvas.height - baseImage.height * scale) / 2;
+        const { scale, offsetX, offsetY } = fitTransform(canvas.width, canvas.height,
+            { x: 0, y: 0, w: baseImage.width, h: baseImage.height });
         ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
 
         // If this is a user-uploaded image, clear the measurements and redraw

@@ -86,6 +86,27 @@ export function classifyContour({ area, perimeter }, imageArea, params) {
 }
 
 /**
+ * Whether a contour is the frame of the whole image (its bounding box reaches
+ * all four edges), which thresholding often traces and which is never a spore.
+ * @param {ArrayLike<number>} pts - Flat [x0, y0, x1, y1, ...] contour coordinates.
+ * @param {number} width - Image width, in px.
+ * @param {number} height - Image height, in px.
+ * @param {number} [margin=2] - How close to an edge (px) counts as reaching it.
+ * @returns {boolean}
+ */
+export function isImageBoundary(pts, width, height, margin = 2) {
+    if (pts.length < 2) return false;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < pts.length; i += 2) {
+        minX = Math.min(minX, pts[i]);
+        maxX = Math.max(maxX, pts[i]);
+        minY = Math.min(minY, pts[i + 1]);
+        maxY = Math.max(maxY, pts[i + 1]);
+    }
+    return minX <= margin && minY <= margin && maxX >= width - 1 - margin && maxY >= height - 1 - margin;
+}
+
+/**
  * Builds the one-line summary shown under the detection settings.
  * @param {{accepted: boolean, reason: string|null}[]} contours
  * @returns {string} e.g. "12 found · rejected: 40 too small, 3 not round"

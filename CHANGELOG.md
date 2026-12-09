@@ -10,16 +10,17 @@ The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1
 
 - A "detection settings" panel for blob detection: change the threshold, blur, dilation, size and roundness limits, and the width-line settings. Detection re-runs as you change them, and the settings are saved in the browser.
 - A debug view for blob detection that shows the threshold mask or every outline found, with kept outlines in green and rejected ones in red, and a count of how many were rejected and why.
-- A "spore description" panel with the standard description of the measured spores (size ranges, Q, shape term, n and spore print color), which updates as you measure.
-- Possible species matches by spore size, Q and print color, from a database of 535 species built from Wikipedia (`public/species.json`, CC BY-SA). It is loaded only when the panel is opened.
-- Export of the measurements as JSON and CSV, and a "save image" button for the canvas, named after the image and the mean spore size.
+- A "spore description" panel listing possible species matches by spore size, Q and spore print color (shown as name and fit, e.g. "Peziza domiciliana 100%"), from a database of 535 species built from Wikipedia (`public/species.json`, CC BY-SA). It is loaded only when the panel is opened, and updates as you measure. The print color selector says clearly that it means the color of a spore deposit, not of spores under the microscope.
 - A "contribute" button that opens a prefilled GitHub issue proposing your measurements for the species data, and a matching issue template.
-- Markup mode: draw lines, rectangles, squares and circles in any color, and select, move, resize or delete them (Delete key or right-click).
+- Markup: a "markup" button below the canvas toggles the markup tools. Draw lines, arrows, rectangles (Shift for a square) and circles, and add text, in any color; select, move, resize or delete them (Delete key or right-click); double-click text to edit it. The add image, add note and clear notes buttons are in the markup tools.
+- A "lines" color picker for the spore measurement lines, saved in the browser.
+- Double-click the canvas to fit the image and all markup into view.
 
 ### Changed
 
 - "add image" adds any number of images (several can be picked at once) instead of a single second image. Each can be moved and resized (keeping its proportions) in markup mode. Markup is cleared when a new main image is opened.
-- Toolbar items wrap instead of shrinking when the toolbar is full.
+- Toolbar items wrap instead of shrinking when the toolbar is full; the top toolbar always stays on one line. The color pickers are smaller.
+- The blob detection debug view no longer shows (or counts) the outline of the whole image.
 
 ## [1.1.0] - 2026-12-08
 

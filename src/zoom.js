@@ -35,3 +35,24 @@ export function clampZoomFactor(scale, factor) {
     const target = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * factor));
     return target / scale;
 }
+
+/**
+ * The transform that shows the whole box, centred, as large as fits on the
+ * canvas with `padding` canvas pixels to spare on each side.
+ * @param {number} canvasWidth
+ * @param {number} canvasHeight
+ * @param {{x: number, y: number, w: number, h: number}} box - In image pixels.
+ * @param {number} [padding=0]
+ * @returns {{scale: number, offsetX: number, offsetY: number}} For
+ *   ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY).
+ */
+export function fitTransform(canvasWidth, canvasHeight, box, padding = 0) {
+    const availableW = Math.max(1, canvasWidth - 2 * padding);
+    const availableH = Math.max(1, canvasHeight - 2 * padding);
+    const scale = Math.min(availableW / Math.max(box.w, 1), availableH / Math.max(box.h, 1));
+    return {
+        scale,
+        offsetX: (canvasWidth - box.w * scale) / 2 - box.x * scale,
+        offsetY: (canvasHeight - box.h * scale) / 2 - box.y * scale,
+    };
+}

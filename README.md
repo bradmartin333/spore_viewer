@@ -6,14 +6,15 @@ tooling for fungal microscopy
 
 Open the page, then:
 
-- **open image** (image icon) to load a micrograph, scroll or pinch to zoom, drag to pan
+- **open image** (image icon) to load a micrograph, scroll or pinch to zoom, drag to pan, double-click to fit the image and all markup into view
 - **spore mode**: click four points per spore (long axis, then the width) to measure it; right-click removes a spore
 - **scale mode**: click the two ends of a known distance (e.g. a USAF target), enter its true length in µm and a name to save a calibration
 - pick a calibration from the dropdown to see measurements in µm
-- **markup mode**: draw lines, rectangles (hold Shift for a square), squares and circles; with the arrow tool, drag items to move them, drag their handles to resize, and press Delete or right-click to remove them. **add image** places extra images (e.g. a photo of the fruiting body) that you can move and resize the same way
+- **markup** (button below the canvas) toggles the markup tools: draw lines, arrows, rectangles (hold Shift for a square) and circles, and add text (double-click text to edit it). With the move tool, drag items to move them, drag their handles to resize, and press Delete or right-click to remove them. The image button places extra images (e.g. a photo of the fruiting body) that you can move and resize the same way, and the note buttons add notes to the data panel or clear them
+- the **canvas**, **bar** and **lines** swatches set the background, scale bar/text and measurement line colors
 - **detect blobs** measures spores automatically; open **detection settings** below the toolbar to tune it, and use its debug view to see the threshold mask or which outlines were kept and why others were rejected
 
-- **spore description** (panel below the toolbar) writes the standard description of the measured spores, e.g. `(7.9) 8.4–9.6 (10.1) × 5–6.3 µm, Q = 1.45–1.7, Qm = 1.58, ellipsoid, n = 12` (ranges are 5th–95th percentile with the extremes in brackets; the shape follows Q). Pick the spore print color to add it. With a calibration it lists species whose published spore size and print color fit. **export data** downloads the measurements as JSON and CSV, **save image** downloads the canvas as a PNG, both named after the image and the mean size. **contribute** opens a prefilled GitHub issue proposing your measurements for the species data
+- **spore description** (panel below the toolbar): with a calibration it lists species whose published spore size fits your measurements, with how well each fits. Pick the spore *print* color (the color of a spore deposit on paper, not of spores under the microscope) to narrow the matches. **contribute** opens a prefilled GitHub issue proposing your measurements for the species data
 
 See the [wiki](https://github.com/bradmartin333/spore_viewer/wiki) for details. Calibrations, notes and colors are stored in your browser's local storage.
 
