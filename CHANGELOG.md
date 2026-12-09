@@ -2,9 +2,8 @@
 
 All notable changes to spore viewer are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1.0 on. Earlier changes predate version numbers, so they are headed by the date they went live and the pull request that shipped them.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-09
 
 ### Added
 
@@ -128,5 +127,6 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 
 - First web version: open an image in a pan/zoom canvas, draw points, and switch between spore and scale modes.
 
-[Unreleased]: https://github.com/bradmartin333/spore_viewer/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/bradmartin333/spore_viewer/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v2.0.0
 [1.1.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v1.1.0
