@@ -2,7 +2,22 @@
 
 All notable changes to spore viewer are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-The app uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.1.0 on. Earlier changes predate version numbers, so they are headed by the date they went live and the pull request that shipped them.
+
+## [2.0.0] - 2026-12-09
+
+### Added
+
+- A "detection settings" panel for blob detection: change the threshold, blur, dilation, size and roundness limits, and the width-line settings. Detection re-runs as you change them, and the settings are saved in the browser.
+- A debug view for blob detection that shows the threshold mask or every outline found, with kept outlines in green and rejected ones in red, and a count of how many were rejected and why.
+- A "spore description" panel listing possible species matches by spore size, Q and spore print color (shown as name and fit, e.g. "Peziza domiciliana 100%"), from a database of 535 species built from Wikipedia (`public/species.json`, CC BY-SA). It is loaded only when the panel is opened, and updates as you measure. The print color selector says clearly that it means the color of a spore deposit, not of spores under the microscope.
+- A "contribute" button that opens a prefilled GitHub issue proposing your measurements for the species data, and a matching issue template.
+- Markup: a "markup" button below the canvas toggles the markup tools. Draw lines, arrows, rectangles (Shift for a square) and circles, and add text, in any color; select, move, resize or delete them (Delete key or right-click); double-click text to edit it. The add image, add note and clear notes buttons are in the markup tools.
+- A "lines" color picker for the spore measurement lines, saved in the browser.
+- Double-click the canvas to fit the image and all markup into view.
+
+### Changed
+
+- "add image" adds any number of images (several can be picked at once) instead of a single second image. Each can be moved and resized (keeping its proportions) in markup mode. Markup is cleared when a new main image is opened.
 
 ## [1.1.0] - 2026-12-08
 
@@ -112,5 +127,6 @@ Saved calibrations, notes and color settings from earlier versions carry over un
 
 - First web version: open an image in a pan/zoom canvas, draw points, and switch between spore and scale modes.
 
-[Unreleased]: https://github.com/bradmartin333/spore_viewer/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/bradmartin333/spore_viewer/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v2.0.0
 [1.1.0]: https://github.com/bradmartin333/spore_viewer/releases/tag/v1.1.0

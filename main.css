@@ -1,5 +1,4 @@
 :root {
-    --equal-spacing: 0px;
     --button-height: 2.5em;
     --button-width: 3.5em;
     --button-padding: 0.5em;
@@ -32,27 +31,45 @@ body {
     font-weight: normal;
 }
 
-h1 {
-    margin-bottom: var(--equal-spacing);
-    text-align: center;
-}
-
 .toolbar {
     width: var(--canvas-width);
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1em;
+    flex-wrap: wrap;
+    gap: 0.75em;
     padding: 1em;
     margin: 0.5em auto;
     margin-bottom: 1em;
     box-shadow: var(--box-shadow);
     box-sizing: border-box;
     min-height: fit-content;
-    max-height: 2*var(--button-height);
     background: var(--white-color);
     border: none;
     border-radius: var(--border-radius);
+}
+
+.toolbar.header {
+    flex-wrap: nowrap;
+    gap: 0.6em;
+}
+
+.toolbar .swatch {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.toolbar input[type="color"] {
+    width: 2em;
+    height: 1.6em;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
 }
 
 canvas {
@@ -60,12 +77,10 @@ canvas {
     width: var(--canvas-width);
     height: var(--canvas-height);
     display: block;
-    margin-top: var(--equal-spacing);
     margin: 0.5em auto;
     margin-bottom: 1em;
     box-shadow: var(--box-shadow);
     min-height: fit-content;
-    max-height: 2*var(--button-height);
     background: var(--white-color);
     border: none;
     border-radius: var(--border-radius);
@@ -102,6 +117,10 @@ select {
     box-sizing: border-box;
 }
 
+.toolbar > * {
+    flex-shrink: 0;
+}
+
 .toolbar .fa-solid {
     font-size: 1.5em;
 }
@@ -126,19 +145,11 @@ select:hover {
     background-color: var(--light-red);
 }
 
-#help:hover {
-    background-color: var(--light-purple);
+#detectBlobs {
+    background-color: var(--light-grey);
 }
 
 #detectBlobs:hover {
-    background-color: var(--light-grey-hover);
-}
-
-#addImage:hover {
-    background-color: var(--light-grey-hover);
-}
-
-.note-button:hover {
     background-color: var(--light-grey-hover);
 }
 
@@ -150,10 +161,6 @@ select:hover {
     background-color: var(--light-grey);
 }
 
-.spore-mode:hover {
-    background-color: var(--success-hover);
-}
-
 .scale-mode-on {
     background-color: var(--primary-color);
 }
@@ -162,12 +169,142 @@ select:hover {
     background-color: var(--light-grey);
 }
 
-.scale-mode:hover {
-    background-color: var(--primary-hover);
+.markup-mode-on {
+    background-color: var(--light-purple);
 }
 
-.text-center {
-    text-align: center;
+.markup-mode-off {
+    background-color: var(--light-grey);
+}
+
+.markup-mode-off:hover {
+    background-color: var(--light-grey-hover);
+}
+
+.toolbar[hidden] {
+    display: none;
+}
+
+.toolbar .fa-regular {
+    font-size: 1.5em;
+}
+
+.rect-icon {
+    transform: scaleX(1.4);
+}
+
+#markupTools button:hover {
+    background-color: var(--light-grey-hover);
+}
+
+#markupTools button.tool-on {
+    background-color: var(--light-purple);
+    color: var(--white-color);
+}
+
+.panel {
+    width: var(--canvas-width);
+    margin: 0.5em auto 1em;
+    padding: 0.5em 1em;
+    box-sizing: border-box;
+    background: var(--white-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.panel summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.detect-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5em 2em;
+    margin: 0.75em 0;
+}
+
+.detect-field {
+    display: grid;
+    grid-template-columns: 11.5em minmax(0, 1fr) 4.5em;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 0;
+    font-size: 0.85em;
+}
+
+.detect-field input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.detect-field input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.15em 0.3em;
+    font: inherit;
+    text-align: right;
+}
+
+.panel-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75em;
+    font-size: 0.9em;
+}
+
+/* Same gap under the summary as the detection settings' fields */
+.panel-first {
+    margin-top: 0.75em;
+}
+
+.panel-last {
+    margin: 0.75em 0 0.25em;
+}
+
+.panel-row label {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.panel select,
+.panel button {
+    height: 2em;
+    padding: 0 0.75em;
+    font-size: 1em;
+    box-shadow: none;
+}
+
+.panel-button:hover {
+    background-color: var(--light-grey-hover);
+}
+
+.hint {
+    color: #555;
+    font-size: 0.85em;
+}
+
+.candidate-list {
+    margin: 0.25em 0;
+    padding-left: 1.5em;
+    font-size: 0.9em;
+}
+
+.candidate-list a {
+    font-style: italic;
+}
+
+.panel button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.panel-summary {
+    margin: 0.5em 0 0;
+    font-size: 0.9em;
 }
 
 footer {
@@ -217,4 +354,8 @@ footer .version-link:hover {
 .footer-links {
     display: flex;
     align-items: center;
+}
+
+.panel-summary:empty {
+    display: none;
 }

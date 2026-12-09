@@ -1,5 +1,6 @@
 import { calibrations } from './state.js';
 import { normalizeCalibration } from './calibration.js';
+import { normalizeDetectParams } from './detectCore.js';
 
 /**
  * localStorage keys. These are persisted in users' browsers, so they must not
@@ -12,6 +13,8 @@ export const KEYS = {
     activeCalibration: 'activeCalibration',
     calibrations: 'calibrations',
     notes: 'notes',
+    detectParams: 'detectParams',
+    measureColor: 'measureColor',
 };
 
 /**
@@ -48,10 +51,16 @@ export const getCanvasColor = () => localStorage.getItem(KEYS.canvasColor) || '#
 export const setCanvasColor = (color) => localStorage.setItem(KEYS.canvasColor, color);
 export const getBarColor = () => localStorage.getItem(KEYS.barColor) || '#000000';
 export const setBarColor = (color) => localStorage.setItem(KEYS.barColor, color);
+export const getMeasureColor = () => localStorage.getItem(KEYS.measureColor) || '#800080';
+export const setMeasureColor = (color) => localStorage.setItem(KEYS.measureColor, color);
 
 export const getNotes = () => readStoredJSON(KEYS.notes, []);
 export const addNote = (note) => localStorage.setItem(KEYS.notes, JSON.stringify([...getNotes(), note]));
 export const clearNotes = () => localStorage.removeItem(KEYS.notes);
+
+/** @returns {object} The saved blob-detection parameters, completed and clamped. */
+export const getDetectParams = () => normalizeDetectParams(readStoredJSON(KEYS.detectParams, {}));
+export const setDetectParams = (params) => localStorage.setItem(KEYS.detectParams, JSON.stringify(params));
 
 /**
  * Saved entries that could not be read as calibrations. They are not shown,
@@ -122,10 +131,6 @@ export function getActiveCalibration() {
     return (name && calibrations.find(cal => cal.name === name)) || null;
 }
 
-/** @returns {number|null} The active calibration in px/µm, or null if none. */
-export function getActivePxPerMicron() {
-    return getActiveCalibration()?.value ?? null;
-}
 
 /** Removes every key this app stores. */
 export function clearAllStoredData() {

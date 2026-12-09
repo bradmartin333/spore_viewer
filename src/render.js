@@ -1,5 +1,6 @@
-import { canvas, ctx, baseImage, pinnedImage, points, lines, blobs, state } from './state.js';
-import { getCanvasColor, getBarColor, getNotes, getActiveCalibration } from './storage.js';
+import { canvas, ctx, baseImage, markupItems, points, lines, blobs, state, detectDebug, redrawListeners } from './state.js';
+import { bounds, circleRadius, handles } from './markup.js';
+import { getCanvasColor, getBarColor, getMeasureColor, getNotes, getActiveCalibration } from './storage.js';
 import { lineLength } from './geometry.js';
 import { calculateBlobData } from './stats.js';
 
@@ -46,6 +47,112 @@ function adjustLabelPosition(x, y, line, labelWidth) {
     return { x: newX, y: newY };
 }
 
+/**
+ * Strokes a closed polygon given as flat [x0, y0, x1, y1, ...] coordinates,
+ * with the width in screen pixels.
+ * @param {ArrayLike<number>} pts
+ * @param {string} color
+ * @param {number} screenWidth
+ */
+function strokePolygon(pts, color, screenWidth) {
+    if (pts.length < 4) return;
+    ctx.beginPath();
+    ctx.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < pts.length; i += 2) {
+        ctx.lineTo(pts[i], pts[i + 1]);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = screenWidth / ctx.getTransform().a;
+    ctx.stroke();
+}
+
+/** Draws the blob-detection debug view (threshold mask or contours), if one is chosen. */
+function drawDetectDebug() {
+    if (detectDebug.view === 'mask' && detectDebug.mask) {
+        ctx.globalAlpha = 0.5;
+        ctx.drawImage(detectDebug.mask, 0, 0);
+        ctx.globalAlpha = 1.0;
+    } else if (detectDebug.view === 'contours') {
+        detectDebug.contours.forEach(c => strokePolygon(c.pts, c.accepted ? 'limegreen' : 'red', 1));
+    }
+}
+
+/** Arrowhead length, in screen pixels. */
+const ARROWHEAD_SIZE = 12;
+
+/** Fills an arrowhead at the (x2, y2) end of a line. */
+function fillArrowhead(item) {
+    const size = ARROWHEAD_SIZE / ctx.getTransform().a;
+    const angle = Math.atan2(item.y2 - item.y1, item.x2 - item.x1);
+    const spread = Math.PI / 7;
+    ctx.beginPath();
+    ctx.moveTo(item.x2, item.y2);
+    ctx.lineTo(item.x2 - size * Math.cos(angle - spread), item.y2 - size * Math.sin(angle - spread));
+    ctx.lineTo(item.x2 - size * Math.cos(angle + spread), item.y2 - size * Math.sin(angle + spread));
+    ctx.closePath();
+    ctx.fillStyle = item.color;
+    ctx.fill();
+}
+
+/** Draws one markup item: an overlay image, a text label or a shape (2 px on screen). */
+function drawMarkupItem(item) {
+    if (item.kind === 'image') {
+        ctx.drawImage(item.img, item.x, item.y, item.w, item.h);
+        return;
+    }
+    if (item.kind === 'text') {
+        ctx.save();
+        ctx.font = `${item.h}px Arial`;
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = item.color;
+        // Scale to the stored width so a resized label stays in its box
+        const natural = ctx.measureText(item.text).width || 1;
+        ctx.translate(item.x, item.y);
+        ctx.scale(item.w / natural, 1);
+        ctx.fillText(item.text, 0, 0);
+        ctx.restore();
+        return;
+    }
+    if (item.type === 'line' || item.type === 'arrow') {
+        strokeLine(item, item.color, 2);
+        if (item.type === 'arrow') fillArrowhead(item);
+        return;
+    }
+    ctx.beginPath();
+    if (item.type === 'circle') {
+        ctx.arc(item.x1, item.y1, circleRadius(item), 0, 2 * Math.PI);
+    } else {
+        const b = bounds(item);
+        ctx.rect(b.x, b.y, b.w, b.h);
+    }
+    ctx.strokeStyle = item.color;
+    ctx.lineWidth = 2 / ctx.getTransform().a;
+    ctx.stroke();
+}
+
+/** Outlines the selected markup item and draws its resize handles. */
+function drawSelection() {
+    const item = state.selectedItem;
+    if (!item || state.mode !== 'markup') return;
+    const zoom = ctx.getTransform().a;
+    const b = bounds(item);
+    ctx.save();
+    ctx.setLineDash([4 / zoom, 4 / zoom]);
+    ctx.strokeStyle = '#007BFF';
+    ctx.lineWidth = 1 / zoom;
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+    ctx.restore();
+    const size = 8 / zoom;
+    ctx.fillStyle = 'white';
+    ctx.strokeStyle = '#007BFF';
+    ctx.lineWidth = 1 / zoom;
+    handles(item).forEach(h => {
+        ctx.fillRect(h.x - size / 2, h.y - size / 2, size, size);
+        ctx.strokeRect(h.x - size / 2, h.y - size / 2, size, size);
+    });
+}
+
 /** Tints the help icon green on the first visit and black afterwards. */
 function updateHelpIcon(firstVisit) {
     const questionIcon = document.querySelector('.fa-circle-question');
@@ -56,9 +163,10 @@ function updateHelpIcon(firstVisit) {
 
 /** Draws the measured blobs (pairs of lines) with their length labels. */
 function drawBlobs(calibration) {
+    const color = getMeasureColor();
     blobs.forEach(blob => {
-        strokeLine(blob.line1, 'purple', 2);
-        strokeLine(blob.line2, 'purple', 2);
+        strokeLine(blob.line1, color, 2);
+        strokeLine(blob.line2, color, 2);
 
         let line1Length = lineLength(blob.line1);
         let line2Length = lineLength(blob.line2);
@@ -203,6 +311,10 @@ export function redraw() {
 
     // Draw the image
     ctx.drawImage(baseImage, 0, 0);
+    drawDetectDebug();
+
+    markupItems.forEach(drawMarkupItem);
+    if (state.draftShape) drawMarkupItem(state.draftShape);
 
     ctx.save(); // Save again for drawing elements with zoom/pan
 
@@ -217,19 +329,12 @@ export function redraw() {
     points.forEach(point => {
         ctx.beginPath();
         ctx.arc(point.x, point.y, 5 / ctx.getTransform().a, 0, 2 * Math.PI); // Adjust radius based on zoom
-        ctx.fillStyle = state.calibrationMode ? 'yellow' : point.idx > 1 ? 'green' : 'red';
+        ctx.fillStyle = state.mode === 'scale' ? 'yellow' : point.idx > 1 ? 'green' : 'red';
         ctx.fill();
         ctx.closePath();
     });
 
-    // Draw the secondary image if it exists
-    // Scale the image to 30% of the base image width and position it at the bottom center
-    if (pinnedImage.src) {
-        const pinnedX = 0.3 * baseImage.width;
-        const pinnedScale = pinnedX / pinnedImage.width;
-        const pinnedY = 0.85 * baseImage.height;
-        ctx.drawImage(pinnedImage, pinnedX, pinnedY, pinnedImage.width * pinnedScale, pinnedImage.height * pinnedScale);
-    }
+    drawSelection();
 
     const barColor = getBarColor();
     const inset = 10;
@@ -242,4 +347,6 @@ export function redraw() {
 
     // Restore the context state
     ctx.restore();
+
+    redrawListeners.forEach(listener => listener());
 }
